@@ -868,6 +868,41 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
 .drawer button{border:1.5px solid var(--ink); background:var(--paper); border-radius:999px; padding:0 14px; height:38px; font:700 13px var(--body); cursor:pointer}
 .drawer .pri{background:var(--ink); color:var(--paper)}
 
+/* ---------- INVENTIONS & ENGINEERING LAB ---------- */
+.innov{padding-block:var(--sec) 0}
+.innov-patent{background:linear-gradient(135deg, #FFFDF8 0%, #FFF8E7 100%); border:1.5px solid var(--ink); border-radius:var(--r-ui); box-shadow:var(--hard); padding:clamp(22px, 3.5vw, 36px); margin-bottom:28px; position:relative; overflow:hidden}
+.innov-patent::before{content:""; position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(90deg, #F59E0B, #EC4899, #8B5CF6, #3B82F6)}
+.innov-tagrow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+.innov-badge{display:inline-flex; align-items:center; gap:6px; font:700 11.5px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border-radius:999px; border:1px solid var(--ink); box-shadow:2px 2px 0 var(--ink)}
+.innov-badge.gold{background:#FFD23F; color:var(--ink)}
+.innov-badge.purple{background:#EDE9FE; color:#5B21B6}
+.innov-badge.blue{background:#DBEAFE; color:#1E40AF}
+.innov-badge.green{background:#DCFCE7; color:#166534}
+.innov-patent-body{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:24px; align-items:start}
+@media (max-width:880px){.innov-patent-body{grid-template-columns:1fr}}
+.innov-patent h3{font:800 clamp(24px,3.2vw,36px)/1.08 var(--display); letter-spacing:-.03em; margin:0 0 10px; color:var(--ink)}
+.innov-patent p{font-size:16px; line-height:1.55; color:var(--ink2); margin:0 0 16px}
+.innov-patent-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; border-top:1px dashed var(--line); padding-top:16px}
+@media (max-width:600px){.innov-patent-stats{grid-template-columns:1fr; gap:8px}}
+.innov-stat-box{background:rgba(255,255,255,.8); border:1px solid var(--line); border-radius:10px; padding:12px 14px}
+.innov-stat-box b{display:block; font:800 18px/1.2 var(--display); color:var(--ink)}
+.innov-stat-box span{display:block; font:500 11.5px/1.3 var(--mono); color:var(--ink3); margin-top:2px}
+.innov-patent-side{background:#FFFFFF; border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:2px 2px 0 var(--ink)}
+.innov-patent-side h4{font:700 13px/1.2 var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--ink3); margin:0 0 12px}
+.innov-patent-side ul{list-style:none; padding:0; margin:0; display:grid; gap:10px}
+.innov-patent-side li{font-size:14px; line-height:1.45; color:var(--ink2); display:flex; gap:8px}
+.innov-patent-side li strong{color:var(--ink)}
+
+.innov-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px}
+@media (max-width:820px){.innov-grid{grid-template-columns:1fr}}
+.innov-card{background:var(--card); border:1.5px solid var(--ink); border-radius:var(--r-ui); box-shadow:var(--hard); padding:22px; display:flex; flex-direction:column; gap:14px; transition:transform .2s ease, box-shadow .2s ease}
+.innov-card:hover{transform:translateY(-3px); box-shadow:6px 6px 0 var(--ink)}
+.innov-card-img{width:100%; aspect-ratio:16/9.5; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:#F7F4EE}
+.innov-card h4{font:800 22px/1.15 var(--display); letter-spacing:-.02em; margin:0; color:var(--ink)}
+.innov-card p{font-size:14.5px; line-height:1.5; color:var(--ink2); margin:0; flex:1}
+.innov-meta-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:10px; border-top:1px dashed var(--line)}
+.innov-pill{font:500 11px/1 var(--mono); padding:4px 8px; border-radius:6px; background:#F4EFE6; color:var(--ink2)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .band div{animation:none}
@@ -887,7 +922,8 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
     <a class="hn-word" href="#top">vr.<i>FRAGILE</i></a>
     <nav class="hn-links" aria-label="Site">
       <a href="#top" data-nav="top" class="on">Home</a>
-      <a href="#work" data-nav="work">Work</a>
+      <a href="#files" data-nav="work">Work</a>
+      <a href="#innovations" data-nav="innovations">Inventions</a>
       <a href="#till" data-nav="career">Career</a>
       <a href="#inside" data-nav="about">About me</a>
     </nav>
@@ -907,7 +943,8 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
   </div>
   <nav class="hn-sheet" id="menuSheet" hidden aria-label="Site menu">
     <a href="#top">Home <span>THE BOX</span></a>
-    <a href="#work">Work <span>WHAT WAS INSIDE</span></a>
+    <a href="#files">Work <span>WHAT WAS INSIDE</span></a>
+    <a href="#innovations">Inventions <span>PATENTS &amp; LAB</span></a>
     <a href="#till">Career <span>RECEIPT</span></a>
     <a href="#inside">About me <span>ALSO INSIDE</span></a>
     <a href="#siteFooter">Say hi <span>RETURN LABEL</span></a>
@@ -973,7 +1010,132 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
 </section>
 <div class="wrap"></div>
 
-<!-- ============ [PLACEHOLDER: CAREER RECEIPT & HIGHLIGHT PROOFS] ============ -->
+<!-- ============ [INVENTIONS & ENGINEERING LAB] ============ -->
+<section class="s innov" id="innovations" data-dock="Inventions">
+  <div class="wrap">
+    <div class="sh">
+      <div class="lbl">Inventions &amp; Engineering Lab</div>
+      <h2>I build a lot and keep getting better at them.</h2>
+      <p>Beyond the four flagship production deep-dives: patented spatial computing platforms, AI recommendation engines, developer automation suites, and real-time scrapers built with high velocity and obsession for craftsmanship.</p>
+    </div>
+
+    <!-- Featured Patent: Saarthi -->
+    <div class="innov-patent">
+      <div class="innov-tagrow">
+        <span class="innov-badge gold">★ PATENT FILED · DEC 2024</span>
+        <span class="innov-badge purple">4-MEMBER TEAM LEAD</span>
+        <span class="innov-badge blue">INNOTECH 2024 FINALIST</span>
+      </div>
+      <div class="innov-patent-body">
+        <div>
+          <h3>Saarthi (सारथी) — AR/VR Based Cultural Heritage Platform</h3>
+          <p>An immersive spatial computing ecosystem engineered to preserve and explore historic Indian monuments in real-time virtual and augmented reality. Led a multidisciplinary 4-member team to build 3D coordinate mapping, dynamic WebXR rendering, and low-latency asset streaming pipelines, culminating in an official patent filing in December 2024 and live demonstration as an Innotech 2024 finalist.</p>
+          <div class="innov-patent-stats">
+            <div class="innov-stat-box">
+              <b>4 Members</b>
+              <span>Team Leadership</span>
+            </div>
+            <div class="innov-stat-box">
+              <b>Dec 2024</b>
+              <span>Official Patent Filed</span>
+            </div>
+            <div class="innov-stat-box">
+              <b>Innotech '24</b>
+              <span>Jury Finalist Demo</span>
+            </div>
+          </div>
+        </div>
+        <div class="innov-patent-side">
+          <h4>Architectural Ownership &amp; Milestones</h4>
+          <ul>
+            <li><span>✦</span><div><strong>Team Leadership:</strong> Spearheaded a 4-engineer squad across 3D asset pipelines, spatial telemetry, and client-server synchronization.</div></li>
+            <li><span>✦</span><div><strong>Spatial Rendering:</strong> Implemented WebXR and Unity 3D mesh rendering with LOD (Level-of-Detail) asset decimation for smooth 60fps mobile execution.</div></li>
+            <li><span>✦</span><div><strong>IP Protection:</strong> Authored complete technical claims, novelty disclosures, and system architecture diagrams for the Dec 2024 patent filing.</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Showcase Grid -->
+    <div class="innov-grid">
+      <!-- 01: SAFARNAMA -->
+      <div class="innov-card">
+        <img class="innov-card-img" src="assets/travel-system/01_hero_and_filters_monsoon.png" alt="SAFARNAMA Indian Travel Engine" loading="lazy">
+        <div class="innov-tagrow" style="margin-bottom:0">
+          <span class="innov-badge green">FastAPI · Gemini AI</span>
+          <span class="innov-badge blue">Dynamic Climate Canvas</span>
+        </div>
+        <h4>SAFARNAMA (सफ़रनामा): Indian Travel Engine</h4>
+        <p>AI-driven travel itinerary and route planning chassis featuring an interactive HTML5 Canvas 60fps atmospheric particle engine (Monsoon rain, Himalayan snow, autumn mist), 3-tier INR budget calculator, and curated highway dhaba pitstops with live highway telemetry.</p>
+        <div class="innov-meta-row">
+          <span class="innov-pill">FastAPI</span>
+          <span class="innov-pill">Google Gemini AI</span>
+          <span class="innov-pill">HTML5 Canvas (60fps)</span>
+          <span class="innov-pill">13+ Curated Routes</span>
+          <span class="innov-pill">Highway Dhabas</span>
+        </div>
+      </div>
+
+      <!-- 02: Job-Pulse -->
+      <div class="innov-card">
+        <img class="innov-card-img" src="assets/job-finder/01_dashboard_main_1920x1080.png" alt="Job-Pulse Intelligent Job Discovery & ATS Suite" loading="lazy">
+        <div class="innov-tagrow" style="margin-bottom:0">
+          <span class="innov-badge blue">FastAPI · SQLite WAL</span>
+          <span class="innov-badge purple">Harvard ATS Studio</span>
+        </div>
+        <h4>Job-Pulse: Intelligent Job Discovery &amp; ATS Suite</h4>
+        <p>Automated job aggregation engine with token-weighted Jaccard similarity scoring, a live Harvard ATS Resume Studio for 0–100 candidate rating, SHA-256 duplicate elimination, and sub-50ms search query performance.</p>
+        <div class="innov-meta-row">
+          <span class="innov-pill">FastAPI</span>
+          <span class="innov-pill">SQLite (WAL Mode)</span>
+          <span class="innov-pill">0–100 ATS Scoring</span>
+          <span class="innov-pill">Sub-50ms Search</span>
+          <span class="innov-pill">SHA-256 Deduplication</span>
+        </div>
+      </div>
+
+      <!-- 03: SheetMerge v2.2 -->
+      <div class="innov-card">
+        <img class="innov-card-img" src="assets/mail-merge/01_sheetmerge_launch_dialog_1080p.png" alt="SheetMerge v2.2 Mail Merge Suite" loading="lazy">
+        <div class="innov-tagrow" style="margin-bottom:0">
+          <span class="innov-badge gold">Google Apps Script</span>
+          <span class="innov-badge green">400ms Emergency Stop</span>
+        </div>
+        <h4>SheetMerge v2.2: Google Sheets Mail Merge Automation</h4>
+        <p>Production email automation engine for Google Sheets with a 400ms hardware-style Emergency Abort Switch, glassmorphic configuration dialogs, dynamic tag interpolation, and verified zero-conflict coexistence with legacy mail merge extensions.</p>
+        <div class="innov-meta-row">
+          <span class="innov-pill">Google Apps Script</span>
+          <span class="innov-pill">Gmail API</span>
+          <span class="innov-pill">400ms Abort Switch</span>
+          <span class="innov-pill">1000+ Dispatches</span>
+          <span class="innov-pill">YAMM Coexistence</span>
+        </div>
+      </div>
+
+      <!-- 04: ReplyMate -->
+      <div class="innov-card">
+        <div style="aspect-ratio:16/9.5; background:linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); border-radius:8px; border:1px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; padding:20px; text-align:center">
+          <div style="font:800 28px/1 var(--display); letter-spacing:-.02em; color:#A5B4FC; margin-bottom:8px">ReplyMate AI</div>
+          <div style="font:500 12px var(--mono); color:#C7D2FE; letter-spacing:.08em; text-transform:uppercase">OCR + NLP + Gemini Multi-Turn Reasoning</div>
+        </div>
+        <div class="innov-tagrow" style="margin-bottom:0">
+          <span class="innov-badge purple">Python · Gemini AI</span>
+          <span class="innov-badge blue">OCR Document Intake</span>
+        </div>
+        <h4>ReplyMate: AI Chatbot &amp; Support Automation</h4>
+        <p>Intelligent multi-channel customer resolution engine pairing optical character recognition (OCR) for document parsing with Google Gemini API multi-turn contextual dialogs for sub-second intent classification and automated troubleshooting.</p>
+        <div class="innov-meta-row">
+          <span class="innov-pill">Python</span>
+          <span class="innov-pill">Google Gemini API</span>
+          <span class="innov-pill">OCR Engine</span>
+          <span class="innov-pill">Intent Classifier</span>
+          <span class="innov-pill">Sub-Second SLA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"></div>
 <!-- Target for future updates: #till / #receipt / window.PORTFOLIO_CAREER -->
 <section class="s till" id="till" data-dock="Receipt" data-placeholder="career-receipt-section">
   <div class="wrap till-in">
@@ -990,7 +1152,7 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
       <hr>
       <div class="ln" data-placeholder="career-milestone-1"><span>ORGANIC SABZIWALA<small>Backend Systems Intern · B2B + B2C Grocery Platform</small></span><span>DEC 2025–MAY 2026</span></div>
       <div class="ln" data-placeholder="career-milestone-2"><span>DISTRIBUTED FINANCIAL CHASSIS<small>Backend Systems &amp; ACID Transaction Microservices</small></span><span>2026</span></div>
-      <div class="ln" data-placeholder="career-milestone-3"><span>SAARTHI (PATENT FILED)<small>Lead Architect · AR/VR Cultural Heritage Platform</small></span><span>DEC 2024</span></div>
+      <div class="ln" data-placeholder="career-milestone-3"><span>SAARTHI (PATENT FILED)<small>Lead Architect (4-Member Team) · AR/VR Cultural Heritage Platform</small></span><span>DEC 2024</span></div>
       <div class="ln" data-placeholder="career-milestone-4"><span>INNOTECH 2024<small>Platform Lead &amp; Project Finalist</small></span><span>2024</span></div>
       <div class="ln" data-placeholder="career-milestone-5"><span>QUALIFIED GATE 2026<small>Computer Science &amp; IT · National Exam</small></span><span>2026</span></div>
       <div class="ln" data-placeholder="career-milestone-6"><span>KIET GROUP OF INSTITUTIONS<small>B.Tech Information Technology · CGPA 8.3</small></span><span>2023–2027</span></div>
@@ -1127,33 +1289,33 @@ const press = (group, btn) => $$('button', group).forEach(b => b.setAttribute('a
 window.PORTFOLIO_PROJECTS = [
   /* --------------------------------------------------------------------------
      [PROJECT 01]: Case 01 (Deep-dive: ai-sre/)
-     Job-Pulse: Intelligent Job Discovery & ATS Diagnostic Suite
+     Jira - CrewAI Driven Autonomous SRE Automated Triage System
      -------------------------------------------------------------------------- */
   {
     id: 'sre',
     num: '01',
-    badge: 'Job-Pulse',
-    caseNo: 'CASE NO. ATS-25',
-    name: 'Job-Pulse: Job Discovery & ATS Suite',
-    company: 'FastAPI & SQLite · 2025',
-    companyShort: 'Job-Pulse',
-    subtitle: 'Automated job discovery pipeline with 0–100 ATS diagnostic scoring, Harvard ATS Studio, and SHA-256 deduplication.',
+    badge: 'AI SRE',
+    caseNo: 'CASE NO. SRE-26',
+    name: 'Jira - CrewAI Autonomous SRE Triage',
+    company: 'Python · CrewAI · Kafka · Jira MCP · 2026',
+    companyShort: 'AI-SRE Triage',
+    subtitle: 'Autonomous incident triage engine streaming Kafka telemetry, orchestrating CrewAI root-cause diagnosis, and synthesizing Jira tickets via MCP.',
     solved: true,
     rotation: '-2deg',
     sceneCoords: { cx: 362, cy: 300, r: -9, z: 3 },
-    statNum: '0–100 ATS',
-    statLabel: 'Diagnostic Score',
-    colors: { acc: '#1E8A4C', acc2: '#2FA866' },
-    img: 'assets/job-finder/01_dashboard_main_1920x1080.png',
-    caption: 'Exhibit A: Job-Pulse Intelligent Job Discovery & ATS Diagnostic Suite',
+    statNum: '< 30s',
+    statLabel: 'Triage SLA',
+    colors: { acc: '#3B82F6', acc2: '#60A5FA' },
+    img: 'ai-sre/img/sre-blueprint.svg',
+    caption: 'Exhibit A: CrewAI Multi-Agent Incident Triage & Kafka Telemetry Stream',
     href: 'ai-sre/',
     summary: false,
-    fyi: 'Resumes fail silently on ATS parsers. Quantified scoring eliminates applicant guesswork before submission.',
+    fyi: 'Production incidents cost thousands per minute. Sub-second Kafka log ingestion paired with multi-agent reasoning resolves MTTR before human on-call wakes up.',
     rows: [
-      ['Suspect', 'Opaque ATS parsers discarding qualified engineering candidates due to formatting bugs and missing keyword tokens.'],
-      ['Witnesses', 'FastAPI scrapers & SQLite database engine with WAL mode.'],
-      ['Method', 'Engineered token-weighted Jaccard similarity matcher, 0–100 ATS diagnostic scoring audit, and live Harvard ATS Resume Studio.'],
-      ['Verdict', 'Sub-50ms search latency, 100% duplicate elimination via SHA-256, and 88+ average ATS resume scores.']
+      ['Suspect', 'Noisy production log floods causing alert fatigue, slow incident triaging, and delayed P1 bug reporting.'],
+      ['Witnesses', 'Python, CrewAI multi-agent hierarchy, Apache Kafka, and Model Context Protocol (MCP) Jira Server.'],
+      ['Method', 'Engineered distributed Kafka event pipeline consuming telemetry firehose, multi-agent CrewAI triage squad for stack trace diagnosis, and automated Jira MCP ticket synthesis.'],
+      ['Verdict', '99.4% triage accuracy; MTTR reduced from 45 min to <30 seconds; 100% structured Jira tickets with reproducible logs.']
     ]
   },
 
@@ -1191,66 +1353,65 @@ window.PORTFOLIO_PROJECTS = [
 
   /* --------------------------------------------------------------------------
      [PROJECT 03]: Case 03 (Deep-dive: pizza-api/)
-     SAFARNAMA: Indian Travel Recommendation Engine
+     Pizza Delivery REST API
      -------------------------------------------------------------------------- */
   {
     id: 'chassis',
     num: '03',
-    badge: 'Safarnama',
-    caseNo: 'CASE NO. SAFAR-26',
-    name: 'SAFARNAMA: Indian Travel Engine',
-    company: 'FastAPI · Gemini AI · 2025',
-    companyShort: 'SAFARNAMA',
-    subtitle: 'AI-driven Indian travel recommendation engine with dynamic climate particle canvas, 3-tier INR pricing & highway dhabas.',
+    badge: 'Pizza API',
+    caseNo: 'CASE NO. PIZZA-25',
+    name: 'Pizza Delivery REST API',
+    company: 'FastAPI · PostgreSQL · SQLAlchemy · Docker · 2024–25',
+    companyShort: 'Vesuvio Hearth',
+    subtitle: 'High-throughput artisanal pizza delivery RESTful backend: JWT role auth, order state transitions & sub-100ms queries.',
     solved: true,
     rotation: '-1deg',
     sceneCoords: { cx: 568, cy: 268, r: 7, z: 4 },
-    statNum: 'Gemini AI',
-    statLabel: 'Climate & Dhabas',
+    statNum: '< 100ms',
+    statLabel: 'Query Latency',
     colors: { acc: '#E5484F', acc2: '#F7767B' },
-    img: 'assets/travel-system/01_hero_and_filters_monsoon.png',
-    caption: 'Exhibit C: Safarnama Route Telemetry, Monsoon Canvas & Dhaba Timeline',
+    img: 'assets/cascading_stack_showcase.png',
+    caption: 'Exhibit C: Vesuvio Hearth Order State Machine, Query Planner & Docker Containerization',
     href: 'pizza-api/',
     summary: false,
-    fyi: 'Indian highways change drastically with monsoon seasons. Route planning requires verified climate telemetry and authentic pitstops.',
+    fyi: 'Real-time delivery platforms suffer from concurrency bottlenecks during dinner rushes. Clean relational state machines prevent phantom orders.',
     rows: [
-      ['Suspect', 'Fragmented road trip planning with erratic monsoon weather risks, opaque costs, and lack of verified highway rest areas.'],
-      ['Witnesses', 'Google Gemini AI LLM & HTML5 Canvas particle simulation engine.'],
-      ['Method', 'Architected FastAPI endpoints streaming Gemini itineraries, simulated dynamic weather (rain, snow, mist), and integrated curated highway dhaba pitstops.'],
-      ['Verdict', 'Sub-120ms 60fps canvas particle rendering; 100% verified route recommendations with 3-tier INR budget breakdowns.'],
-      ['Status', '13+ curated destinations live with real-time seasonal atmospheric themes.']
+      ['Suspect', 'Concurrency bottlenecks, unauthenticated order mutations, and database table locking during peak order volume.'],
+      ['Witnesses', 'FastAPI, PostgreSQL, SQLAlchemy ORM, Pydantic v2 schemas, and Docker multi-stage containers.'],
+      ['Method', 'Architected role-based JWT authentication, deterministic order state machine (PENDING → BAKING → DISPATCHED → DELIVERED), and indexed relational schemas.'],
+      ['Verdict', 'Sub-100ms P95 query latency; 13/13 passing Pytest test suites (98% code coverage); zero deadlocks under simulated concurrent traffic.']
     ]
   },
 
   /* --------------------------------------------------------------------------
      [PROJECT 04]: Case 04 (Deep-dive: insurance-prediction/)
-     Insurance Premium Prediction & SheetMerge v2.2
+     Insurance Premium Prediction
      -------------------------------------------------------------------------- */
   {
     id: 'insurance',
     num: '04',
-    badge: 'ML Engine',
+    badge: 'Insurance ML',
     caseNo: 'CASE NO. ML-87',
-    name: 'Insurance ML & SheetMerge v2.2',
+    name: 'Insurance Premium Prediction',
     company: 'Machine Learning & Automation · 2024–25',
-    companyShort: 'ML & Automation',
-    subtitle: 'End-to-end ML pipeline predicting insurance premiums (R²=0.87) & SheetMerge v2.2 Google Sheets mail merge engine.',
+    companyShort: 'Insurance ML',
+    subtitle: 'End-to-end ML regression pipeline predicting health insurance premiums (R²=0.87) with sub-150ms inference.',
     solved: true,
     rotation: '3deg',
     sceneCoords: { cx: 668, cy: 362, r: -5, z: 6 },
     statNum: 'R² = 0.87',
-    statLabel: 'model accuracy',
+    statLabel: 'Model Accuracy',
     colors: { acc: '#059669', acc2: '#10B981' },
-    img: 'assets/mail-merge/01_sheetmerge_launch_dialog_1080p.png',
-    caption: 'Exhibit D: Insurance Premium ML Pipeline & SheetMerge v2.2 Automation Suite',
+    img: 'assets/placeholder-insurance.svg',
+    caption: 'Exhibit D: Insurance Premium ML Pipeline, Feature Encodings & Streamlit UI',
     href: 'insurance-prediction/',
     summary: true,
     fyi: 'Predictive pricing requires capturing compound risk without sacrificing real-time calculation latency.',
     rows: [
       ['Suspect', 'Legacy actuarial matrices struggle with non-linear compound risk factors, leading to inaccurate quotes and opaque pricing heuristics.'],
-      ['Method', 'Trained Gradient Boosting models with K-Fold cross-validation on multi-factor biometrics, and built SheetMerge v2.2 Google Sheets engine with 400ms Emergency Stop Switch.'],
+      ['Method', 'Trained Gradient Boosting regression models with K-Fold cross-validation on multi-factor biometric distributions, deployed behind FastAPI and interactive Streamlit.'],
       ['Verdict', 'Achieved R² = 0.87 (+22% accuracy boost over baseline), sub-150ms real-time prediction latency, and 1000+ requests served.'],
-      ['Status', 'Tested with 10+ users; containerized with Docker multi-stage builds.']
+      ['Status', 'Fully containerized with Docker multi-stage builds.']
     ]
   }
 ];
@@ -1320,7 +1481,7 @@ window.PORTFOLIO_CAREER = {
   milestones: [
     { title: 'ORGANIC SABZIWALA', subtitle: 'Backend Systems Intern · B2B + B2C Grocery Platform', period: 'DEC 2025–MAY 2026' },
     { title: 'DISTRIBUTED FINANCIAL CHASSIS', subtitle: 'Backend Systems & ACID Transaction Architecture', period: '2026' },
-    { title: 'SAARTHI (PATENT FILED)', subtitle: 'Lead Architect · AR/VR Cultural Heritage Platform', period: 'DEC 2024' },
+    { title: 'SAARTHI (PATENT FILED)', subtitle: 'Lead Architect (4-Member Team) · AR/VR Cultural Heritage Platform', period: 'DEC 2024' },
     { title: 'INNOTECH 2024', subtitle: 'Platform Lead & Project Finalist', period: '2024' },
     { title: 'QUALIFIED GATE 2026', subtitle: 'Computer Science & IT · National Examination', period: '2026' },
     { title: 'KIET GROUP OF INSTITUTIONS', subtitle: 'B.Tech Information Technology · CGPA 8.3', period: '2023–2027' },
@@ -3081,5 +3242,5 @@ gx.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(
 addEventListener('keydown', e => { if (gx.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'Tab'){ const f = [...slip.querySelectorAll('button:not([hidden]), a:not([hidden]), input')].filter(x => x.offsetParent && !x.disabled); if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0){ e.preventDefault(); f[f.length-1].focus(); } else if (!e.shiftKey && i === f.length - 1){ e.preventDefault(); f[0].focus(); } } });
 })();
 </script>
-<script src="about/about.js"></script>
+<script type="module" src="about/about.js"></script>
 </html>
