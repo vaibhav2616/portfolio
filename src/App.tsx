@@ -24,7 +24,7 @@ const INITIAL_CLUTTER: ClutterItem[] = [
   { id: 1, label: 'Last bit of packing paper. Nearly there.', cleared: false, category: 'Packing' },
   { id: 2, label: 'Bubble wrap. I popped three. Sorry.', cleared: false, category: 'Cushion' },
   { id: 3, label: 'A model kit. The shelf at home is full, apparently.', cleared: false, category: 'Hobby' },
-  { id: 4, label: 'A murder mystery. She reads the last page last.', cleared: false, category: 'Book' },
+  { id: 4, label: 'A distributed systems paper. He reads RFCs cover to cover.', cleared: false, category: 'Book' },
   { id: 5, label: 'Taking the pot out. Gently. It’s load-bearing.', cleared: false, category: 'Desk' },
   { id: 6, label: 'Chai, strong. This one stays nearby.', cleared: false, category: 'Fuel' },
   { id: 7, label: 'Stamps from everywhere. Collected, not posted.', cleared: false, category: 'Artifact' },
