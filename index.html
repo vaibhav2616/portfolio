@@ -75,9 +75,9 @@
 .sm-mini{width:24px; height:24px; flex:none}
 @media (max-width:760px){ #semi{width:46px; height:46px} }
 
-.hn-back{flex:none; display:grid; place-items:center; width:28px; height:36px; margin-right:-6px; border:0; background:none; color:var(--hn-ink); font:400 30px/1 var(--hn-display); text-decoration:none; cursor:pointer; border-radius:8px}
-.hn-back:hover{background:var(--hn-hover)}
-.hn-back[aria-disabled="true"]{opacity:.3; cursor:default}
+.hn-back{flex:none; display:grid; place-items:center; width:32px; height:32px; margin-right:2px; border:1.5px solid var(--hn-line); background:var(--hn-card); color:var(--hn-ink); font:500 22px/1 var(--hn-display); padding-bottom:2px; text-decoration:none; cursor:pointer; border-radius:999px; transition:background .15s, border-color .15s}
+.hn-back:hover{background:var(--hn-hover); border-color:var(--hn-ink)}
+.hn-back[aria-disabled="true"]{opacity:.28; cursor:default; pointer-events:none}
 
 </style>
 <style>/* live site: review tools off */ main > .wrap.intro,.dz-btn,.dz,.wbv,#fbOpen,.hn-fb,#drawer,.reacts,.flag,.rv-fab,.rv-bar,.rv-strip,.rv-intro,.rv-drawer,.rv-pop,.rv-pin,.rv-dot,.rv-hover{display:none!important}</style>
@@ -171,7 +171,7 @@ section.s{position:relative; scroll-margin-top:78px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- dock ---------- */
-.dock{position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:55; display:flex; align-items:center; gap:6px; background:var(--ink); color:#fff; border-radius:999px; padding:6px; box-shadow:0 16px 34px -14px rgba(0,0,0,.5); max-width:calc(100vw - 24px)}
+.dock{position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:55; display:flex; align-items:center; gap:6px; background:var(--ink); color:#fff; border-radius:999px; padding:6px; box-shadow:0 16px 34px -14px rgba(0,0,0,.5); max-width:calc(100vw - 24px); transition:opacity .25s ease}
 .dock button{background:#ffffff1c; border:0; color:#fff; height:36px; min-width:36px; border-radius:999px; cursor:pointer; font:700 14px var(--body)}
 .dock button:hover{background:#ffffff33}
 .dock button:disabled{opacity:.35; cursor:default}
@@ -570,7 +570,7 @@ html[data-objs="stickers"] .objs{grid-template-columns:1fr}
 .spark svg{width:100%; height:100%}
 html[data-deck="stamps"] .cd-in{border-radius:0; box-shadow:none; -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat, radial-gradient(circle 4px, #0000 96%, #000) -6px -6px/12px 12px round; mask:linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat, radial-gradient(circle 4px, #0000 96%, #000) -6px -6px/12px 12px round; padding:14px 16px 12px}
 html[data-deck="stamps"] .cd{filter:drop-shadow(0 10px 10px rgba(40,25,10,.35))}
-.ub-hint{position:absolute; left:50%; bottom:16px; translate:-50% 0; z-index:9; font:500 11px var(--mono); letter-spacing:.1em; color:var(--ink3); text-transform:uppercase; background:#FBFAF6; padding:4px 10px; border-radius:6px; white-space:nowrap}
+.ub-hint{position:absolute; left:50%; bottom:74px; translate:-50% 0; z-index:9; font:500 11px var(--mono); letter-spacing:.1em; color:var(--ink3); text-transform:uppercase; background:#FBFAF6; padding:4px 10px; border-radius:6px; white-space:nowrap}
 .ub-count{position:absolute; right:clamp(16px,3vw,32px); top:50%; z-index:9; display:grid; gap:4px; justify-items:end; font:500 10.5px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); opacity:0; transition:opacity .3s}
 .ub-count b{font:800 28px/1 var(--display); color:var(--ink); letter-spacing:-.02em}
 @media (max-width:760px){ .ub-count{top:auto; bottom:52px; right:16px} .ub-hint{bottom:74px} }
@@ -1679,7 +1679,7 @@ const REACTS = [
   {id:'ai', img:'img/noai.webp', when:'You open the SRE file', line:'he built the AI pipeline. he still validates the telemetry.'},
   {id:'rage', img:'img/horse.webp', when:'You click the same thing 4 times fast', line:'undiagnosed. but something ain\'t right.'},
   {id:'bread', img:'img/humerus.webp', when:'Third click on the packing slip', line:'also, it sounds like breads.'},
-  {id:'back', img:'img/opossum.webp', when:'You turn Semi off, then back on', line:'I\'m back. I won\'t apologise.'},
+  {id:'back', img:'img/opossum.webp', when:'You turn Emo off, then back on', line:'I\'m back. I won\'t apologise.'},
   {id:'frog', img:'img/frog.webp', when:'Not used', line:'your call.', risky:true},
 ];
 $('#rgrid').innerHTML = REACTS.map(r => `<div class="re"><img src="${r.img}" alt="" loading="lazy"><div class="t"><span class="when">${r.when}</span><q>${r.line}</q>${r.risky ? '<span class="flag">Swear word in the picture</span>' : r.mild ? '<span class="flag">"wtf" in the picture</span>' : ''}<button type="button" data-try="${r.id}">Try it</button></div></div>`).join('');
@@ -2345,8 +2345,8 @@ function frame(){
   $$('.spark', contents).forEach((s, i) => { const v = seg(p, T.final[1] - .02 + i * .006, T.final[1] + .03 + i * .006); s.style.opacity = v; s.style.transform = `scale(${.4 + .6 * v}) rotate(${v * 40}deg)`; });
   fin.style.opacity = seg(p, T.final[0] + .04, T.final[1]);
   ub.classList.toggle('ub-done', p >= T.final[1] - .01);
-  if (p >= T.final[1] - .01 && !spoke.has('final')){ spoke.add('final'); say('Four things that actually matter. Click one.'); }
-  if (o > .9 && !spoke.has('open')){ spoke.add('open'); say('It\'s open. Mind the clutter.'); }
+  if (p >= T.final[1] - .01 && !spoke.has('final') && ub.getBoundingClientRect().bottom > 120){ spoke.add('final'); say('Four things that actually matter. Click one.'); }
+  if (o > .9 && !spoke.has('open') && ub.getBoundingClientRect().bottom > 120){ spoke.add('open'); say('It\'s open. Mind the clutter.'); }
   // hint + counter
   const clearing = p > T.clear[0] && p < T.clear[1] + .03;
   cnt.style.opacity = clearing ? 1 : 0; cnt.innerHTML = `<span>Clutter out</span><b>${gone} / ${ORDER.length}</b>`;
@@ -2941,12 +2941,30 @@ function loop(t){
 
     comp.draw(dt);
     const bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 40;
-    let bxp = sx + 60, byp = sy - bh + 8;
-    if (bxp + bw > innerWidth - 10) bxp = sx - bw - 4;
-    if (byp < 70) byp = sy + 64;
-    byp = Math.min(byp, innerHeight - bh - 70);
-    bubble.style.left = Math.max(10, bxp) + 'px';
-    bubble.style.top = byp + 'px';
+    if (innerWidth > 760) {
+      const wrapW = Math.min(innerWidth - 32, 1200);
+      const leftGutter = (innerWidth - wrapW) / 2;
+      const rightEdge = innerWidth - leftGutter;
+      let bxp = sx + 60, byp = Math.max(74, Math.min(sy - bh + 8, innerHeight - bh - 82));
+      if (bxp + bw > innerWidth - 10) bxp = sx - bw - 8;
+      // Avoid overlaying centered page content column: tuck into outer gutter or bottom-right corner
+      if (bxp < rightEdge - 8 && bxp + bw > leftGutter + 8) {
+        if (innerWidth - rightEdge >= bw + 20) bxp = rightEdge + 12;
+        else if (leftGutter >= bw + 20) bxp = leftGutter - bw - 12;
+        else { bxp = innerWidth - bw - 16; byp = innerHeight - bh - 82; }
+      }
+      bubble.style.left = Math.max(10, Math.min(innerWidth - bw - 10, bxp)) + 'px';
+      bubble.style.top = Math.max(70, Math.min(innerHeight - bh - 76, byp)) + 'px';
+    } else {
+      bubble.style.left = '';
+      bubble.style.top = '';
+    }
+    const dockEl = document.getElementById('dock'), sfEl = document.getElementById('siteFooter');
+    if (dockEl && sfEl) {
+      const hideDock = sfEl.getBoundingClientRect().top < innerHeight - 80;
+      dockEl.style.opacity = hideDock ? '0' : '1';
+      dockEl.style.pointerEvents = hideDock ? 'none' : '';
+    }
   }
   icon.draw(dt);
   if (!$('#semiPop').hidden){ if (!RM) prev.lookAt(Math.sin(t/700)*80, Math.cos(t/900)*40); prev.draw(dt); }
@@ -2994,7 +3012,7 @@ requestAnimationFrame(loop);
 .sf-snd{display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px 0 9px; border:1.5px solid var(--sf-ink); background:#fff; color:var(--sf-ink); border-radius:999px; font:700 13px "Bricolage Grotesque", sans-serif; cursor:pointer; box-shadow:2px 2px 0 var(--sf-ink)}
 .sf-snd svg{width:18px; height:18px} .sf-snd .x{display:none} .sf-snd[aria-pressed="true"] .x{display:inline} .sf-snd[aria-pressed="true"] .w{display:none}
 .sf-snd:focus-visible{outline:2.5px solid #2D5BE3; outline-offset:2px}
-.sf-bot{max-width:1200px; margin:0 auto; padding:16px clamp(16px,3vw,32px) 28px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px dashed #D9CDB6; font:400 13px "Bricolage Grotesque", sans-serif; color:#6F6A62}
+.sf-bot{max-width:1200px; margin:0 auto; padding:16px clamp(16px,3vw,32px) calc(28px + 64px); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px dashed #D9CDB6; font:400 13px "Bricolage Grotesque", sans-serif; color:#6F6A62}
 .sf-top{color:var(--sf-ink); text-decoration:none; font-weight:600} .sf-top:hover{text-decoration:underline}
 @media (max-width:900px){ .sf-in{grid-template-columns:1fr 1fr; align-items:start} .sf-sign{grid-column:1/-1} .sf-gift{grid-column:1/-1; margin-top:36px} .sf-hint{right:auto; left:calc(50% - 210px); top:-30px} .gacha{width:190px} }
 @media (max-width:580px){

@@ -698,8 +698,9 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
 .x-reflect blockquote{font:400 clamp(28px,3.2vw,42px)/1.15 var(--serif)}
 .x-reflect .by{font-size:15px; color:var(--ink2)}
 .x-next{margin-top:110px; border-top:1px solid var(--line); padding:40px 0 100px; display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; align-items:flex-end}
-.x-next a{display:block; margin-top:10px; font:600 clamp(34px,5vw,64px)/1 var(--sans); letter-spacing:-.035em; text-decoration:none}
-.x-next a:hover{color:var(--g)}
+.x-next > div > a{display:block; margin-top:10px; font:600 clamp(34px,5vw,64px)/1 var(--sans); letter-spacing:-.035em; text-decoration:none}
+.x-next > div > a:hover{color:var(--g)}
+.x-next .fine a{font:inherit; font-weight:600; color:var(--g); text-decoration:underline; text-underline-offset:2px}
 
 /* ---------- phone-native compositions ---------- */
 .mob{display:none}
@@ -848,8 +849,8 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
 .hn-sheet .soon span{font:500 11px var(--hn-mono); color:var(--hn-ink3); align-self:center; letter-spacing:.06em}
 @media (max-width:880px){ .hn-links,.hn-hi{display:none} .hn-menu{display:flex} .hn-btn .t{display:none} .hn-btn{padding:0 10px 0 5px} .hn-btn.plain{padding:0 11px} }
 @media (max-width:400px){ .hn-in{gap:6px} .hn-word i{display:none} }
-.hn-back{flex:none; display:grid; place-items:center; width:28px; height:36px; margin-right:-6px; border:0; background:none; color:var(--hn-ink); font:400 30px/1 var(--hn-display); text-decoration:none; cursor:pointer; border-radius:8px}
-.hn-back:hover{background:var(--hn-hover)}
+.hn-back{flex:none; display:grid; place-items:center; width:32px; height:32px; margin-right:2px; border:1.5px solid var(--hn-line); background:var(--hn-card); color:var(--hn-ink); font:500 22px/1 var(--hn-display); padding-bottom:2px; text-decoration:none; cursor:pointer; border-radius:999px; transition:background .15s, border-color .15s}
+.hn-back:hover{background:var(--hn-hover); border-color:var(--hn-ink)}
 #semi{position:fixed; left:0; top:0; width:64px; height:64px; z-index:96; pointer-events:none; will-change:transform}
 #semi-say{position:fixed; left:0; top:0; z-index:97; pointer-events:none; background:#16130F; color:#FBF7EE; border-radius:14px 14px 14px 4px; padding:9px 12px; font:500 14px/1.35 "Bricolage Grotesque", system-ui, sans-serif; max-width:270px; opacity:0; transform:translateY(4px); transition:opacity .2s, transform .2s}
 #semi-say.on{opacity:1; transform:none}
@@ -926,7 +927,7 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
     <div class="x-cta"><button class="x-tour" type="button" data-semi-tour><canvas class="sm-mini" width="48" height="48" aria-hidden="true"></canvas>Take the 60-second tour</button><span class="x-semi-note">Emo follows you, and points at things as you scroll.</span></div>
   </div>
   <div class="x-wrap wide">
-    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:14px" id="sreTabs" role="tablist" aria-label="Jira-CrewAI architecture exhibits">
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:28px 0 18px" id="sreTabs" role="tablist" aria-label="Jira-CrewAI architecture exhibits">
       <button type="button" class="sre-tab" role="tab" aria-selected="true" data-src="img/sre-architecture-hero.png" data-url="github.com/vaibhav2616/Jira-Crew-AI-Driven-SRE-Automated-Triage-System" data-cap="End-to-end architecture rendered from the repo README &amp; src/: Universal Adapters → SHA-256 Redis Dedup → 4-Agent CrewAI Team → Jira Cloud v3 ADF.">Architecture Overview</button>
       <button type="button" class="sre-tab" role="tab" aria-selected="false" data-src="img/sre-crewai-pipeline.png" data-url="src/crew/ · 4-Agent Team &amp; $0 LLM Matrix" data-cap="Sequential 4-agent CrewAI investigation (Commander, Forensics, RCA Architect, Runbook SRE) plus zero-cost LLM routing &amp; Pydantic CrewSRETriageResult.">CrewAI 4-Agent Team</button>
       <button type="button" class="sre-tab" role="tab" aria-selected="false" data-src="img/sre-jira-adf-ticket.png" data-url="jira.atlassian.net/browse/KAN-1042 (ADF v1)" data-cap="Structured 7-section Atlassian Document Format (ADF v1) Jira issue output paired with simulated 5-alert Redis SHA-256 storm suppression.">Jira ADF &amp; Dedup Shield</button>
@@ -1518,7 +1519,7 @@ if (sessionStorage.getItem('emo_grand_tour')) {
 }
 
 /* ================= movement ================= */
-let mx = innerWidth*.8, my = innerHeight*.7, sx = innerWidth - 90, sy = innerHeight - 120, lastMove = performance.now(), idleFired = false;
+let mx = innerWidth - 90, my = innerHeight - 120, sx = innerWidth - 90, sy = innerHeight - 120, lastMove = performance.now(), idleFired = false;
 const wake = () => {
   sessionStorage.removeItem('emo_grand_tour');
   lastMove = performance.now();
@@ -1542,7 +1543,7 @@ function loop(t){
       else { bubble.classList.remove('on'); shown = null; }
     }
     let tx, ty;
-    if (cur){ const r = cur.getBoundingClientRect(); tx = cur._pin ? r.left - 8 : r.right - 46; ty = r.top - 18; tx = Math.max(8, Math.min(innerWidth - 72, tx)); ty = Math.max(70, Math.min(innerHeight - 90, ty)); }
+    if (cur){ const r = cur.getBoundingClientRect(); const rightRoom = innerWidth - r.right; tx = cur._pin ? r.left - 76 : (rightRoom >= 86 ? r.right + 14 : innerWidth - 76); ty = r.top - 10; tx = Math.max(8, Math.min(innerWidth - 72, tx)); ty = Math.max(70, Math.min(innerHeight - 90, ty)); }
     else { const docked = COARSE || RM; tx = docked ? innerWidth - 80 : mx + 18; ty = docked ? innerHeight - 140 : my + 14; }
     const k = RM ? 1 : Math.min(1, dt*(cur ? 5 : 6)); sx += (tx - sx)*k; sy += (ty - sy)*k;
     companion.style.transform = `translate(${sx}px, ${sy}px)`;
@@ -1553,8 +1554,13 @@ function loop(t){
     comp.draw(dt);
     if (!narrow){
       const bw = bubble.offsetWidth || 220, bh = bubble.offsetHeight || 40;
-      let bxp = sx + 62, byp = sy - bh + 10; if (bxp + bw > innerWidth - 10) bxp = sx - bw - 4; if (byp < 70) byp = sy + 64; byp = Math.min(byp, innerHeight - bh - 70);
-      bubble.style.left = Math.max(10, bxp) + 'px'; bubble.style.top = byp + 'px';
+      const cr = cur ? cur.getBoundingClientRect() : null;
+      let bxp, byp, corner = false;
+      if (cr && (innerWidth - cr.right) >= bw + 92) { bxp = cr.right + 86; byp = Math.max(74, Math.min(cr.top - 4, innerHeight - bh - 76)); }
+      else if (cr && cr.left >= bw + 92) { bxp = cr.left - bw - 22; byp = Math.max(74, Math.min(cr.top - 4, innerHeight - bh - 76)); }
+      else { bxp = innerWidth - bw - 18; byp = innerHeight - bh - 22; corner = true; }
+      bubble.style.left = Math.max(10, Math.min(innerWidth - bw - 10, bxp)) + 'px'; bubble.style.top = Math.max(70, Math.min(innerHeight - bh - 16, byp)) + 'px';
+      if (corner && !touring && cur && t > mobileHide && t > sayUntil) bubble.classList.remove('on');
     } else { bubble.style.left = ''; bubble.style.top = ''; }
   }
   icon.draw(dt); minis.forEach(m => m.draw(dt));
