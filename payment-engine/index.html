@@ -521,13 +521,18 @@ function loop(t){
     if (!narrow){
       const bw = bubble.offsetWidth || 220, bh = bubble.offsetHeight || 40;
       const cr = cur ? cur.getBoundingClientRect() : null;
-      let bxp, byp, corner = false;
-      if (cr && (innerWidth - cr.right) >= bw + 92) { bxp = cr.right + 86; byp = Math.max(74, Math.min(cr.top - 4, innerHeight - bh - 76)); }
-      else if (cr && cr.left >= bw + 92) { bxp = cr.left - bw - 22; byp = Math.max(74, Math.min(cr.top - 4, innerHeight - bh - 76)); }
-      else { bxp = innerWidth - bw - 18; byp = innerHeight - bh - 22; corner = true; }
-      bubble.style.left = Math.max(10, Math.min(innerWidth - bw - 10, bxp)) + 'px'; bubble.style.top = Math.max(70, Math.min(innerHeight - bh - 16, byp)) + 'px';
-      if (corner && !touring && cur && t > mobileHide && t > sayUntil) bubble.classList.remove('on');
-    } else { bubble.style.left = ''; bubble.style.top = ''; }
+      let bxp = sx + 58, byp = sy - bh + 6, rightSide = true, below = false;
+      if (bxp + bw > innerWidth - 10) { bxp = sx - bw + 6; rightSide = false; }
+      if (byp < 72) { byp = sy + 62; below = true; }
+      bxp = Math.max(10, Math.min(innerWidth - bw - 10, bxp));
+      byp = Math.max(72, Math.min(innerHeight - bh - 16, byp));
+      bubble.style.left = bxp + 'px'; bubble.style.top = byp + 'px';
+      bubble.style.borderRadius = below
+        ? (rightSide ? '4px 14px 14px 14px' : '14px 4px 14px 14px')
+        : (rightSide ? '14px 14px 14px 4px' : '14px 14px 4px 14px');
+      const overlapsCur = cr && bxp < cr.right - 8 && bxp + bw > cr.left + 8 && byp < cr.bottom - 8 && byp + bh > cr.top + 8;
+      if (overlapsCur && !touring && cur && t > mobileHide && t > sayUntil) bubble.classList.remove('on');
+    } else { bubble.style.left = ''; bubble.style.top = ''; bubble.style.borderRadius = ''; }
   }
   icon.draw(dt); minis.forEach(m => m.draw(dt));
   if (!$('#semiPop').hidden){ if (!RM) prev.lookAt(Math.sin(t/700)*80, Math.cos(t/900)*40); prev.draw(dt); }

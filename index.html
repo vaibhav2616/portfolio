@@ -2739,8 +2739,8 @@ function loop(t){
       comp.state = cfg.state;
     }
 
-    if (idle >= 20 && !docked) {
-      // 1. GRAND AUTONOMOUS TOUR MODE (idle >= 20s):
+    if (idle >= 15 && !docked) {
+      // 1. GRAND AUTONOMOUS TOUR MODE (idle >= 15s):
       // Emo traverses the whole webpage (and other pages too).
       // The screen smoothly follows Emo so Emo is always centered and never vanishes.
       const snores = $('#emoSnores'); if (snores) snores.hidden = true;
@@ -2778,7 +2778,7 @@ function loop(t){
           tourHopPending = true;
           clearTimeout(tourHopTimer);
           tourHopTimer = setTimeout(() => {
-            if (wandering && (performance.now() - lastMove) / 1000 >= 20) {
+            if (wandering && (performance.now() - lastMove) / 1000 >= 15) {
               sessionStorage.setItem('emo_grand_tour', lm.nextChain || 'payment-engine/');
               window.location.href = lm.url;
             }
@@ -2836,8 +2836,8 @@ function loop(t){
         spawnEmoTrail(sx + 32, sy + 32, pick(['✨', '🐾', '⭐', '🌸', '💫']));
       }
 
-    } else if (idle >= 5 && idle < 20 && !docked) {
-      // 2. BABY SLEEPING MODE (5s to 20s): Emo sleeps peacefully like a baby curled up beside cursor
+    } else if (idle >= 5 && idle < 15 && !docked) {
+      // 2. BABY SLEEPING MODE (5s to 15s): Emo sleeps peacefully like a baby curled up beside cursor
       wandering = false;
       currentTourEl = null;
       clearTimeout(tourHopTimer);
@@ -2942,22 +2942,20 @@ function loop(t){
     comp.draw(dt);
     const bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 40;
     if (innerWidth > 760) {
-      const wrapW = Math.min(innerWidth - 32, 1200);
-      const leftGutter = (innerWidth - wrapW) / 2;
-      const rightEdge = innerWidth - leftGutter;
-      let bxp = sx + 60, byp = Math.max(74, Math.min(sy - bh + 8, innerHeight - bh - 82));
-      if (bxp + bw > innerWidth - 10) bxp = sx - bw - 8;
-      // Avoid overlaying centered page content column: tuck into outer gutter or bottom-right corner
-      if (bxp < rightEdge - 8 && bxp + bw > leftGutter + 8) {
-        if (innerWidth - rightEdge >= bw + 20) bxp = rightEdge + 12;
-        else if (leftGutter >= bw + 20) bxp = leftGutter - bw - 12;
-        else { bxp = innerWidth - bw - 16; byp = innerHeight - bh - 82; }
-      }
-      bubble.style.left = Math.max(10, Math.min(innerWidth - bw - 10, bxp)) + 'px';
-      bubble.style.top = Math.max(70, Math.min(innerHeight - bh - 76, byp)) + 'px';
+      let bxp = sx + 58, byp = sy - bh + 6, rightSide = true, below = false;
+      if (bxp + bw > innerWidth - 10) { bxp = sx - bw + 6; rightSide = false; }
+      if (byp < 72) { byp = sy + 62; below = true; }
+      bxp = Math.max(10, Math.min(innerWidth - bw - 10, bxp));
+      byp = Math.max(72, Math.min(innerHeight - bh - 76, byp));
+      bubble.style.left = bxp + 'px';
+      bubble.style.top = byp + 'px';
+      bubble.style.borderRadius = below
+        ? (rightSide ? '4px 14px 14px 14px' : '14px 4px 14px 14px')
+        : (rightSide ? '14px 14px 14px 4px' : '14px 14px 4px 14px');
     } else {
       bubble.style.left = '';
       bubble.style.top = '';
+      bubble.style.borderRadius = '';
     }
     const dockEl = document.getElementById('dock'), sfEl = document.getElementById('siteFooter');
     if (dockEl && sfEl) {
