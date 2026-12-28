@@ -1,7 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"></head><body>
 
 <title>Autonomous SRE & Auto-Triage Engine · Case Study by Vaibhav Rastogi</title>
-<meta name="description" content="Autonomous SRE & Incident Auto-Triage: an AI-driven pipeline consuming Kafka error telemetry & generating Jira bugs via MCP. Case study by Vaibhav Rastogi.">
+<meta name="description" content="Jira-CrewAI AI-Driven SRE Automated Triage System: FastAPI, SHA-256 Redis deduplication, 4-agent CrewAI RCA team & Jira Cloud REST v3 ADF tickets. Case study by Vaibhav Rastogi.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -865,11 +865,12 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
 
 <header class="hn" id="hn">
   <div class="hn-in">
-    <a class="hn-back" href="../#work" aria-label="Back to the work" title="Back to the work">‹</a>
+    <a class="hn-back" href="../#files" aria-label="Back to the work" title="Back to the work">‹</a>
     <a class="hn-word" href="../#top">vr.<i>FRAGILE</i></a>
     <nav class="hn-links" aria-label="Site">
       <a href="../#top" data-nav="top">Home</a>
-      <a href="../#work" data-nav="work" class="on">Work</a>
+      <a href="../#files" data-nav="work" class="on">Work</a>
+      <a href="../#innovations" data-nav="innovations">Inventions</a>
       <a href="../#till" data-nav="career">Career</a>
       <a href="../#inside" data-nav="about">About me</a>
     </nav>
@@ -889,15 +890,16 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
   </div>
   <nav class="hn-sheet" id="menuSheet" hidden aria-label="Site menu">
     <a href="../#top">Home <span>THE BOX</span></a>
-    <a href="../#work">Work <span>WHAT WAS INSIDE</span></a>
+    <a href="../#files">Work <span>WHAT WAS INSIDE</span></a>
+    <a href="../#innovations">Inventions <span>PATENTS &amp; LAB</span></a>
     <a href="../#till">Career <span>RECEIPT</span></a>
     <a href="../#inside">About me <span>ALSO INSIDE</span></a>
     <a href="../#siteFooter">Say hi <span>RETURN LABEL</span></a>
     <hr>
-    <a class="sm" href="./" aria-current="page">AI SRE Pipeline <span>CASE 01 · YOU'RE HERE</span></a>
+    <a class="sm" href="./" aria-current="page">AI SRE Pipeline <span>CASE 01 · CURRENT</span></a>
     <a class="sm" href="../payment-engine/">Payment Engine <span>CASE 02</span></a>
     <a class="sm" href="../pizza-api/">Pizza Delivery API <span>CASE 03</span></a>
-    <a class="sm" href="../insurance-prediction/">Insurance Prediction <span>CASE 04 · SUMMARY</span></a>
+    <a class="sm" href="../insurance-prediction/">Insurance Prediction <span>CASE 04</span></a>
   </nav>
 </header>
 
@@ -913,47 +915,80 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
 <!-- ================= HERO ================= -->
 <section class="x-hero" data-placeholder="case-01-hero">
   <div class="x-wrap">
-    <p class="x-eyebrow" data-placeholder="case-01-meta">Case study · Jira - CrewAI Driven Autonomous SRE Automated Triage · Kafka &amp; MCP · Aug–Sept 2026</p>
-    <h1 class="x-h1" data-placeholder="case-01-title">Autonomous SRE error triage: streaming Kafka telemetry to Jira bugs via <em>CrewAI &amp; MCP</em>.</h1>
+    <p class="x-eyebrow" data-placeholder="case-01-meta">Case study · Jira-CrewAI Automated SRE Triage · Python 3.12 · FastAPI · Redis · Jira REST v3 ADF</p>
+    <h1 class="x-h1" data-placeholder="case-01-title">Autonomous SRE triage: turning alert storms into Jira ADF tickets via <em>4-agent CrewAI</em>.</h1>
     <dl class="x-band" data-placeholder="case-01-band">
-      <div data-placeholder="case-01-problem"><dt>Problem</dt><dd>High-throughput payment microservices emit thousands of unstructured error logs, overwhelming on-call developers with false alarms and manual triage.</dd></div>
-      <div data-placeholder="case-01-role"><dt>Role</dt><dd>Backend Systems Engineer, Aug–Sept 2026. Kafka error telemetry consumers, multi-agent CrewAI triage workflows, and Jira MCP integration.</dd></div>
-      <div data-placeholder="case-01-shipped"><dt>Shipped</dt><dd>Autonomous SRE pipeline consuming streaming error telemetry, categorizing incident severities, and auto-generating actionable Jira bug tickets via MCP.</dd></div>
-      <div data-placeholder="case-01-impact"><dt>Impact</dt><dd>Sub-second incident categorization, <b>zero manual triage overhead</b>, and 99.9% telemetry uptime across payment nodes.</dd></div>
+      <div data-placeholder="case-01-problem"><dt>Problem</dt><dd>High-throughput microservices emit bursty duplicate error alerts during outages, overwhelming on-call engineers with alert storms and manual Jira bug authoring.</dd></div>
+      <div data-placeholder="case-01-role"><dt>Role</dt><dd>Backend &amp; AI Systems Engineer. Built universal alert adapters, SHA-256 Redis deduplication, 4-agent CrewAI orchestrator, Python SDK (<code>@triage_on_failure</code>), and Jira REST v3 ADF client.</dd></div>
+      <div data-placeholder="case-01-shipped"><dt>Shipped</dt><dd>Headless FastAPI microservice (<a href="https://github.com/vaibhav2616/Jira-Crew-AI-Driven-SRE-Automated-Triage-System" target="_blank" rel="noopener">GitHub ↗</a>) with free-tier LLM routing (Gemini 2.5 Flash, Ollama, Groq, deterministic fallback) &amp; Docker Compose.</dd></div>
+      <div data-placeholder="case-01-impact"><dt>Impact</dt><dd><b>57 / 57 passing Pytest tests</b> (96% coverage), 0 strict mypy violations, and <b>$0/mo cloud cost</b>.</dd></div>
     </dl>
     <div class="x-cta"><button class="x-tour" type="button" data-semi-tour><canvas class="sm-mini" width="48" height="48" aria-hidden="true"></canvas>Take the 60-second tour</button><span class="x-semi-note">Emo follows you, and points at things as you scroll.</span></div>
   </div>
   <div class="x-wrap wide">
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:14px" id="sreTabs" role="tablist" aria-label="Jira-CrewAI architecture exhibits">
+      <button type="button" class="sre-tab" role="tab" aria-selected="true" data-src="img/sre-architecture-hero.png" data-url="github.com/vaibhav2616/Jira-Crew-AI-Driven-SRE-Automated-Triage-System" data-cap="End-to-end architecture rendered from the repo README &amp; src/: Universal Adapters → SHA-256 Redis Dedup → 4-Agent CrewAI Team → Jira Cloud v3 ADF.">Architecture Overview</button>
+      <button type="button" class="sre-tab" role="tab" aria-selected="false" data-src="img/sre-crewai-pipeline.png" data-url="src/crew/ · 4-Agent Team &amp; $0 LLM Matrix" data-cap="Sequential 4-agent CrewAI investigation (Commander, Forensics, RCA Architect, Runbook SRE) plus zero-cost LLM routing &amp; Pydantic CrewSRETriageResult.">CrewAI 4-Agent Team</button>
+      <button type="button" class="sre-tab" role="tab" aria-selected="false" data-src="img/sre-jira-adf-ticket.png" data-url="jira.atlassian.net/browse/KAN-1042 (ADF v1)" data-cap="Structured 7-section Atlassian Document Format (ADF v1) Jira issue output paired with simulated 5-alert Redis SHA-256 storm suppression.">Jira ADF &amp; Dedup Shield</button>
+      <button type="button" class="sre-tab" role="tab" aria-selected="false" data-src="img/sre-api-coverage.png" data-url="localhost:8000/api/v1/triage/ingest · pytest --cov" data-cap="FastAPI routes, sre_triage_sdk @triage_on_failure decorator, and CI verification: 57/57 passing tests, 96% coverage, 0 mypy errors.">API, SDK &amp; CI Proof</button>
+      <button type="button" class="sre-tab" role="tab" aria-selected="false" data-src="img/sre-payment-telemetry.jpg" data-url="companion: distributed-payment-processing-engine" data-cap="Real UI telemetry from companion PaymentEngine — the upstream payment system integrated in examples/distributed_payment_gateway_demo.py.">Payment Telemetry (Companion)</button>
+    </div>
+    <style>
+      .sre-tab{font:600 13px var(--sans); padding:8px 14px; border-radius:999px; border:1px solid var(--line2); background:var(--paper); color:var(--ink2); cursor:pointer; transition:all .2s ease}
+      .sre-tab:hover{border-color:var(--g); color:var(--ink)}
+      .sre-tab[aria-selected="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+    </style>
     <div class="x-stage">
       <div class="fit desk" data-w="1180">
-        <div class="ui frame p hero-ui" id="heroUi" style="width:1180px" data-note="This is what the on-call engineer sees: autonomous Kafka error log triage, CrewAI diagnostic agents, and auto-generated Jira tickets." data-tour="1">
-          <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">sre.internal/telemetry/kafka-triage</span></div>
-          <div class="hero-screen" style="border-radius:0 0 10px 10px; overflow:hidden; background:#FDFBF7; padding:16px">
-            <img src="img/sre-blueprint.svg" width="1200" height="750" alt="Autonomous SRE Architecture Blueprint &amp; Incident Triage Pipeline" style="width:100%; height:auto; display:block; border-radius:8px">
+        <div class="ui frame p hero-ui" id="heroUi" style="width:1180px" data-note="Switch tabs above to explore the 4-agent CrewAI architecture, Jira ADF output, Redis storm shield, SDK, and companion PaymentEngine telemetry." data-tour="1">
+          <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="sreUrl">github.com/vaibhav2616/Jira-Crew-AI-Driven-SRE-Automated-Triage-System</span></div>
+          <div class="hero-screen" style="border-radius:0 0 10px 10px; overflow:hidden; background:#0B1120; padding:0">
+            <img id="sreMainImg" src="img/sre-architecture-hero.png" width="1440" height="900" alt="Jira-CrewAI Autonomous SRE Automated Triage System Architecture" style="width:100%; height:auto; display:block; transition:opacity .25s ease">
           </div>
         </div>
       </div>
-      <div class="nb mob" data-note="What the engineer sees: streaming Kafka errors, CrewAI multi-agent diagnostics, and instant Jira bug tracking.">
-        <div class="nb-top"><b>Autonomous SRE</b><span>Kafka + CrewAI</span></div>
-        <div class="nb-cover"><small>Incident Auto-Triage</small><b>System Status: <em>Nominal</em></b><span>99.9% Telemetry Uptime</span><span>Sub-Second Triage</span></div>
+      <div class="nb mob" data-note="Autonomous SRE: Redis SHA-256 deduplication, 4 CrewAI agents, and Jira Cloud v3 ADF tickets.">
+        <div class="nb-top"><b>Jira-CrewAI SRE</b><span>FastAPI + Redis</span></div>
+        <div class="nb-cover"><small>Incident Auto-Triage</small><b>57 / 57 Tests <em>96% Cov</em></b><span>0 Strict Mypy Errors</span><span>$0 / mo Cloud Tier</span></div>
         <div class="nb-h">Triaged Incidents</div>
-        <div class="nb-row"><span class="rk">1</span><div><b>Gateway Timeout (HDFC Nodal)</b><p>P1 Severity · Jira #SRE-1042 Created</p></div><em>350ms</em></div>
-        <div class="nb-row"><span class="rk">2</span><div><b>Idempotency Lock Collision</b><p>P2 Severity · Auto-Remediated via Redis</p></div><em>120ms</em></div>
-        <div class="nb-row"><span class="rk">3</span><div><b>Outbox Relay Queue Spike</b><p>P3 Severity · Logged to Alert Channel</p></div><em>80ms</em></div>
+        <div class="nb-row"><span class="rk">1</span><div><b>PoolExhaustionError (payment-gateway)</b><p>High · Jira #KAN-1042 Created (ADF)</p></div><em>1 ticket</em></div>
+        <div class="nb-row"><span class="rk">2</span><div><b>4 Duplicate Storm Alerts</b><p>SHA-256 Redis Hit · TTL 900s</p></div><em>Suppressed</em></div>
+        <div class="nb-row"><span class="rk">3</span><div><b>Stripe Gateway 504 Timeout</b><p>Sentry Webhook · RCA + Rollback</p></div><em>Auto-filed</em></div>
       </div>
     </div>
-    <p class="x-cap">Autonomous Site Reliability Engineering (SRE) Pipeline: Kafka Telemetry &amp; CrewAI Multi-Agent Auto-Triage.</p>
+    <p class="x-cap" id="sreCap">End-to-end architecture rendered from the repo README &amp; src/: Universal Adapters → SHA-256 Redis Dedup → 4-Agent CrewAI Team → Jira Cloud v3 ADF.</p>
   </div>
 </section>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('#sreTabs .sre-tab')];
+  const img = document.getElementById('sreMainImg'), url = document.getElementById('sreUrl'), cap = document.getElementById('sreCap');
+  if (!tabs.length || !img) return;
+  let idx = 0, timer = null;
+  function show(i){
+    idx = i;
+    const b = tabs[i];
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+    img.style.opacity = '0.35';
+    setTimeout(() => { img.src = b.dataset.src; img.style.opacity = '1'; }, 120);
+    url.textContent = b.dataset.url;
+    cap.textContent = b.dataset.cap;
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => { clearInterval(timer); timer = null; show(i); }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    timer = setInterval(() => show((idx + 1) % tabs.length), 5200);
+  }
+})();
+</script>
 
 <!-- ================= WORDS ================= -->
 <section class="x-sec x-words">
   <div class="x-wrap">
     <p class="x-label">Three core concepts</p>
     <dl class="words">
-      <div><dt>Kafka Telemetry Stream</dt><dd>High-throughput partitioned event stream broadcasting structured transaction error logs, latency spikes, and failure severities in real time.</dd></div>
-      <div><dt>CrewAI Multi-Agent Triage</dt><dd>Specialized collaborative AI agents (Log Analyzer, Root Cause Diagnoser, Ticket Author) executing deterministic root cause analysis.</dd></div>
-      <div><dt>Model Context Protocol (MCP)</dt><dd>Standardized tool interface allowing agents to authenticate, search existing bugs, deduplicate, and create Jira tickets programmatically.</dd></div>
+      <div><dt>Universal Adapters</dt><dd>Normalizes Generic microservice alerts, Prometheus Alertmanager webhooks, Sentry payloads, and Python SDK exceptions into a single <code>UniversalAlertPayload</code>.</dd></div>
+      <div><dt>SHA-256 Deduplication</dt><dd>Computes <code>sha256(service:error[:100])</code> in Redis (with fakeredis offline fallback) and suppresses alert storms across a 900s TTL window.</dd></div>
+      <div><dt>Jira Cloud v3 ADF</dt><dd>Builds native 7-section Atlassian Document Format tickets directly via REST API v3 with impact, RCA, anomalies, runbook, rollback commands &amp; trace IDs.</dd></div>
     </dl>
   </div>
 </section>
@@ -1002,7 +1037,7 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
     </div>
     <p class="x-illu">Production incident telemetry captured from distributed payment microservices.</p>
     <div class="x-pull">
-      <p>Manual SRE triage is too slow for financial systems. <b>This autonomous pipeline consumes Kafka error streams, performs multi-agent root cause analysis, and files Jira tickets in under 3 seconds.</b></p>
+      <p>Manual SRE triage is too slow for financial systems. <b>This autonomous pipeline normalizes alerts via universal adapters, deduplicates storms in Redis (SHA-256), runs 4-agent CrewAI root cause analysis, and files structured Jira ADF tickets.</b></p>
     </div>
   </div>
 </section>
@@ -1031,7 +1066,7 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
       <div class="x-ages" data-note="Two failure modes in incident response. Both solved by autonomous CrewAI agents.">
         <div class="ag"><b>Alert Fatigue</b><span>False alarms.</span> On-call engineers ignore notifications when 9 out of 10 alerts require no action.</div>
         <div class="ag"><b>Delayed Triage</b><span>Slow escalation.</span> True critical incidents take 30+ minutes to reach the right domain engineer.</div>
-        <p>So every incident report had to be <mark>deduplicated</mark>, <mark>actionable</mark> and <mark>MCP-integrated</mark>, delivering precision triage without developer fatigue.</p>
+        <p>So every incident report had to be <mark>deduplicated</mark>, <mark>actionable</mark> and <mark>Jira ADF-integrated</mark>, delivering precision triage without developer fatigue.</p>
       </div>
     </div>
     <div class="x-q">
@@ -1051,23 +1086,23 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
   <div class="x-wrap">
     <div class="x-head">
       <p class="x-label"><span>03</span>The Architecture Bet</p>
-      <h2>Kafka error streaming meets multi-agent CrewAI &amp; Jira MCP.</h2>
-      <p>The engineering bet: instead of writing brittle regex rules or paying for expensive black-box APM software, deploy a lightweight Python microservice that listens to Kafka error topics, uses a CrewAI multi-agent team to diagnose the stack trace, and leverages Model Context Protocol (MCP) to manage Jira tickets directly.</p>
+      <h2>Redis SHA-256 storm protection meets 4-agent CrewAI &amp; Jira ADF.</h2>
+      <p>The engineering bet: instead of writing brittle regex rules or paying for expensive black-box APM software, deploy a lightweight FastAPI microservice with universal alert adapters, SHA-256 Redis deduplication, a 4-agent CrewAI SRE team, and native Atlassian Jira REST API v3 (ADF) ticket creation — all running on a 100% free-forever tier.</p>
     </div>
     <div class="x-bet">
-      <div class="wa" data-note="Architectural flow: Kafka event stream to automated Jira ticket creation." data-tour="3">
+      <div class="wa" data-note="Architectural flow: Universal alert adapters &amp; SHA-256 dedup to automated Jira Cloud REST v3 (ADF) ticket creation." data-tour="3">
         <div class="hd"><i>V</i><div><b>Vaibhav Rastogi</b><span>Systems Engineer</span></div></div>
-        <div class="bd"><span class="day">SRE Invariant</span><div class="bb">Can multi-agent AI reliably triage production incidents without hallucinating fake bugs?<i>02:15</i></div><div class="bb me">Yes: deterministic log ingestion via Kafka + schema-enforced prompt chains + Jira MCP deduplication checks. Sub-second triage verified.<i>02:17</i></div></div>
+        <div class="bd"><span class="day">SRE Invariant</span><div class="bb">Can multi-agent AI reliably triage production incidents without hallucinating fake bugs?<i>02:15</i></div><div class="bb me">Yes: deterministic alert adapters + Redis SHA-256 deduplication (900s TTL) + Pydantic-validated CrewAI chains + Jira REST v3 ADF. 57/57 offline tests passing.<i>02:17</i></div></div>
       </div>
       <ol class="x-tl">
-        <li><b>Module 1: Kafka Log Consumer</b><p>Consumes partitioned error telemetry from payment microservices with sub-millisecond lag.</p></li>
-        <li><b>Module 2: CrewAI Diagnostic Team</b><p>Specialized agents: Log Analyzer extracts context; Root Cause Diagnoser evaluates severity; Ticket Author structures bug reports.</p></li>
-        <li class="win"><b>Module 3: Jira MCP Server</b><p>Authenticates against Jira API via MCP, verifies existing tickets to prevent duplicates, and creates comprehensive issues.</p><span class="sticker g" style="--r:2deg">Operational</span></li>
+        <li><b>Module 1: Adapters &amp; SHA-256 Dedup</b><p>Normalizes Generic, Alertmanager &amp; Sentry webhooks and suppresses duplicate alert storms with Redis (900s TTL).</p></li>
+        <li><b>Module 2: 4-Agent CrewAI Team</b><p>Sequential investigation: Incident Commander, Telemetry &amp; Forensics SRE, RCA System Architect, and Runbook &amp; Automation Engineer.</p></li>
+        <li class="win"><b>Module 3: Jira REST v3 (ADF)</b><p>Posts native 7-section Atlassian Document Format tickets directly to Atlassian Jira Cloud with rollback commands &amp; trace IDs.</p><span class="sticker g" style="--r:2deg">Operational</span></li>
       </ol>
     </div>
     <div class="x-handoff">
       <p class="x-label">Autonomous Execution</p>
-      <p>I engineered the full pipeline: <b>from Python async Kafka workers and CrewAI prompt orchestration to the Dockerized Jira MCP integration</b>, eliminating manual bug triage across the engineering stack.</p>
+      <p>I engineered the full pipeline: <b>from FastAPI universal alert adapters and Redis SHA-256 deduplication to 4-agent CrewAI orchestration and Jira Cloud REST v3 (ADF) ticketing</b>, eliminating manual bug triage across the engineering stack.</p>
     </div>
   </div>
 </section>
@@ -1092,30 +1127,30 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
             <span class="ann" style="right:12px;top:128px">No root cause context</span>
           </div><span class="recon">Initial Prototype</span></div>
       <span class="x-arrow" aria-hidden="true">→</span>
-      <div class="side after" data-note="Multi-agent CrewAI pipeline with Model Context Protocol. Intelligent log correlation and automated Jira bug tracking." data-tour="6"><span class="k">Architecture v2 · CrewAI Multi-Agent &amp; MCP</span>
-          <div class="wf"><span class="tag">v2: CrewAI + Jira MCP</span>
+      <div class="side after" data-note="4-agent CrewAI pipeline with Redis SHA-256 deduplication and native Jira Cloud REST v3 (ADF) bug tracking." data-tour="6"><span class="k">Architecture v2 · 4-Agent CrewAI &amp; Jira ADF</span>
+          <div class="wf"><span class="tag">v2: CrewAI + Jira ADF</span>
             <span class="blk" style="left:10px;top:28px;width:46px;height:182px"></span>
             <span class="blk dk" style="left:66px;top:28px;width:170px;height:58px"></span>
             <span class="ln" style="left:76px;top:44px;width:80px;background:#6D756D"></span><span class="ln" style="left:76px;top:62px;width:50px;background:#4E564E"></span>
             <span class="ln" style="left:66px;top:100px;width:170px"></span><span class="ln" style="left:66px;top:116px;width:150px"></span><span class="ln" style="left:66px;top:132px;width:160px"></span><span class="ln" style="left:66px;top:148px;width:130px"></span>
             <span class="blk" style="left:246px;top:28px;right:12px;height:150px"></span>
             <span class="blk" style="right:12px;top:186px;width:26px;height:24px;border-radius:12px;background:#2A2F2A"></span>
-            <span class="ann g" style="left:66px;top:170px; max-width:170px">His pipeline triages streaming errors in under 3 seconds.</span>
-            <span class="ann g" style="right:12px;top:150px">Jira MCP ticket created ↓</span>
+            <span class="ann g" style="left:66px;top:170px; max-width:170px">His pipeline deduplicates storms and triages with 4 CrewAI agents.</span>
+            <span class="ann g" style="right:12px;top:150px">Jira ADF ticket created ↓</span>
           </div><span class="recon">Production Multi-Agent Engine</span></div>
     </div>
     <div class="x-ba2">
-      <div><h3>Autonomous Jira Bug Creation via MCP.</h3><p>Every generated ticket includes the exact correlation ID, sanitized stack trace, affected microservice component, severity rating, and suggested pull request remediation steps.</p></div>
+      <div><h3>Autonomous Jira Bug Creation via REST v3 (ADF).</h3><p>Every generated ticket ships 7 native Atlassian Document Format sections: executive impact, root cause analysis, telemetry anomalies, step-by-step runbook, rollback commands, severity classification, and trace IDs.</p></div>
       <div class="mini contacts p" style="background:#0F172A; border-radius:10px; padding:16px; color:#F8FAFC; font-family:var(--mono); font-size:12px">
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid #334155; padding-bottom:8px">
-          <span style="color:#10B981; font-weight:600">JIRA ISSUE: #SRE-1042</span>
-          <span style="background:#EF4444; color:#fff; padding:1px 6px; border-radius:4px; font-size:10px">SEV-1 (HIGH)</span>
+          <span style="color:#10B981; font-weight:600">JIRA ISSUE: #KAN-1042</span>
+          <span style="background:#EF4444; color:#fff; padding:1px 6px; border-radius:4px; font-size:10px">HIGH</span>
         </div>
-        <div style="margin-top:10px"><b>Summary:</b> Nodal Settlement Gateway Timeout (Bank Acquirer)</div>
-        <div style="opacity:.8; margin-top:4px"><b>Component:</b> PaymentEngine.RelayPoller</div>
-        <div style="opacity:.8; margin-top:4px"><b>Assignee:</b> On-Call Backend Engineer</div>
+        <div style="margin-top:10px"><b>Summary:</b> PoolExhaustionError (payment-gateway)</div>
+        <div style="opacity:.8; margin-top:4px"><b>Service:</b> payment-gateway (sre_triage_sdk)</div>
+        <div style="opacity:.8; margin-top:4px"><b>Dedup Key:</b> sha256(service:error[:100]) · 900s TTL</div>
         <div style="margin-top:8px; background:#1E293B; padding:8px; border-radius:6px; font-size:11px">
-          <b>Remediation:</b> Acquirer circuit breaker failed to trip after 3 timeouts. Check outbox retry backoff.
+          <b>Format:</b> 7-section Atlassian Document Format (ADF v1) posted via <code>POST /rest/api/3/issue</code>.
         </div>
       </div>
     </div>
@@ -1126,7 +1161,7 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
 <!-- ================= BEFORE / AFTER ================= -->
 <section class="x-sec" id="pair">
   <div class="x-wrap wide">
-    <div class="x-pair" data-note="The power of automated SRE triage. Left is chaotic manual incident response; right is the autonomous CrewAI + MCP pipeline." data-tour="6">
+    <div class="x-pair" data-note="The power of automated SRE triage. Left is chaotic manual incident response; right is the autonomous CrewAI + Jira ADF pipeline." data-tour="6">
       <figure class="x-pair-l">
         <div class="fit" data-w="620"><div class="ui pair-before" style="width:620px; height:421px; background:#1E293B; color:#CBD5E1; padding:24px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center">
           <div style="font-size:36px; margin-bottom:12px">🚨</div>
@@ -1137,11 +1172,11 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
         <figcaption><b>Before</b>Manual log hunting, alert fatigue, and chaotic incident reporting.</figcaption>
       </figure>
       <figure class="x-pair-r">
-        <div class="frame pair-shot" style="border-radius:10px; overflow:hidden; background:#FDFBF7; padding:16px"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">sre.internal/telemetry/blueprint</span></div><img src="img/sre-blueprint.svg" width="1200" height="750" alt="Autonomous SRE Architecture Blueprint &amp; Incident Triage Pipeline" loading="lazy" style="border-radius:6px"></div>
-        <figcaption><b>After</b>Autonomous CrewAI SRE pipeline: Kafka telemetry parsed, root cause identified, Jira bug filed in &lt;3s.</figcaption>
+        <div class="frame pair-shot" style="border-radius:10px; overflow:hidden; background:#F4F5F7; padding:0"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">jira.atlassian.net/browse/KAN-1042 · ADF v1</span></div><img src="img/sre-jira-adf-ticket.png" width="1440" height="900" alt="Atlassian Jira Cloud v3 ADF ticket with 7 structured sections and Redis SHA-256 alert storm suppression" loading="lazy" style="width:100%; height:auto; display:block"></div>
+        <figcaption><b>After</b>Autonomous CrewAI 4-agent pipeline: alert deduplicated via Redis SHA-256, root cause diagnosed, structured Jira ADF ticket filed.</figcaption>
       </figure>
     </div>
-    <p class="x-pair-cap">Before automated triage vs after autonomous CrewAI + Jira MCP deployment.</p>
+    <p class="x-pair-cap">Before automated triage vs after autonomous CrewAI + Jira REST v3 (ADF) deployment.</p>
   </div>
 </section>
 
@@ -1157,86 +1192,64 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
   <div class="x-wrap wide">
     <div class="x-feats">
       <article class="x-feat">
-        <div class="x-feat-t"><span class="x-time">Stage 01</span><h3>Kafka Error Stream Ingestion</h3><p>An asynchronous Python worker subscribes to central Kafka error topics, consuming structured JSON telemetry and correlation IDs with zero database overhead.</p><button class="replay" type="button">↻ Replay</button></div>
+        <div class="x-feat-t"><span class="x-time">Stage 01</span><h3>Universal Ingestion &amp; Companion Telemetry</h3><p>Normalizes webhooks from Generic microservices, Prometheus Alertmanager, Sentry, and the <code>sre_triage_sdk</code> decorator (tested directly against the companion Distributed Payment Processing Engine).</p><button class="replay" type="button">↻ Replay</button></div>
         <div class="x-feat-v desk"><div class="mo-v reveal" data-play="brief"><div class="bg"></div>
-          <div class="fit" data-w="760"><div class="ui card-ui p" style="width:760px; border-radius:10px; overflow:hidden; background:#0F172A; padding:24px; color:#F8FAFC; font-family:var(--mono)" data-note="Stage 1: Streaming Kafka error logs consumed with sub-millisecond lag." data-tour="7">
-            <div style="color:#10B981; font-weight:600; margin-bottom:12px">● KAFKA PARTITIONED STREAM: topic.telemetry.payment-errors</div>
-            <div style="font-size:12px; line-height:1.7; opacity:.85">
-              [CONSUMER] Partition 2 | Offset 849102 | Msg ID: evt_99a8b1<br>
-              { "timestamp": "2026-08-20T03:14:02Z", "service": "PaymentEngine", "node": "nodal-clearing-01", "error": "GatewayTimeout", "latency_ms": 5012 }<br>
-              &gt;&gt; Forwarded to CrewAI Log Analyzer Worker in 12ms.
-            </div>
+          <div class="fit" data-w="760"><div class="ui card-ui p" style="width:760px; border-radius:10px; overflow:hidden; background:#0B1120; padding:0" data-note="Stage 1: Companion PaymentEngine real-time firehose wired to sre_triage_sdk via distributed_payment_gateway_demo.py." data-tour="7">
+            <img src="img/sre-payment-telemetry.jpg" alt="Companion PaymentEngine real-time global activity firehose emitting payment telemetry events" width="1200" height="700" loading="lazy" style="width:100%; height:auto; display:block">
           </div></div>
         </div></div>
-        <div class="nb mob" data-note="Kafka error ingestion active: streaming logs consumed and forwarded to triage agents.">
-          <div class="nb-cover"><small>Kafka Consumer</small><b>Error Stream Active</b><span>Sub-Millisecond Lag</span><span>Partitioned</span></div>
-          <div class="nb-act"><span>✦</span><b>Inspect Kafka Lag</b><i>0 pending</i></div>
-          <div class="nb-h">Active Event Topics</div>
-          <div class="nb-row"><span class="rk">1</span><div><b>topic.payment-errors</b><p>Active Consumer Group: SRE-Triage</p></div><em>0ms lag</em></div>
+        <div class="nb mob" data-note="Universal adapters normalize alerts from PaymentEngine, Prometheus, and Sentry.">
+          <div class="nb-cover"><small>Universal Adapters</small><b>Alert Ingestion Live</b><span>Generic · Alertmanager</span><span>Sentry · Python SDK</span></div>
+          <div class="nb-act"><span>✦</span><b>Inspect Route</b><i>/api/v1/triage/ingest</i></div>
+          <div class="nb-h">Active Integrations</div>
+          <div class="nb-row"><span class="rk">1</span><div><b>distributed-payment-gateway</b><p>sre_triage_sdk · @triage_on_failure</p></div><em>Connected</em></div>
         </div>
       </article>
 
       <article class="x-feat">
-        <div class="x-feat-t"><span class="x-time">Stage 02</span><h3>CrewAI Multi-Agent Root Cause Analysis</h3><p>A collaborative agent team decomposes the error: the Log Analyzer parses the stack trace, the Root Cause Diagnoser checks historical failure modes, and the Severity Classifier assigns P0–P3.</p><button class="replay" type="button">↻ Replay</button></div>
+        <div class="x-feat-t"><span class="x-time">Stage 02</span><h3>CrewAI 4-Agent Root Cause Analysis</h3><p>Four specialized agents collaborate sequentially: Incident Commander, Telemetry &amp; Forensics SRE, RCA System Architect, and Runbook &amp; Automation Engineer — powered by free-tier Gemini 2.5 Flash, Ollama, Groq, or deterministic heuristics.</p><button class="replay" type="button">↻ Replay</button></div>
         <div class="x-feat-v desk"><div class="mo-v reveal" data-play="lead"><div class="bg"></div>
-          <div class="fit" data-w="760"><div class="ui card-ui p" style="width:760px; border-radius:10px; overflow:hidden; background:#0F172A; padding:24px; color:#F8FAFC; font-family:var(--mono)" data-note="Stage 2: CrewAI agents collaborating to diagnose root cause and calculate failure severity." data-tour="8">
-            <div style="color:#60A5FA; font-weight:600; margin-bottom:12px">● CREWAI MULTI-AGENT COLLABORATION</div>
-            <div style="font-size:12px; line-height:1.7">
-              <span style="color:#A78BFA">[Agent: Log Analyzer]</span> Extracted stack trace. Root component: RelayPoller.drain_committed_events()<br>
-              <span style="color:#FBBF24">[Agent: Diagnoser]</span> Correlated with bank gateway telemetry. HDFC nodal response degraded (latency &gt;5000ms).<br>
-              <span style="color:#F87171">[Agent: Classifier]</span> Severity assessed: P1 (High Impact). Immediate Jira ticket required.
-            </div>
+          <div class="fit" data-w="760"><div class="ui card-ui p" style="width:760px; border-radius:10px; overflow:hidden; background:#0F172A; padding:0" data-note="Stage 2: 4-agent CrewAI incident team &amp; $0 free-forever LLM provider matrix." data-tour="8">
+            <img src="img/sre-crewai-pipeline.png" alt="CrewAI 4-Agent Incident Response Team and Zero-Dollar LLM Matrix" width="1440" height="900" loading="lazy" style="width:100%; height:auto; display:block">
           </div></div>
         </div></div>
-        <div class="nb mob" data-note="CrewAI agents active: root cause identified and severity classified.">
-          <div class="nb-pad"><div class="nb-name"><b>Root Cause Isolated</b><span class="hot">P1 HIGH</span><em>CrewAI</em></div>
+        <div class="nb mob" data-note="4 CrewAI agents collaborating on root cause analysis and severity.">
+          <div class="nb-pad"><div class="nb-name"><b>Root Cause Isolated</b><span class="hot">HIGH</span><em>CrewAI</em></div>
           <div class="nb-h" style="padding:14px 0 6px">Agent Findings</div>
-          <div class="nb-sig">Log Analyzer<span>Stack trace parsed ✓</span></div>
-          <div class="nb-sig">Diagnoser<span>Gateway degraded ✓</span></div>
-          <div class="nb-sig">Classifier<span>P1 Severity ✓</span></div>
-          <div class="nb-next">✦ Dispatching Jira MCP ticket generation.</div></div>
+          <div class="nb-sig">Commander<span>Severity &amp; blast radius ✓</span></div>
+          <div class="nb-sig">Forensics<span>p99 &amp; pool anomalies ✓</span></div>
+          <div class="nb-sig">RCA Architect<span>Starvation isolated ✓</span></div>
+          <div class="nb-next">✦ Dispatching Jira ADF issue builder.</div></div>
         </div>
       </article>
 
       <article class="x-feat">
-        <div class="x-feat-t"><span class="x-time">Stage 03</span><h3>Jira MCP Automated Bug Filing</h3><p>Using the Model Context Protocol, the Ticket Author agent checks Jira for duplicate active issues, maps the affected codebase repository, and files a structured ticket with remediation instructions.</p><button class="replay" type="button">↻ Replay</button></div>
+        <div class="x-feat-t"><span class="x-time">Stage 03</span><h3>Redis SHA-256 Dedup &amp; Jira Cloud v3 (ADF)</h3><p>Computes <code>sha256(service:error[:100])</code> with 900s TTL in Redis (with fakeredis offline fallback) to suppress duplicate alert storms, then posts rich 7-section Atlassian Document Format tickets to Jira Cloud REST API v3.</p><button class="replay" type="button">↻ Replay</button></div>
         <div class="x-feat-v desk"><div class="mo-v reveal" data-play="voice"><div class="bg"></div>
-          <div class="fit" data-w="760"><div class="ui card-ui p" style="width:760px; border-radius:10px; overflow:hidden; background:#0F172A; padding:24px; color:#F8FAFC; font-family:var(--mono)" data-note="Stage 3: Jira ticket generated via Model Context Protocol (MCP) with zero human intervention." data-tour="9">
-            <div style="color:#34D399; font-weight:600; margin-bottom:12px">● JIRA MCP TOOL EXECUTION: create_issue()</div>
-            <div style="font-size:12px; line-height:1.7; opacity:.9">
-              &gt; Checking active tickets in project 'PAY'... (0 duplicates found)<br>
-              &gt; Calling Jira MCP: create_issue(project="PAY", summary="Nodal Settlement Timeout", priority="High")<br>
-              &gt; <span style="color:#34D399">Success!</span> Created <b style="color:#fff">JIRA-PAY-1042</b> with reproduction steps and stack trace.<br>
-              &gt; Assigned to on-call engineer and posted to #incidents-payment.
-            </div>
+          <div class="fit" data-w="760"><div class="ui card-ui p" style="width:760px; border-radius:10px; overflow:hidden; background:#F4F5F7; padding:0" data-note="Stage 3: 5 rapid alerts deduplicated into 1 rich 7-section Jira Cloud v3 ADF ticket." data-tour="9">
+            <img src="img/sre-jira-adf-ticket.png" alt="Atlassian Jira Cloud v3 ADF Ticket output and Redis SHA-256 Alert Storm Shield" width="1440" height="900" loading="lazy" style="width:100%; height:auto; display:block">
           </div></div>
         </div></div>
-        <div class="nb mob" data-note="Jira MCP ticket created automatically in under 3 seconds.">
-          <div class="nb-pad"><div class="nb-mic"><span>📋</span><p>Jira Ticket Created: #PAY-1042</p></div>
-          <div class="nb-sug"><small>Deduplication</small><b>0 Duplicates</b><i class="ok">✓</i></div>
-          <div class="nb-sug"><small>MCP Tool</small><b>create_issue()</b><i class="ok">✓</i></div>
-          <p class="nb-pend">● Dispatched to on-call Slack channel</p></div>
+        <div class="nb mob" data-note="1 Jira ADF ticket created, 4 duplicate storm alerts suppressed.">
+          <div class="nb-pad"><div class="nb-mic"><span>📋</span><p>Jira Ticket Created: #KAN-1042</p></div>
+          <div class="nb-sug"><small>Storm Shield</small><b>4 Suppressed</b><i class="ok">✓</i></div>
+          <div class="nb-sug"><small>Format</small><b>ADF v1 JSON</b><i class="ok">✓</i></div>
+          <p class="nb-pend">● POST /rest/api/3/issue · 201 Created</p></div>
         </div>
       </article>
 
       <article class="x-feat">
-        <div class="x-feat-t"><span class="x-time">Stage 04</span><h3>Closed-Loop Incident Resolution</h3><p>Once the bug fix is merged and Kafka telemetry confirms the error rate drops below baseline thresholds, the SRE pipeline verifies system recovery and updates ticket status.</p><button class="replay" type="button">↻ Replay</button></div>
+        <div class="x-feat-t"><span class="x-time">Stage 04</span><h3>API Probes, Python SDK &amp; CI Quality Gate</h3><p>Hardened with Kubernetes health checks (<code>/healthz</code>, <code>/livez</code>), strict mypy type safety, ruff linting, Docker Compose orchestration, and 57 fully mocked offline tests achieving 96% code coverage.</p><button class="replay" type="button">↻ Replay</button></div>
         <div class="x-feat-v desk"><div class="mo-v reveal" data-play="listing"><div class="bg"></div>
-          <div class="fit" data-w="760"><div class="ui card-ui p" style="width:760px; border-radius:10px; overflow:hidden; background:#0F172A; padding:24px; color:#F8FAFC; font-family:var(--mono)" data-note="Stage 4: Closed-loop resolution telemetry verifying system health post-remediation." data-tour="10">
-            <div style="color:#FBBF24; font-weight:600; margin-bottom:12px">● CLOSED-LOOP TELEMETRY VERIFICATION</div>
-            <div style="font-size:12px; line-height:1.7; opacity:.9">
-              &gt; PR #142 merged: "Fix outbox retry backoff &amp; trip circuit breaker on nodal timeout"<br>
-              &gt; Kafka error stream monitored for 15 minutes post-deployment.<br>
-              &gt; Error rate: 0.00% (Nominal) | Gateway latency: 18ms.<br>
-              &gt; <span style="color:#10B981">Incident Resolved.</span> Jira #PAY-1042 marked 'Resolved'.
-            </div>
+          <div class="fit" data-w="760"><div class="ui card-ui p" style="width:760px; border-radius:10px; overflow:hidden; background:#0B1120; padding:0" data-note="Stage 4: FastAPI routes, Python SDK decorator, and 57/57 passing tests at 96% coverage." data-tour="10">
+            <img src="img/sre-api-coverage.png" alt="FastAPI API Surface, Python SDK and 57/57 Pytest CI Coverage Verification" width="1440" height="900" loading="lazy" style="width:100%; height:auto; display:block">
           </div></div>
         </div></div>
-        <div class="nb mob" data-note="Closed-loop verification: system recovery verified and ticket auto-resolved.">
-          <div class="nb-pad"><div class="nb-steps"><span class="d">✓ Ingest</span><span class="d">✓ Diagnose</span><span class="d">✓ Ticket</span><span class="a">4 Verify</span></div>
-          <b class="nb-q">Telemetry Verified: 100% Operational</b>
-          <div class="nb-opt"><b>Auto-Resolution</b><span>✓ Error rate 0.00%</span><span>✓ Gateway nominal</span><span class="hl">✓ Incident Closed</span></div>
-          <p class="nb-pend g">System healthy · 0 manual triage hours spent</p></div>
+        <div class="nb mob" data-note="57/57 tests passing, 96% coverage, 0 strict mypy violations.">
+          <div class="nb-pad"><div class="nb-steps"><span class="d">✓ Ingest</span><span class="d">✓ Dedup</span><span class="d">✓ CrewAI</span><span class="a">4 Verified</span></div>
+          <b class="nb-q">CI Pipeline: 57 / 57 Passing</b>
+          <div class="nb-opt"><b>Quality Gate</b><span>✓ 96% Pytest Coverage</span><span>✓ 0 Strict Mypy Errors</span><span class="hl">✓ Docker Ready</span></div>
+          <p class="nb-pend g">$0/mo Free-Tier · 100% offline CI</p></div>
         </div>
       </article>
     </div>
@@ -1250,14 +1263,14 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
       <p class="x-label"><span>06</span>Engineered Trust</p>
       <h2>The agent diagnoses. The engineer commands.</h2>
       <p class="x-rule">Core design invariant: <b>Agents automate repetitive log parsing and ticketing; humans retain full command of code changes and deployments.</b></p>
-      <p>By enforcing strict JSON schemas on agent outputs and performing programmatic deduplication via Jira MCP, the pipeline guarantees zero hallucinated tickets or false alerts.</p>
+      <p>By enforcing strict Pydantic JSON schemas on agent outputs and performing programmatic SHA-256 deduplication in Redis before calling Jira Cloud REST v3 (ADF), the pipeline suppresses alert storms and prevents duplicate tickets.</p>
     </div>
     <div class="x-gates">
-      <div><span>Kafka Stream</span><b>Worker consumes error</b><i>→</i><b class="me">He verifies</b><i>→</i><b>Ingested</b></div>
-      <div><span>CrewAI Triage</span><b>Agents analyze logs</b><i>→</i><b class="me">He inspects</b><i>→</i><b>Diagnosed</b></div>
-      <div><span>Jira MCP Tool</span><b>Pipeline files ticket</b><i>→</i><b class="me">He fixes</b><i>→</i><b>Resolved</b></div>
+      <div><span>Webhook / SDK</span><b>Adapter normalizes alert</b><i>→</i><b class="me">SHA-256 Dedup</b><i>→</i><b>Storm Suppressed</b></div>
+      <div><span>CrewAI Triage</span><b>4 Agents diagnose RCA</b><i>→</i><b class="me">He reviews</b><i>→</i><b>Scoped</b></div>
+      <div><span>Jira REST v3</span><b>ADF ticket auto-filed</b><i>→</i><b class="me">He ships fix</b><i>→</i><b>Resolved</b></div>
     </div>
-    <div class="x-big" data-note="Sub-second incident triage latency achieved across Kafka partitioned telemetry streams." data-tour="9"><b>&lt;<span class="cnt" data-to="1" data-dec="0">1</span>s</b><p>incident diagnosis and classification latency achieved across streaming microservice error logs using CrewAI and async Kafka workers.</p></div>
+    <div class="x-big" data-note="57/57 passing offline Pytest tests with 96% code coverage and 0 strict mypy violations." data-tour="9"><b><span class="cnt" data-to="96" data-dec="0">96</span>%</b><p>code coverage across 57 passing offline Pytest tests covering adapters, Redis deduplication, CrewAI orchestration, SDK decorators, and Jira ADF output.</p></div>
   </div>
 </section>
 
@@ -1272,20 +1285,20 @@ mark{background:linear-gradient(transparent 58%, rgba(255,201,74,.55) 58%); colo
       <h3>Engineered for high-throughput reliability and zero developer burnout.</h3>
       <p>By delegating log analysis and Jira ticketing to an autonomous CrewAI pipeline, developers spend their time writing resilient distributed code rather than fighting alert storms.</p>
     </div>
-    <div class="x-stats" data-note="Verified system performance metrics." data-tour="10">
-      <div><b><span class="cnt" data-to="100">100</span>%</b><span>duplicate ticket elimination via MCP</span></div>
-      <div><b>&lt;<span class="cnt" data-to="3">3</span>s</b><span>end-to-end incident to Jira filing latency</span></div>
-      <div><b><span class="cnt" data-to="99">99</span>.9%</b><span>telemetry consumer pipeline uptime</span></div>
-      <div><b><span class="cnt" data-to="0">0</span></b><span>manual developer triage hours spent</span></div>
+    <div class="x-stats" data-note="Verified CI &amp; repository metrics." data-tour="10">
+      <div><b><span class="cnt" data-to="57">57</span></b><span>passing offline Pytest tests</span></div>
+      <div><b><span class="cnt" data-to="96">96</span>%</b><span>code coverage (src + Python SDK)</span></div>
+      <div><b><span class="cnt" data-to="4">4</span></b><span>specialized CrewAI SRE agents</span></div>
+      <div><b>$<span class="cnt" data-to="0">0</span></b><span>free-tier cloud cost (Gemini/Ollama/Groq)</span></div>
     </div>
-    <p class="x-clients"><span>Tech Stack</span>Python 3.11 · CrewAI · Apache Kafka · Model Context Protocol (MCP) · Jira API · Docker</p>
-    <div class="x-said" data-note="Engineered by Vaibhav Rastogi for high-throughput Site Reliability Engineering."><p><b>"Autonomous SRE isn't about replacing engineers —</b> it's about eliminating repetitive log digging so developers can focus on building resilient systems that don't break."</p></div>
+    <p class="x-clients"><span>Tech Stack</span>Python 3.12 · FastAPI 0.115+ · CrewAI 1.15+ · Redis SHA-256 · Jira REST v3 ADF · Docker Compose</p>
+    <div class="x-said" data-note="Engineered by Vaibhav Rastogi for high-throughput Site Reliability Engineering."><p><b>"Autonomous SRE isn't about replacing engineers —</b> it's about eliminating repetitive alert storms and log digging so developers can focus on building resilient systems that don't break."</p></div>
     <div class="x-reflect">
       <p class="x-label">Engineering Takeaway</p>
-      <blockquote>Reliable AI agent systems require rigid software engineering guardrails: schema validation, idempotent tool interfaces, and clean event-driven architectures.</blockquote>
+      <blockquote>Reliable AI agent systems require rigid software engineering guardrails: schema validation, SHA-256 deduplication, offline fallbacks, and clean adapter interfaces.</blockquote>
       <p class="by">Vaibhav Rastogi, backend &amp; systems engineer</p>
     </div>
-    <div class="x-next"><div><p class="x-label">Next case study</p><a href="../payment-engine/">Distributed Payment Engine →</a></div><p class="fine">Autonomous SRE &amp; Incident Auto-Triage is a production-grade system engineered by Vaibhav Rastogi. Architectural telemetry and multi-agent workflows captured directly from the live pipeline.</p></div>
+    <div class="x-next"><div><p class="x-label">Next case study</p><a href="../payment-engine/">Distributed Payment Engine →</a></div><p class="fine">Note: Architecture, CrewAI, Jira ADF, and CI exhibits are rendered directly from the repository README &amp; schemas (<a href="https://github.com/vaibhav2616/Jira-Crew-AI-Driven-SRE-Automated-Triage-System" target="_blank" rel="noopener">GitHub ↗</a>). Payment firehose telemetry comes from the companion Distributed Payment Processing Engine integrated via <code>sre_triage_sdk</code>.</p></div>
   </div>
 </section>
 </main>
@@ -1685,7 +1698,7 @@ $$("[data-mk]").forEach(function(b){ b.addEventListener("click", function(){ mk(
 .sf-word i{font-style:normal; background:#C8935A; color:#fff; border-radius:6px; padding:5px 8px; font-size:15px; letter-spacing:0; transform:rotate(-4deg); box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.2)}
 .sf-line{margin:16px 0 20px; font:800 clamp(24px,2.6vw,34px)/1.08 "Bricolage Grotesque", sans-serif; letter-spacing:-.025em; max-width:18ch}
 .sf-col{display:flex; flex-direction:column; gap:10px; align-self:end; padding-bottom:4px}
-.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
+.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600; white-space:nowrap} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
 .sf-col small{font:500 10px "DM Mono", monospace; color:#6F6A62; letter-spacing:.06em; text-transform:uppercase; margin-left:4px}
 .sf-k{font:500 11px "DM Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:#6F6A62; margin-bottom:4px}
 .sf-gift{position:relative; display:grid; justify-items:center; gap:12px}
@@ -1766,11 +1779,11 @@ html.gx-open #semi, html.gx-open #semi-say{z-index:210!important}
     </div>
     <nav class="sf-col" aria-label="Work">
       <span class="sf-k">Work</span>
-      <a href="../ai-sre/">AI SRE Pipeline</a><a href="../payment-engine/">Payment Engine <small>summary</small></a><a href="../pizza-api/">Pizza Delivery API</a><a href="../insurance-prediction/">Insurance Prediction <small>summary</small></a>
+      <a href="../ai-sre/">AI SRE Pipeline <small>current</small></a><a href="../payment-engine/">Payment Engine</a><a href="../pizza-api/">Pizza Delivery API</a><a href="../insurance-prediction/">Insurance Prediction</a>
     </nav>
     <nav class="sf-col" aria-label="Elsewhere">
       <span class="sf-k">Elsewhere</span>
-      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode (DSA) ↗</a>
+      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode ↗</a>
     </nav>
     <div class="sf-gift">
       <span class="sf-hint" aria-hidden="true">take a parting gift <svg viewBox="0 0 40 30"><path d="M2 5 C16 2 28 8 33 22 M27 19 l6 4 2-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>

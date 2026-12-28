@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"></head><body>
 <style>.flag,#fbOpen,.hn-fb{display:none!important}</style>
 <meta charset="utf-8">
 <title>Distributed Payment Processing Engine · Case Study by Vaibhav Rastogi</title>
@@ -120,11 +120,12 @@ footer{padding:0 0 40px; font-size:13px; color:var(--ink3)}
 </style><style>:root{--acc:#0062E1}</style>
 <header class="hn" id="hn">
   <div class="hn-in">
-    <a class="hn-back" href="../#work" aria-label="Back to the work" title="Back to the work">‹</a>
+    <a class="hn-back" href="../#files" aria-label="Back to the work" title="Back to the work">‹</a>
     <a class="hn-word" href="../#top">vr.<i>FRAGILE</i></a>
     <nav class="hn-links" aria-label="Site">
       <a href="../#top" data-nav="top">Home</a>
-      <a href="../#work" data-nav="work" class="on">Work</a>
+      <a href="../#files" data-nav="work" class="on">Work</a>
+      <a href="../#innovations" data-nav="innovations">Inventions</a>
       <a href="../#till" data-nav="career">Career</a>
       <a href="../#inside" data-nav="about">About me</a>
     </nav>
@@ -144,7 +145,8 @@ footer{padding:0 0 40px; font-size:13px; color:var(--ink3)}
   </div>
   <nav class="hn-sheet" id="menuSheet" hidden aria-label="Site menu">
     <a href="../#top">Home <span>THE BOX</span></a>
-    <a href="../#work">Work <span>WHAT WAS INSIDE</span></a>
+    <a href="../#files">Work <span>WHAT WAS INSIDE</span></a>
+    <a href="../#innovations">Inventions <span>PATENTS &amp; LAB</span></a>
     <a href="../#till">Career <span>RECEIPT</span></a>
     <a href="../#inside">About me <span>ALSO INSIDE</span></a>
     <a href="../#siteFooter">Say hi <span>RETURN LABEL</span></a>
@@ -152,7 +154,7 @@ footer{padding:0 0 40px; font-size:13px; color:var(--ink3)}
     <a class="sm" href="../ai-sre/">AI SRE Pipeline <span>CASE 01</span></a>
     <a class="sm" href="./" aria-current="page">Payment Engine <span>CASE 02 · CURRENT</span></a>
     <a class="sm" href="../pizza-api/">Pizza Delivery API <span>CASE 03</span></a>
-    <a class="sm" href="../insurance-prediction/">Insurance Prediction <span>CASE 04 · SUMMARY</span></a>
+    <a class="sm" href="../insurance-prediction/">Insurance Prediction <span>CASE 04</span></a>
   </nav>
 </header>
 <main id="top">
@@ -162,14 +164,14 @@ footer{padding:0 0 40px; font-size:13px; color:var(--ink3)}
      GitHub: https://github.com/vaibhav2616/distributed-payment-processing-engine
      ========================================================================== -->
 <section class="top" data-placeholder="case-02-hero"><div class="w">
-  <p class="eb" data-placeholder="case-02-meta"><b>Case 02</b> · Distributed Financial Systems · 2024–25 · Architecture &amp; Telemetry</p>
+  <p class="eb" data-placeholder="case-02-meta"><b>Case 02</b> · Python 3.12 · FastAPI · PostgreSQL 16 · Redis 7 · Redpanda · Clean Architecture &amp; DDD</p>
   <h1 data-placeholder="case-02-title">Institutional-grade high-throughput financial transaction chassis.</h1>
-  <p class="soon"><i>Production Chassis</i><span><b>PaymentEngine:</b> Engineered for distributed high-concurrency payment orchestration across Indian &amp; Global clearing rails. <a href="https://github.com/vaibhav2616/distributed-payment-processing-engine" target="_blank" rel="noopener">GitHub: vaibhav2616/distributed-payment-processing-engine ↗</a></span></p>
+  <p class="soon"><i>Production Chassis</i><span><b>PaymentEngine:</b> Engineered for distributed high-concurrency payment orchestration across Indian &amp; Global clearing rails with <b>131 / 131 passing Pytest tests</b> and <b>0.00% Locust chaos failure rate</b>. <a href="https://github.com/vaibhav2616/distributed-payment-processing-engine" target="_blank" rel="noopener">GitHub: vaibhav2616/distributed-payment-processing-engine ↗</a></span></p>
   <dl class="tldr" data-note="TL;DR: problem, role, what shipped, results." data-placeholder="case-02-tldr">
-    <div data-placeholder="case-02-problem"><dt>Problem</dt><dd>High-concurrency financial payment flows face double-charging under network retries, dual-write inconsistencies between database commits and event stream publishing, and cascading bank gateway failures during traffic spikes.</dd></div>
-    <div data-placeholder="case-02-role"><dt>Role</dt><dd>Backend Systems Engineer &amp; Architect. Designed dual-tier ingress idempotency, transactional outbox pattern with Kafka streaming, multi-acquirer cascading routing with circuit breakers, and an immutable zero-sum double-entry ledger.</dd></div>
-    <div data-placeholder="case-02-shipped"><dt>What shipped</dt><dd>PaymentEngine chassis: Redis distributed locks + PostgreSQL unique key constraints, atomic Unit-of-Work state transitions (PENDING → AUTHORIZED → CAPTURED), Transactional Outbox buffer draining via FOR UPDATE SKIP LOCKED, Smart Multi-Acquirer Gateway Cascade (HDFC, ICICI, SBI, Axis) with autonomous Circuit Breakers, and live Invariant Auditor verifying Δ = ₹0.00.</dd></div>
-    <div data-placeholder="case-02-results"><dt>Results</dt><dd><span class="r"><b>&lt; 45ms</b> Target P99 transaction latency across multi-bank clearing rails.</span><span class="r"><b>Zero double-charges</b> guaranteed by Redis CAS locks and database unique constraints.</span><span class="r"><b>Δ = ₹0.00</b> Mathematical zero-sum double-entry ledger invariant verified live across all captured transactions.</span></dd></div>
+    <div data-placeholder="case-02-problem"><dt>Problem</dt><dd>High-concurrency financial payment flows face double-charging under network retries, DB pool starvation during slow acquirer HTTP calls, dual-write inconsistencies, and cascading bank gateway failures.</dd></div>
+    <div data-placeholder="case-02-role"><dt>Role</dt><dd>Backend Systems Engineer &amp; Architect. Designed dual-tier ingress idempotency (Redis mutex + PostgreSQL UNIQUE), non-blocking 3-phase sagas, transactional outbox relay to Redpanda/Kafka, HMAC-SHA256 webhook verification (300s replay defense), multi-acquirer circuit breakers, and an immutable zero-sum double-entry ledger.</dd></div>
+    <div data-placeholder="case-02-shipped"><dt>What shipped</dt><dd>PaymentEngine chassis &amp; multi-persona Command Centre: atomic Unit-of-Work state transitions (PENDING → AUTHORIZED → CAPTURED), Outbox Relay draining via <code>FOR UPDATE SKIP LOCKED</code> + DLQ, Smart Multi-Acquirer Cascade (HDFC, ICICI, SBI, Axis), compensating refund sagas, and live Invariant Auditor verifying Δ = ₹0.00.</dd></div>
+    <div data-placeholder="case-02-results"><dt>Results</dt><dd><span class="r"><b>131 / 131 Pytest tests (100%)</b> covering double-entry math, idempotency races, circuit breakers, refunds &amp; HMAC webhooks.</span><span class="r"><b>0.00% chaos failure rate</b> in Locust stampede (exact 1-to-9 execution ratio per identical Idempotency-Key).</span><span class="r"><b>Δ = ₹0.00</b> zero-sum double-entry ledger invariant with <code>NUMERIC(18, 4)</code> Decimal arithmetic (zero floats).</span></dd></div>
   </dl>
 </div></section>
 
@@ -207,34 +209,68 @@ footer{padding:0 0 40px; font-size:13px; color:var(--ink3)}
   <figcaption>Live telemetry matrix: Invariant Auditor confirming zero-sum balance, and gateway latency telemetry across HDFC, ICICI, SBI, and Axis Bank.</figcaption></figure>
 </div></section>
 
-<!-- Exhibit 4: Consumer Terminals, Disputes & Global Activity Firehose -->
+<!-- Exhibit 4: Interactive Multi-Portal Command Centre Carousel -->
 <section class="sec"><div class="w">
-  <p class="eb" style="margin-bottom:18px">Merchant Operations &amp; Consumer Terminals</p>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:20px;">
-    <figure><div class="shot"><img src="payment-consumer-disputes.jpg" alt="Consumer Payment Terminal: RuPay Platinum, UPI VPAs, and Dispute Lifecycle" width="600" height="400" loading="lazy"></div>
-    <figcaption>Consumer Terminal &amp; Disputes: Tokenized card vault, virtual UPI VPAs, and automated NPCI T+1 dispute arbitration.</figcaption></figure>
-
-    <figure><div class="shot"><img src="payment-activity-firehose.jpg" alt="Real-Time Global Activity Firehose: Live event stream across NPCI and Kafka relays" width="600" height="400" loading="lazy"></div>
-    <figcaption>Real-Time Global Activity Firehose: Low-latency event streaming across NPCI switch, acquirers, 3DS2 challenge gates, and Kafka relays.</figcaption></figure>
+  <p class="eb" style="margin-bottom:10px">Command Centre Explorer</p>
+  <h2 style="margin-bottom:16px">Consumer, Merchant, Acquirer &amp; Firehose Portals.</h2>
+  <div id="payTabs" role="tablist" aria-label="PaymentEngine portal screenshots" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px">
+    <button type="button" class="pay-tab" role="tab" aria-selected="true" data-src="payment-consumer-disputes.jpg" data-cap="Consumer Terminal &amp; Disputes: Tokenized RuPay card vault, saved payment instruments, and automated NPCI T+1 dispute arbitration lifecycle.">Consumer Disputes</button>
+    <button type="button" class="pay-tab" role="tab" aria-selected="false" data-src="payment-receipts-vpa.jpg" data-cap="UPI VPAs &amp; Electronic Receipts: Linked HDFC/ICICI/SBI handles and real-time cryptographically signed receipt status lookup.">UPI VPAs &amp; Receipts</button>
+    <button type="button" class="pay-tab" role="tab" aria-selected="false" data-src="payment-merchant-operations.jpg" data-cap="Merchant Operations &amp; Nodal KYB: Verified private-limited merchant accounts (Bharat Retail, Zepto Quickmart, Varma Cloud) with live bank routing telemetry.">Merchant Operations</button>
+    <button type="button" class="pay-tab" role="tab" aria-selected="false" data-src="payment-bank-gateways.jpg" data-cap="NPCI UPI 2.0 &amp; Bank Gateway Telemetry: Live health, success rates, and CLOSED circuit breaker states across HDFC, ICICI, SBI &amp; Axis Bank.">Bank Gateways</button>
+    <button type="button" class="pay-tab" role="tab" aria-selected="false" data-src="payment-gateway-telemetry.jpg" data-cap="Real-Time Approval &amp; Health Notifications: Instant toast telemetry confirming merchant payout approval and zero error spikes across gateways.">Health &amp; Alerts</button>
+    <button type="button" class="pay-tab" role="tab" aria-selected="false" data-src="payment-activity-firehose.jpg" data-cap="Real-Time Global Activity Firehose: Continuous low-latency event stream across NPCI switch, acquirers, 3DS2 challenge gates, and Kafka relays.">Activity Firehose</button>
   </div>
+  <figure>
+    <div class="shot" style="background:#0B0F17; padding:10px"><img id="payMainImg" src="payment-consumer-disputes.jpg" alt="PaymentEngine Command Centre Portal Screenshot" width="1200" height="700" style="border-radius:8px; width:100%; height:auto; transition:opacity .25s ease"></div>
+    <figcaption id="payCap">Consumer Terminal &amp; Disputes: Tokenized RuPay card vault, saved payment instruments, and automated NPCI T+1 dispute arbitration lifecycle.</figcaption>
+  </figure>
+  <style>
+    .pay-tab{font:600 13px var(--sans); padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink2); cursor:pointer; transition:all .2s ease}
+    .pay-tab:hover{border-color:var(--acc); color:var(--ink)}
+    .pay-tab[aria-selected="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+  </style>
 </div></section>
 
-<!-- Exhibit 5: Mobile Command Center -->
+<!-- Exhibit 5: Mobile Command Center (4 views) -->
 <section class="sec"><div class="w">
   <p class="eb" style="margin-bottom:18px">Mobile Command Center</p>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px;">
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:18px;">
     <figure><div class="shot"><img src="payment-mobile-hero.jpg" alt="PaymentEngine Mobile Architecture View" width="360" height="640" loading="lazy"></div>
     <figcaption>Mobile Architecture Home: High-concurrency chassis on mobile.</figcaption></figure>
 
-    <figure><div class="shot"><img src="payment-mobile-transactions.png" alt="PaymentEngine Mobile Transactions & Refund Management" width="360" height="640" loading="lazy"></div>
-    <figcaption>Mobile Transactions &amp; Refund Management: Filter by channel, status, and inspect settlement metadata.</figcaption></figure>
+    <figure><div class="shot"><img src="payment-mobile-drawer.png" alt="PaymentEngine Mobile Navigation Drawer" width="360" height="640" loading="lazy"></div>
+    <figcaption>Mobile Navigation Drawer: Quick access to Core, Merchant, Consumer &amp; SRE portals.</figcaption></figure>
+
+    <figure><div class="shot"><img src="payment-mobile-transactions.png" alt="PaymentEngine Mobile Transactions &amp; Refund Management" width="360" height="640" loading="lazy"></div>
+    <figcaption>Mobile Transactions &amp; Refund Management: Filter by channel, status, and inspect metadata.</figcaption></figure>
 
     <figure><div class="shot"><img src="payment-mobile-circuit-breaker.png" alt="PaymentEngine Mobile Circuit Breaker Command Center" width="360" height="640" loading="lazy"></div>
     <figcaption>Mobile Circuit Breaker Command Center: Manual trip and auto-failover controls.</figcaption></figure>
   </div>
 </div></section>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('#payTabs .pay-tab')];
+  const img = document.getElementById('payMainImg'), cap = document.getElementById('payCap');
+  if (!tabs.length || !img) return;
+  let idx = 0, timer = null;
+  function show(i){
+    idx = i;
+    const b = tabs[i];
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+    img.style.opacity = '0.35';
+    setTimeout(() => { img.src = b.dataset.src; img.style.opacity = '1'; }, 120);
+    cap.textContent = b.dataset.cap;
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => { clearInterval(timer); timer = null; show(i); }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    timer = setInterval(() => show((idx + 1) % tabs.length), 4800);
+  }
+})();
+</script>
 </main>
-<div class="w"><nav class="next" aria-label="More case studies"><a href="../pizza-api/"><span class="k">Next case study</span><span class="t">Pizza Delivery API →</span></a><a href="../#work"><span class="k">All work</span><span class="t">Back to the box</span></a></nav></div>
+<div class="w"><nav class="next" aria-label="More case studies"><a href="../pizza-api/"><span class="k">Next case study</span><span class="t">Pizza Delivery API →</span></a><a href="../#files"><span class="k">All work</span><span class="t">Back to the box</span></a></nav></div>
 <script>
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -507,7 +543,7 @@ Object.assign(SEMI, {say, cfg, startTour, stopTour, isTouring: () => touring, se
 .sf-word i{font-style:normal; background:#C8935A; color:#fff; border-radius:6px; padding:5px 8px; font-size:15px; letter-spacing:0; transform:rotate(-4deg); box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.2)}
 .sf-line{margin:16px 0 20px; font:800 clamp(24px,2.6vw,34px)/1.08 "Bricolage Grotesque", sans-serif; letter-spacing:-.025em; max-width:18ch}
 .sf-col{display:flex; flex-direction:column; gap:10px; align-self:end; padding-bottom:4px}
-.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
+.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600; white-space:nowrap} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
 .sf-col small{font:500 10px "DM Mono", monospace; color:#6F6A62; letter-spacing:.06em; text-transform:uppercase; margin-left:4px}
 .sf-k{font:500 11px "DM Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:#6F6A62; margin-bottom:4px}
 .sf-gift{position:relative; display:grid; justify-items:center; gap:12px}
@@ -588,11 +624,11 @@ html.gx-open #semi, html.gx-open #semi-say{z-index:210!important}
     </div>
     <nav class="sf-col" aria-label="Work">
       <span class="sf-k">Work</span>
-      <a href="../ai-sre/">AI SRE Pipeline</a><a href="../payment-engine/">Payment Engine <small>current</small></a><a href="../pizza-api/">Pizza Delivery API</a><a href="../insurance-prediction/">Insurance Prediction <small>summary</small></a>
+      <a href="../ai-sre/">AI SRE Pipeline</a><a href="../payment-engine/">Payment Engine <small>current</small></a><a href="../pizza-api/">Pizza Delivery API</a><a href="../insurance-prediction/">Insurance Prediction</a>
     </nav>
     <nav class="sf-col" aria-label="Elsewhere">
       <span class="sf-k">Elsewhere</span>
-      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode (DSA) ↗</a>
+      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode ↗</a>
     </nav>
     <div class="sf-gift">
       <span class="sf-hint" aria-hidden="true">take a parting gift <svg viewBox="0 0 40 30"><path d="M2 5 C16 2 28 8 33 22 M27 19 l6 4 2-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>

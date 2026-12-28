@@ -1,4 +1,4 @@
-﻿<!doctype html><html><head><style>/* live site: review tools off */ .wbv,#fbOpen,.hn-fb,#drawer,.reacts,.flag,.rv-fab,.rv-bar,.rv-strip,.rv-intro,.rv-drawer,.rv-pop,.rv-pin,.rv-dot,.rv-hover{display:none!important}</style><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><style>/* live site: review tools off */ .wbv,#fbOpen,.hn-fb,#drawer,.reacts,.flag,.rv-fab,.rv-bar,.rv-strip,.rv-intro,.rv-drawer,.rv-pop,.rv-pin,.rv-dot,.rv-hover{display:none!important}</style><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"></head><body>
 <meta charset="utf-8">
 <title>Pizza Delivery REST API · Case Study by Vaibhav Rastogi</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap"><style>
 /* ================= global nav + Semi: identical on every page ================= */
@@ -157,8 +157,8 @@ html.rv .rv-intro{display:block; max-width:1180px; margin:16px auto 0; padding:1
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=DM+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a bright Enterprise Infra-style page. Left-set headlines, wide product frames, pastel module tiles as the recurring object.
-   Single light theme on purpose: it mirrors the product's own white, pastel world. */
+/* Layout: a bright Vesuvio Hearth showcase. Left-set headlines, wide live product frames, pastel module tiles as the recurring object.
+   Single light theme on purpose: it contrasts sharply with the dark stone-oven storefront and KDS. */
 :root{
   --paper:#FFFFFF; --wash:#F7F7FA; --ink:#17171C; --ink2:#4F4F5A; --ink3:#878793; --line:#EAEAF0;
   --coral:#F75961; --coral-ink:#D9343D;
@@ -244,7 +244,7 @@ a.gn-case:hover{background:var(--gn-hover)}
 .meta{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:6px; font-size:14px; color:var(--ink2)}
 .meta b{display:block; font-family:var(--mono); font-weight:400; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3)}
 
-/* stage: the product, with module tiles floating around it like the Enterprise Infra home */
+/* stage: the product, with module tiles floating around it */
 .stage{position:relative; margin-top:clamp(40px,6vw,72px)}
 .asks{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
 .ask{font:600 14px/1.25 var(--body); color:var(--ink2); background:#fff; border:1px solid var(--line); border-radius:999px; padding:9px 14px; cursor:pointer; text-align:left; transition:border-color .2s, color .2s, box-shadow .2s, background .2s}
@@ -261,18 +261,21 @@ a.gn-case:hover{background:var(--gn-hover)}
 .chrome .dots i{width:10px; height:10px; border-radius:50%; background:#E3E3EA; display:block}
 .chrome .url{flex:1; min-width:0; max-width:460px; margin-inline:auto; height:26px; border-radius:8px; background:var(--wash); color:var(--ink3); font:400 12px/26px var(--mono); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-inline:10px}
 .chrome .tag{font:500 11px var(--mono); color:var(--ink3); min-width:60px; text-align:right}
-.vp{position:relative; aspect-ratio:1440/900; overflow:hidden; background:#F2F2F2; max-width:100%}
-.vp img{position:absolute; left:0; top:0; width:100%; height:auto; opacity:0; transition:opacity .45s var(--ease), transform .7s var(--ease); will-change:transform}
+.vp{position:relative; aspect-ratio:1440/900; overflow:hidden; background:#0F172A; max-width:100%}
+.vp img{position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; object-position:top center; opacity:0; transition:opacity .45s var(--ease), transform .7s var(--ease); will-change:transform}
+.vp img.contain{object-fit:contain; object-position:center; background:#0F172A}
 .vp img.on{opacity:1}
+.vp .nav-pair{position:absolute; inset:0; display:flex; justify-content:center; align-items:center; gap:clamp(16px,3vw,36px); padding:22px; background:radial-gradient(circle at 50% 25%, #1E293B 0%, #0F172A 75%); opacity:0; pointer-events:none; transition:opacity .45s var(--ease)}
+.vp .nav-pair.on{opacity:1; pointer-events:auto}
+.vp .nav-pair img{position:static; height:100%; width:auto; max-width:44%; object-fit:contain; opacity:1; border-radius:16px; border:1px solid rgba(255,255,255,.16); box-shadow:0 22px 48px -18px rgba(0,0,0,.65); background:#fff}
 .scrolly .vp img{transition:opacity .45s var(--ease)}
 
 .tile{position:absolute; z-index:3; display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:8px 16px 8px 8px; font-weight:700; font-size:14px; box-shadow:0 18px 40px -16px rgba(40,30,80,.25); white-space:nowrap; animation:bob 7s ease-in-out infinite}
 .tile .ic{width:40px; height:40px; border-radius:10px; display:grid; place-items:center}
 .tile svg{width:22px; height:22px; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-.t1{left:-28px; top:34%; } .t2{right:-30px; top:30%; animation-delay:-2.5s} .t3{right:-24px; bottom:14%; animation-delay:-4.5s} .t4{left:-20px; bottom:8%; animation-delay:-1.2s}
+.t1{left:-48px; top:26%; } .t2{right:-48px; top:24%; animation-delay:-2.5s} .t3{right:-44px; bottom:10%; animation-delay:-4.5s} .t4{left:-44px; bottom:8%; animation-delay:-1.2s}
 @keyframes bob{50%{transform:translateY(-8px)}}
-@media (max-width:1280px){ .t1,.t4{left:10px} .t2,.t3{right:10px} }
-@media (max-width:760px){ .tile{display:none} }
+@media (max-width:1360px){ .tile{display:none} }
 
 /* ---------- metrics ---------- */
 .metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:clamp(40px,6vw,64px)}
@@ -399,6 +402,7 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
     <nav class="hn-links" aria-label="Site">
       <a href="../#top" data-nav="top">Home</a>
       <a href="../#files" data-nav="work" class="on">Work</a>
+      <a href="../#innovations" data-nav="innovations">Inventions</a>
       <a href="../#till" data-nav="career">Career</a>
       <a href="../#inside" data-nav="about">About me</a>
     </nav>
@@ -419,14 +423,15 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
   <nav class="hn-sheet" id="menuSheet" hidden aria-label="Site menu">
     <a href="../#top">Home <span>THE BOX</span></a>
     <a href="../#files">Work <span>WHAT WAS INSIDE</span></a>
+    <a href="../#innovations">Inventions <span>PATENTS &amp; LAB</span></a>
     <a href="../#till">Career <span>RECEIPT</span></a>
     <a href="../#inside">About me <span>ALSO INSIDE</span></a>
     <a href="../#siteFooter">Say hi <span>RETURN LABEL</span></a>
     <hr>
     <a class="sm" href="../ai-sre/">AI SRE Pipeline <span>CASE 01</span></a>
-    <a class="sm" href="../payment-engine/">Payment Engine <span>CASE 02 · SUMMARY</span></a>
-    <a class="sm" href="./" aria-current="page">Pizza Delivery API <span>CASE 03</span></a>
-    <a class="sm" href="../insurance-prediction/">Insurance Prediction <span>CASE 04 · SUMMARY</span></a>
+    <a class="sm" href="../payment-engine/">Payment Engine <span>CASE 02</span></a>
+    <a class="sm" href="./" aria-current="page">Pizza Delivery API <span>CASE 03 · CURRENT</span></a>
+    <a class="sm" href="../insurance-prediction/">Insurance Prediction <span>CASE 04</span></a>
   </nav>
 </header>
 <div class="site-in"><div class="casebar"><span class="cb-t"><b>03</b>Pizza Delivery REST API</span><nav class="chaps" id="chaps" aria-label="Chapters in this case study"></nav></div></div>
@@ -443,31 +448,31 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
 <section class="hero" data-placeholder="case-03-hero">
   <div class="wrap">
     <div class="hero-head">
-      <p class="eyebrow" data-placeholder="case-03-meta">Case study · FastAPI & PostgreSQL · Vesuvio Hearth Ecosystem</p>
-      <h1 data-placeholder="case-03-title">High-throughput order workflows with <span class="hl">FastAPI & SQLAlchemy.</span></h1>
-      <p class="lede" data-placeholder="case-03-lede">Vesuvio Hearth is a production-grade artisanal pizza e-commerce and delivery ecosystem. I architected and implemented the RESTful backend engine handling role-based authentication, order state transitions, real-time dispatch telemetry, and sub-100ms query performance under concurrent load.</p>
-      <dl class="tldr" id="tldr" data-note="TL;DR: problem, role, what shipped, results." data-tour="1" data-placeholder="case-03-tldr">
-        <div data-placeholder="case-03-problem"><dt>Problem</dt><dd>Real-time delivery platforms suffer from concurrency bottlenecks and database locking during peak order rushes. State transitions require strict idempotency and zero race conditions.</dd></div>
-        <div data-placeholder="case-03-role"><dt>Role</dt><dd>Backend Systems Engineer, 2025. REST schema architecture, SQLAlchemy ORM query optimization, JWT authentication, and Docker containerization.</dd></div>
-        <div data-placeholder="case-03-shipped"><dt>What shipped</dt><dd>Vesuvio Hearth API: Role-based auth workflows (Customer, Crafter, Dispatcher, Admin), dynamic pricing calculations, live 25-minute order tracking engine, and OpenAPI specs.</dd></div>
-        <div data-placeholder="case-03-results"><dt>Results</dt><dd><span class="r"><b>&lt;100ms</b> P99 latency verified under 100+ concurrent stress test users</span><span class="r"><b>13 / 13</b> comprehensive test suites passing with 98% Pytest coverage</span><span class="r"><b>70%</b> reduction in deployment setup time via multi-stage Docker containerization</span></dd></div>
+      <p class="eyebrow" data-placeholder="case-03-meta">Case study · FastAPI &amp; SQLAlchemy 2.0 · Vesuvio Hearth (Live on Railway)</p>
+      <h1 data-placeholder="case-03-title">High-throughput order workflows with <span class="hl">FastAPI &amp; SQLAlchemy.</span></h1>
+      <p class="lede" data-placeholder="case-03-lede">Vesuvio Hearth is a full-stack Neapolitan pizza delivery and Kitchen Dispatch platform deployed live on Railway. Built with FastAPI, SQLAlchemy 2.0, Pydantic, JWT RBAC, INR ₹ pricing, SliceWallet loyalty, and a segregated staff Kitchen Display System (<code>/kitchen</code>).</p>
+      <dl class="tldr" id="tldr" data-note="TL;DR: live Railway deployment, RBAC, SliceWallet, and 13/13 passing tests." data-tour="1" data-placeholder="case-03-tldr">
+        <div data-placeholder="case-03-problem"><dt>Problem</dt><dd>Delivery apps must separate customer ordering from kitchen operations while keeping wallet balances, coupon discounts, GST math, and concurrent order state transitions strictly consistent.</dd></div>
+        <div data-placeholder="case-03-role"><dt>Role</dt><dd>Full-Stack &amp; Backend Engineer. Designed the REST schema, SQLAlchemy 2.0 ORM (SQLite WAL / PostgreSQL), PBKDF2:SHA256 + JWT RBAC, SliceWallet ledger, and responsive storefront + KDS.</dd></div>
+        <div data-placeholder="case-03-shipped"><dt>What shipped</dt><dd>Storefront (<a href="https://pizza-delivery-api-production.up.railway.app" target="_blank" rel="noopener">live ↗</a>), segregated staff KDS (<a href="https://pizza-delivery-api-production.up.railway.app/kitchen" target="_blank" rel="noopener">/kitchen ↗</a>), Swagger UI (<a href="https://pizza-delivery-api-production.up.railway.app/docs" target="_blank" rel="noopener">/docs ↗</a>), INR coupons (<code>FIRSTBITE</code>, <code>SLICE100</code>, <code>CHEESELOVER</code>, <code>FREEDEL</code>), and SliceWallet.</dd></div>
+        <div data-placeholder="case-03-results"><dt>Results</dt><dd><span class="r"><b>13 / 13</b> automated unit &amp; integration tests passing (auth, RBAC, wallet refunds, pricing &amp; <code>/kitchen</code> routes)</span><span class="r"><b>₹500 + 5%</b> SliceWallet welcome bonus &amp; automatic cashback with instant cancel refunds</span><span class="r"><b>3 live routes</b> deployed on Railway: Storefront, Kitchen KDS, and Swagger OAS 3.1</span></dd></div>
       </dl>
       <div class="tour-cta"><button class="sm-tourbtn" type="button" data-semi-tour><canvas class="sm-mini" width="48" height="48" aria-hidden="true"></canvas>Take the 60-second tour</button><span>Prefer to be walked through it? Emo points at what matters.</span></div>
     </div>
 
     <div class="stage">
-      <p class="asks-label"><span class="live" aria-hidden="true"></span>Production Showcase: Multi-Role E-Commerce Platform & Dispatch Deck</p>
-      <div class="asks" id="asks" role="group" aria-label="Questions Insights answers"></div>
-      <div class="frame" id="heroFrame" data-note="Vesuvio Hearth platform showcase: PWA mobile interface and live dispatch telemetry deck." data-tour="2">
-        <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="heroUrl">api.vesuvio-hearth.internal/docs</span><span class="tag" id="heroTag">FastAPI</span></div>
+      <p class="asks-label"><span class="live" aria-hidden="true"></span>Interactive Product Showcase — click a question to swap live Vesuvio Hearth UI frames</p>
+      <div class="asks" id="asks" role="group" aria-label="Questions about Vesuvio Hearth"></div>
+      <div class="frame" id="heroFrame" data-note="Live Vesuvio Hearth screenshots from GitHub &amp; Railway: cascading showcase, storefront hero, menu gallery, promo engine, and KDS." data-tour="2">
+        <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="heroUrl">pizza-delivery-api-production.up.railway.app/</span><span class="tag" id="heroTag">Showcase</span></div>
         <div class="vp" id="heroVp">
-          <img class="on" src="img/cascading_stack_showcase.png" alt="Vesuvio Hearth Pizzeria Ecosystem Product Experience Showcase" width="2400" height="1500">
+          <img class="on" src="img/cascading_stack_showcase.png" alt="Vesuvio Hearth Neapolitan Pizza Delivery Product Experience Showcase" width="2400" height="1500">
         </div>
       </div>
-      <div class="tile t1" aria-hidden="true"><span class="ic" style="background:var(--lav)"><svg viewBox="0 0 24 24" stroke="#6461DE"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span>Announcements</div>
-      <div class="tile t2" aria-hidden="true"><span class="ic" style="background:var(--aqua)"><svg viewBox="0 0 24 24" stroke="#1E9BB0"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/></svg></span>Attendance</div>
-      <div class="tile t3" aria-hidden="true"><span class="ic" style="background:var(--butter)"><svg viewBox="0 0 24 24" stroke="#D18A00"><rect x="6" y="3" width="13" height="18" rx="2"/><circle cx="12.5" cy="9" r="2"/><path d="M9.5 15h6M9.5 18h4"/></svg></span>Progress reports</div>
-      <div class="tile t4" aria-hidden="true"><span class="ic" style="background:var(--blush)"><svg viewBox="0 0 24 24" stroke="#F75961"><path d="M5 20V10M10 20V5M15 20v-7M20 20v-4"/></svg></span>Analytics</div>
+      <div class="tile t1" aria-hidden="true"><span class="ic" style="background:var(--lav)"><svg viewBox="0 0 24 24" stroke="#6461DE"><path d="M12 2L2 19h20L12 2z"/><circle cx="12" cy="14" r="1.5"/><circle cx="9.5" cy="11" r="1"/></svg></span>Menu &amp; Relics</div>
+      <div class="tile t2" aria-hidden="true"><span class="ic" style="background:var(--aqua)"><svg viewBox="0 0 24 24" stroke="#1E9BB0"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>Deals &amp; Coupons</div>
+      <div class="tile t3" aria-hidden="true"><span class="ic" style="background:var(--butter)"><svg viewBox="0 0 24 24" stroke="#D18A00"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 10h18"/></svg></span>SliceWallet</div>
+      <div class="tile t4" aria-hidden="true"><span class="ic" style="background:var(--blush)"><svg viewBox="0 0 24 24" stroke="#F75961"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span>Kitchen KDS</div>
     </div>
 
   </div>
@@ -477,20 +482,20 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
   <div class="wrap">
     <div class="ch-head">
       <p class="eyebrow">Where it started</p>
-      <h2>Analytics was one tile among many.</h2>
+      <h2>From plain CRUD JSON to a full-stack Edible UI ecosystem.</h2>
     </div>
     <div class="split">
       <div class="prose">
-        <p>Enterprise Infra's home is a grid of modules: announcements, attendance, classroom review, calendar, family communication, progress reports. Every one of them produces data. Who read the announcement. Who turned in the essay. Who has missed nine days of school.</p>
-        <p>The data existed. What a head of school or a DP coordinator lacked was <strong>one place to read it</strong>, at the level they think at: the whole school, a year group, a subject, a class, one student.</p>
-        <p>The first explorations organised that place the way the database does: report types in a sidebar, then a list of students to click into. It was complete, and it made the leader do the analysis.</p>
+        <p>A pizza API shouldn't stop at raw curl examples. I built <strong>Vesuvio Hearth</strong> around real Indian rupee commerce: Pure Veg / Non-Veg FSSAI dot indicators, 100% beef/buff-free recipes, 4-size dynamic pricing (S/M/L/XL), free delivery above ₹399, and 5% GST invoice splits.</p>
+        <p>Every endpoint powers an actual browser surface — from the <strong>500°C wood-fired stone oven preloader</strong> and Pizza Crafter modal to the segregated staff Kitchen Display System at <code>/kitchen</code> guarded by <code>is_staff=True</code> RBAC.</p>
+        <p>All client calls use relative paths (<code>/orders/...</code>, <code>/auth/...</code>), allowing zero-config testing across desktop, mobile PWA, and Railway production.</p>
       </div>
-      <figure style="margin:0; min-width:0" data-note="Analytics, bottom left, between Calendar and Progress reports. A tile among tiles. That was the problem." data-tour="3">
+      <figure style="margin:0; min-width:0" data-note="Live desktop storefront hero: Delivery/Takeaway toggle, top navigation, 500°C stone oven badge, and key delivery SLAs." data-tour="3">
         <div class="frame">
-          <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">vesuvio-hearth.internal/dispatch</span><span class="tag">2023–24</span></div>
-          <div class="vp"><img class="on" src="img/dp-home.webp" alt="The DP Home screen: pastel tiles for Announcements, Attendance Dashboard, Classroom Review, Calendar, Family Communication, Progress Reports and Analytics, then DP core projects CAS, EE and TOK, then My classes" width="1440" height="900" loading="lazy"></div>
+          <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">pizza-delivery-api-production.up.railway.app/</span><span class="tag">Desktop</span></div>
+          <div class="vp"><img class="on" src="img/pc_product_hero.png" alt="Vesuvio Hearth desktop storefront hero with Delivery and Takeaway switcher, 500°C beechwood oven banner, and CTAs" width="1440" height="900" loading="lazy"></div>
         </div>
-        <figcaption class="cap">The DP Home a coordinator lands on. Analytics sits bottom left, next to everything it measures.</figcaption>
+        <figcaption class="cap">The live Vesuvio Hearth desktop storefront served directly by FastAPI static mounting on Railway.</figcaption>
       </figure>
     </div>
   </div>
@@ -500,25 +505,25 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
   <div class="wrap">
     <div class="ch-head">
       <p class="eyebrow">Scope</p>
-      <h2>Four families of insight, one sidebar.</h2>
-      <p class="lede">I split Insights by the question being asked, not by the data source. Each family has its own landing page and goes deeper from there.</p>
+      <h2>Four decoupled layers, one FastAPI gateway.</h2>
+      <p class="lede">Separated strictly into domain services (AuthService, OrderService, MenuService), SQLAlchemy 2.0 ORM models, RBAC dependencies, and zero-build SPA frontends.</p>
     </div>
-    <div class="map" data-note="Four families, split by the question, not the data source. Leaders don&#x27;t think in tables." data-tour="5">
+    <div class="map" data-note="Four clean layers covering storefront UX, INR commerce logic, RBAC kitchen dispatch, and FastAPI persistence." data-tour="5">
       <article class="fam">
-        <div class="hd"><span class="ic" style="background:var(--aqua)"><svg viewBox="0 0 24 24" stroke="#1E9BB0"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-3-5.2"/></svg></span><div><h3>User analytics</h3><span class="who">Admins</span></div></div>
-        <div class="bd"><p class="ask2">How often do users sign in to the platform?</p><div class="chips"><span>Students</span><span>Staff</span><span>Families</span><span>Visitors</span><span>Daily / weekly</span></div></div>
+        <div class="hd"><span class="ic" style="background:var(--aqua)"><svg viewBox="0 0 24 24" stroke="#1E9BB0"><path d="M12 2L2 19h20L12 2z"/><circle cx="12" cy="14" r="1.5"/></svg></span><div><h3>Storefront &amp; Relics</h3><span class="who">Customers</span></div></div>
+        <div class="bd"><p class="ask2">Browse artisanal pies with historical lore &amp; veg filters?</p><div class="chips"><span>Margherita 1889</span><span>Pure Veg</span><span>4 Sizes</span><span>Pizza Crafter</span><span>FSSAI Dots</span></div></div>
       </article>
       <article class="fam">
-        <div class="hd"><span class="ic" style="background:var(--lav)"><svg viewBox="0 0 24 24" stroke="#6461DE"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><div><h3>Usage analytics</h3><span class="who">Admins</span></div></div>
-        <div class="bd"><p class="ask2">Are people using the modules we pay for?</p><div class="chips"><span>Unit planning</span><span>Tasks &amp; LEs</span><span>Class stream</span><span>Portfolio</span><span>Announcements</span><span>Messaging</span><span>Attendance</span></div></div>
+        <div class="hd"><span class="ic" style="background:var(--lav)"><svg viewBox="0 0 24 24" stroke="#6461DE"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><div><h3>SliceWallet &amp; Deals</h3><span class="who">Loyalty &amp; Billing</span></div></div>
+        <div class="bd"><p class="ask2">Atomic Rupee payments, promos &amp; auto-refunds?</p><div class="chips"><span>₹500 Bonus</span><span>5% Cashback</span><span>FIRSTBITE</span><span>SLICE100</span><span>5% GST</span></div></div>
       </article>
       <article class="fam">
-        <div class="hd"><span class="ic" style="background:var(--blush)"><svg viewBox="0 0 24 24" stroke="#F75961"><path d="M5 20V10M10 20V5M15 20v-7M20 20v-4"/></svg></span><div><h3>Performance</h3><span class="who">Coordinators, leaders</span></div></div>
-        <div class="bd"><p class="ask2">How is the overall academic performance of DP like?</p><div class="chips"><span>Year group</span><span>Subject</span><span>Class</span><span>DP · MYP · UbD</span></div></div>
+        <div class="hd"><span class="ic" style="background:var(--blush)"><svg viewBox="0 0 24 24" stroke="#F75961"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></span><div><h3>Kitchen Dispatch</h3><span class="who">Staff RBAC Only</span></div></div>
+        <div class="bd"><p class="ask2">Real-time KDS queue protected by is_staff=True?</p><div class="chips"><span>/kitchen KDS</span><span>10s Auto-Poll</span><span>Audio Bell</span><span>Print KOT</span><span>Live Revenue</span></div></div>
       </article>
       <article class="fam">
-        <div class="hd"><span class="ic" style="background:var(--butter)"><svg viewBox="0 0 24 24" stroke="#D18A00"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h3>Student insights</h3><span class="who">Coordinators, teachers</span></div></div>
-        <div class="bd"><p class="ask2">How has the student's overall performance been like?</p><div class="chips"><span>Overview</span><span>Gradebook</span><span>Attendance</span><span>Class stream</span><span>AI overview</span></div></div>
+        <div class="hd"><span class="ic" style="background:var(--butter)"><svg viewBox="0 0 24 24" stroke="#D18A00"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h3>Auth &amp; API Core</h3><span class="who">Developers</span></div></div>
+        <div class="bd"><p class="ask2">Typed contracts, secure tokens &amp; automated tests?</p><div class="chips"><span>FastAPI</span><span>SQLAlchemy 2.0</span><span>JWT Bearer</span><span>PBKDF2:SHA256</span><span>13/13 Tests</span></div></div>
       </article>
     </div>
   </div>
@@ -527,32 +532,30 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
 <section class="ch" id="questions">
   <div class="wrap">
     <div class="ch-head">
-      <p class="eyebrow">The principle</p>
-      <h2>Every chart is titled with the question it answers.</h2>
-      <p class="lede">A label like "Read rate by recipient" asks the reader to work out why it matters. A question tells them before they look at a single bar. These are titles from the shipped designs, kept in the school's own words.</p>
+      <p class="eyebrow">Key Workflows</p>
+      <h2>Interactive customization &amp; instant promo validation.</h2>
+      <p class="lede">Real customer flows backed by live FastAPI routes — from custom sourdough crust pricing in the Pizza Crafter to server-side minimum-order checks on coupon codes.</p>
     </div>
-    <div class="qwall" data-note="Every chart title is a question. Sounds small. It&#x27;s the whole product." data-tour="6">
-      <span>How is the overall academic performance of DP like?</span>
-      <span>How often do users sign in to the platform?</span>
-      <span>Are users reading the announcements sent?</span>
-      <span>How has the student's overall performance been like?</span>
-      <span>How are individual subjects performing in DP?</span>
-      <span>How has year group performance over grading periods been like?</span>
-      <span>How are the students performing in the year group?</span>
-      <span>How are individual classes performing in DP?</span>
-      <span>How is announcements being used across the school?</span>
-      <span>How is the overall performance of MYP like?</span>
+    <div class="qwall" data-note="Real API contracts driving every storefront interaction — zero hardcoded client totals." data-tour="6">
+      <span>GET /orders/menu?veg_only=true</span>
+      <span>POST /orders/coupons/validate</span>
+      <span>POST /orders/order (SliceWallet)</span>
+      <span>DELETE /orders/order/delete/{id}</span>
+      <span>GET /auth/wallet &amp; ledger</span>
+      <span>PUT /orders/order/status/{id}</span>
+      <span>GET /orders/stats (Staff KPIs)</span>
+      <span>POST /auth/addresses (6-digit PIN)</span>
     </div>
-    <div class="vs" data-note="Left: who exists. Right: who needs you. Same data, different job." data-tour="7">
+    <div class="vs" data-note="Left: live 4-step Pizza Crafter customization modal. Right: live INR promo coupon validation grid." data-tour="7">
       <figure>
-        <div class="frame"><div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">Batch of 2024 · Gradebook analytics</span><span class="tag">Early</span></div>
-          <div class="vp"><img class="on" src="img/early-exploration.webp" alt="Early exploration: a sidebar of report types and a plain list of students with their classes" width="1440" height="900" loading="lazy"></div></div>
-        <figcaption><span class="pill">Early</span>Reports named by type. The list shows who exists, not who needs attention.</figcaption>
+        <div class="frame"><div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">vesuvio-hearth · Craft Margherita Speciale</span><span class="tag">Crafter</span></div>
+          <div class="vp"><img class="on" src="img/vesuvio-crafter-modal.png" alt="Live Pizza Crafter modal showing crust style, size selector, gourmet add-ons, and real-time INR price calculation" width="1440" height="900" loading="lazy"></div></div>
+        <figcaption><span class="pill">Customize</span>4-step Pizza Crafter: Hand-Tossed, Thin, Cheese-Stuffed (+₹79), Gluten-Free (+₹99), sizes &amp; gourmet add-ons.</figcaption>
       </figure>
       <figure>
-        <div class="frame"><div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">Analytics · Year group analytics</span><span class="tag">Final</span></div>
-          <div class="vp"><img class="on" src="img/yeargroup-overview.webp" alt="Final year group analytics: a question as the chart title, batch averages, and the number of students at risk per year group" width="1440" height="900" loading="lazy"></div></div>
-        <figcaption><span class="pill win">Final</span>The question leads, the answer follows, and students at risk are counted in red on every row.</figcaption>
+        <div class="frame"><div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">vesuvio-hearth · Deals &amp; Promo Codes</span><span class="tag">Coupons</span></div>
+          <div class="vp"><img class="on" src="img/vesuvio-deals-coupons.png" alt="Live Vesuvio Hearth promo coupons screen displaying FIRSTBITE, SLICE100, CHEESELOVER, and FREEDEL codes" width="1440" height="900" loading="lazy"></div></div>
+        <figcaption><span class="pill win">Live</span>Server-validated promo codes enforcing minimum order values, percentage caps &amp; free-delivery thresholds.</figcaption>
       </figure>
     </div>
   </div>
@@ -561,22 +564,25 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
 <section class="ch" id="navigation">
   <div class="wrap">
     <div class="ch-head">
-      <p class="eyebrow">The decision</p>
-      <h2>Three ways to move between modules. <span class="hl">One won.</span></h2>
-      <p class="lede">Usage analytics covers seven modules, and Enterprise Infra keeps adding more. I explored the same Announcements page three ways and judged each one by how it would hold up as the module count grew.</p>
+      <p class="eyebrow">Multi-Surface Architecture</p>
+      <h2>Three distinct UIs. <span class="hl">One backend engine.</span></h2>
+      <p class="lede">Instead of cramming staff tools, mobile ordering, and API specs into one cluttered view, Vesuvio Hearth isolates each persona onto a dedicated route served from the same FastAPI process.</p>
     </div>
-    <div class="navtabs" role="tablist" aria-label="Navigation explorations">
-      <button class="navtab" role="tab" id="nt0" aria-selected="false" aria-controls="navPanel">Filter dropdown</button>
-      <button class="navtab" role="tab" id="nt1" aria-selected="false" aria-controls="navPanel">Tabs</button>
-      <button class="navtab" role="tab" id="nt2" aria-selected="true" aria-controls="navPanel">Module as navigation <span class="won">Shipped</span></button>
+    <div class="navtabs" role="tablist" aria-label="Surface comparisons">
+      <button class="navtab" role="tab" id="nt0" aria-selected="false" aria-controls="navPanel">Mobile PWA (Hero + Menu)</button>
+      <button class="navtab" role="tab" id="nt1" aria-selected="false" aria-controls="navPanel">Kitchen KDS (/kitchen)</button>
+      <button class="navtab" role="tab" id="nt2" aria-selected="true" aria-controls="navPanel">Swagger OpenAPI (/docs) <span class="won">Live</span></button>
     </div>
-    <div class="navgrid" id="navPanel" role="tabpanel" aria-labelledby="nt2" data-note="Dropdown hides seven modules. Tabs break at module eight. The sidebar scales. He shipped the responsive navigation." data-tour="8">
+    <div class="navgrid" id="navPanel" role="tabpanel" aria-labelledby="nt2" data-note="Every persona gets its own clean surface: mobile shoppers, kitchen pizzaiolos behind RBAC, and API integrators on Swagger UI." data-tour="8">
       <div class="frame">
-        <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="navUrl">Analytics · Usage analytics · Announcements</span><span class="tag" id="navTag">Type 2</span></div>
+        <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="navUrl">pizza-delivery-api-production.up.railway.app/docs</span><span class="tag" id="navTag">OAS 3.1</span></div>
         <div class="vp" id="navVp">
-          <img src="img/nav-type1-filter.webp" alt="Type 1: the module is chosen from a Module filter dropdown at the top right" width="1440" height="900" loading="lazy">
-          <img src="img/nav-type3-tabs.webp" alt="Type 3: modules shown as a row of tabs above the page" width="1440" height="900" loading="lazy">
-          <img class="on" src="img/nav-type2-navigation.webp" alt="Type 2: each module is an item nested under Usage analytics in the sidebar" width="1440" height="900">
+          <div class="nav-slide nav-pair" aria-label="Mobile PWA hero and menu views side by side">
+            <img src="img/phone_product_hero.png" alt="Mobile PWA storefront hero with docked 5-tab bottom navigation bar (Menu, Deals, Crafter, Tracker, Wallet)" width="500" height="1000" loading="lazy">
+            <img src="img/phone_product_menu_cropped.png" alt="Mobile PWA menu view showing Margherita Speciale, Pure Veg filter, FSSAI badges, and 4 pizza size buttons" width="500" height="1000" loading="lazy">
+          </div>
+          <img class="nav-slide" src="img/vesuvio-kitchen-kds.png" alt="Segregated Kitchen Command and Dispatch Center login gate protecting live order queue KPIs" width="1440" height="900" loading="lazy">
+          <img class="nav-slide on" src="img/vesuvio-swagger-docs.png" alt="FastAPI Swagger UI v2.0.0 OAS 3.1 listing Authentication and Orders endpoints with JWT Bearer Authorize" width="1440" height="900">
           <div class="pins" id="pins" aria-hidden="true"></div>
         </div>
       </div>
@@ -588,48 +594,48 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
 <section class="ch" id="drill">
   <div class="wrap">
     <div class="ch-head">
-      <p class="eyebrow">Drill-down</p>
-      <h2>From the whole school to one student.</h2>
-      <p class="lede">Each level answers its own question and points at the next one. A coordinator can start at "how is DP doing?" and end on the one student who needs a conversation this week.</p>
+      <p class="eyebrow">Order Lifecycle</p>
+      <h2>From storefront hero to kitchen dispatch.</h2>
+      <p class="lede">Scroll through each live stage of a customer order — landing on the stone-oven storefront, selecting a pie, tracking its 4 baking stages, and securing kitchen fulfillment behind RBAC.</p>
     </div>
     <div class="scrolly">
       <div class="steps" id="dsteps">
         <article class="step" data-i="0">
-          <span class="lv"><b>1</b>Programme</span>
-          <h3>Is DP doing well this semester?</h3>
-          <p class="qline">How is the overall academic performance of DP like?</p>
-          <p>Two batches side by side, by IB grade or by score. The table underneath keeps the number that matters most on every row: students at risk.</p>
-          <div class="facts"><span>Batch of 2022 <b>36.5</b></span><span>Batch of 2023 <b>32.4</b></span><span class="risk">At risk <b>24</b> and <b>12</b></span></div>
+          <span class="lv"><b>1</b>Storefront</span>
+          <h3>Instant ordering mode &amp; hero entry</h3>
+          <p class="qline">Delivery (30 min) or Takeaway (15 min) right in the top bar.</p>
+          <p>Toggle modes to waive delivery fees dynamically, inspect the 500°C stone-oven story, and jump straight into Menu, Pizza Crafter, or Deals &amp; Offers.</p>
+          <div class="facts"><span>Free delivery <b>₹399+</b></span><span>Prep timer <b>25 min</b></span><span>Rating <b>4.9 ★</b></span></div>
         </article>
         <article class="step" data-i="1">
-          <span class="lv"><b>2</b>Year group</span>
-          <h3>Which students in this batch need help?</h3>
-          <p class="qline">How has year group performance over grading periods been like?</p>
-          <p>The batch page opens with the count, then the trend, then the names. Top performers and students at risk of failing sit next to each other, so nobody has to export a spreadsheet to find either list.</p>
-          <div class="facts"><span>Students <b>120</b></span><span>Avg. IB total <b>32.4</b></span><span class="risk">At risk <b>24</b></span><span>Top performers <b>18</b></span></div>
+          <span class="lv"><b>2</b>Grand Hearth Exhibition</span>
+          <h3>Curated culinary relics &amp; FSSAI filtering</h3>
+          <p class="qline">Every item displays lore, tasting notes, veg/non-veg badge &amp; 4 sizes.</p>
+          <p>Pure Veg filtering, live ingredient search, and instant size multiplier pricing across Classic, Vegetarian, Meat Lovers, Specialty, Sides, and Desserts.</p>
+          <div class="facts"><span>Catalog <b>11 items</b></span><span>Currency <b>INR ₹</b></span><span>Beef/Buff Free <b>100%</b></span></div>
         </article>
-        <article class="step" data-i="2" data-note="Q4 drops to 25 out of 45. You saw it before you read a label. That&#x27;s the job." data-tour="9">
-          <span class="lv"><b>3</b>Student</span>
-          <h3>What is going on with Arjun?</h3>
-          <p class="qline">How has the student's overall performance been like?</p>
-          <p>Quarter grades, presence, assessment and eCoursework completion, then every subject with weak quarters marked in red. The fourth quarter drop to 25 out of 45 is the first thing you see.</p>
-          <div class="facts"><span>Q1–Q3 <b>32 · 32 · 38</b></span><span class="risk">Q4 <b>25/45</b></span><span>Presence <b>80%</b></span><span>Assessments <b>75%</b></span></div>
+        <article class="step" data-i="2" data-note="Four transparent order stages from receipt through stone-oven baking to doorstep delivery." data-tour="9">
+          <span class="lv"><b>3</b>Order Tracker</span>
+          <h3>Real-time kitchen &amp; courier pipeline</h3>
+          <p class="qline">1. Order Received → 2. Stone Oven Baking → 3. Out For Delivery → 4. Delivered.</p>
+          <p>Orders transition deterministically via staff PUT endpoints, triggering automatic 5% SliceWallet cashback upon delivery and printable GST/FSSAI tax invoices.</p>
+          <div class="facts"><span>Cashback <b>5%</b></span><span>Pending cancel <b>Auto-refund</b></span><span>Tax <b>5% GST</b></span></div>
         </article>
         <article class="step" data-i="3">
-          <span class="lv"><b>4</b>Student · Attendance</span>
-          <h3>Is it attendance?</h3>
-          <p>The same student, one tab over. Attendance, gradebook and class stream share the student's header, so switching context never loses the person you are looking at.</p>
+          <span class="lv"><b>4</b>Kitchen KDS</span>
+          <h3>Segregated staff dispatch behind JWT RBAC</h3>
+          <p>Isolated <code>/kitchen</code> dashboard guarded by <code>is_staff=True</code> authorization, complete with revenue KPIs, 10-second auto-polling, KOT printing, and audio order alerts.</p>
         </article>
       </div>
       <div class="pinwrap">
-        <div class="crumbs" id="crumbs" aria-hidden="true"><span class="on">DP</span><span>Batch of 2023</span><span>Arjun Rao</span><span>Attendance</span></div>
+        <div class="crumbs" id="crumbs" aria-hidden="true"><span class="on">Storefront</span><span>Menu</span><span>Tracker</span><span>Kitchen KDS</span></div>
         <div class="frame">
-          <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="dUrl">Analytics · Performance · Year group analytics</span><span class="tag" id="dTag">Level 1</span></div>
+          <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="dUrl">pizza-delivery-api-production.up.railway.app/</span><span class="tag" id="dTag">Stage 1</span></div>
           <div class="vp" id="dVp">
-            <img class="on" src="img/yeargroup-overview.webp" alt="Year group analytics for DP" width="1440" height="900" loading="lazy">
-            <img src="img/yeargroup-batch.webp" alt="Batch of 2023: performance overview, trend across grading periods, top performers, students at risk, subject averages and a distribution of students by IB total" width="1440" height="3368" loading="lazy">
-            <img src="img/student-overview.webp" alt="Student insights for Arjun Rao: quarterly IB grades, presence, completion rates, subject performance table and completion charts" width="1440" height="2943" loading="lazy">
-            <img src="img/student-attendance.webp" alt="Student insights, attendance view for the same student" width="1440" height="1117" loading="lazy">
+            <img class="on" src="img/pc_product_hero.png" alt="Vesuvio Hearth desktop hero view" width="1440" height="900" loading="lazy">
+            <img src="img/vesuvio-menu-gallery.png" alt="Grand Hearth Exhibition menu showing Margherita Speciale, Pure Veg toggle, and 4 sizes" width="1440" height="900" loading="lazy">
+            <img src="img/vesuvio-tracker.png" alt="Live 4-stage Real-Time Kitchen and Courier Tracker" width="1440" height="900" loading="lazy">
+            <img src="img/vesuvio-kitchen-kds.png" alt="Segregated staff Kitchen Command and Dispatch Center login and blurred KPI dashboard" width="1440" height="900" loading="lazy">
           </div>
         </div>
       </div>
@@ -641,12 +647,12 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
   <div class="wrap">
     <div class="ch-head">
       <p class="eyebrow">Outcome</p>
-      <h2>Schools used it, and kept using it.</h2>
+      <h2>Shipped, tested &amp; live on Railway.</h2>
     </div>
-    <div class="big" data-note="92% satisfaction. I&#x27;d still ask what the other 8% wanted." data-tour="10">
-      <div class="row"><span class="n">85%</span><div><h3>Adoption in three months</h3><p>Measured from launch across schools on Enterprise Infra.</p></div></div>
-      <div class="row"><span class="n">92%</span><div><h3>Satisfaction</h3><p>From the leaders and coordinators using Insights.</p></div></div>
-      <div class="row"><span class="n">70%</span><div><h3>Weekly AI insights use</h3><p>Seven in ten users come back to AI insights every week.</p></div></div>
+    <div class="big" data-note="13/13 passing tests covering auth, RBAC, coupons, wallet refunds, pricing multipliers, and /kitchen routes." data-tour="10">
+      <div class="row"><span class="n">13/13</span><div><h3>Automated tests passing</h3><p>Verifying auth, wallet welcome bonus, address book CRUD, coupon discounts, RBAC isolation, order refunds, and static <code>/kitchen</code> routes.</p></div></div>
+      <div class="row"><span class="n">₹500</span><div><h3>SliceWallet welcome bonus</h3><p>Instant registration credit paired with 5% delivery cashback and automatic pending-order refunds.</p></div></div>
+      <div class="row"><span class="n">3 UIs</span><div><h3>Deployed live from one FastAPI app</h3><p>Customer storefront (<code>/</code>), segregated staff Kitchen KDS (<code>/kitchen</code>), and Swagger OAS 3.1 (<code>/docs</code>).</p></div></div>
     </div>
   </div>
 </section>
@@ -659,7 +665,7 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
   <button type="button" id="rvOpen">See all feedback</button>
 </div>
 <aside class="rv-drawer" id="rvDrawer" hidden role="dialog" aria-modal="true" aria-label="Your feedback">
-  <header><b>Your feedback</b><p>Copy this and paste it into Claude Code. Nothing here leaves your browser.</p></header>
+  <header><b>Your feedback</b><p>Copy this feedback note. Nothing here leaves your browser.</p></header>
   <pre id="rvText"></pre>
   <footer><button type="button" class="pri" id="rvCopy">Copy</button><button type="button" id="rvClear">Clear all</button><button type="button" id="rvClose">Close</button></footer>
 </aside>
@@ -670,7 +676,7 @@ footer{padding-block:28px; font-size:13px; color:var(--ink3)}
     <div>
       <p class="eyebrow" style="margin-bottom:10px" id="nextLbl">Next case study</p>
       <a class="go" id="nextGo" href="../insurance-prediction/"><em id="nextName" style="font-style:normal">Insurance Premium Prediction</em> <span aria-hidden="true">→</span></a>
-      <p id="nextLine" style="margin-top:8px; color:var(--ink2)">End-to-end ML pipeline predicting insurance premiums with R²=0.87 &amp; sub-150ms predictions.</p>
+      <p id="nextLine" style="margin-top:8px; color:var(--ink2)">AegisGuard underwriting engine: RandomForestClassifier (Low/Medium/High), explainability &amp; live Vercel UI.</p>
     </div>
     <a class="back" href="../#files">Back to the box</a>
   </div>
@@ -945,13 +951,13 @@ var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 
-/* ---------- hero: questions drive the product frame ---------- */
+/* ---------- hero: questions drive the live product frame ---------- */
 var QS = [
-  {q:"How fast does the order dispatch pipeline process peak requests?", img:"img/yeargroup-overview.webp", h:900, y:0, url:"vesuvio.api/dispatch/orders/p99-telemetry", tag:"FastAPI"},
-  {q:"How does JWT authentication protect role-based driver routes?", img:"img/user-analytics.webp", h:1440, w:1269, y:0, url:"vesuvio.api/auth/roles/jwt-bearer", tag:"JWT"},
-  {q:"How are real-time order status events communicated to clients?", img:"img/nav-type2-navigation.webp", h:900, y:0, url:"vesuvio.api/orders/live-status", tag:"Webhooks"},
-  {q:"How does database query indexing keep latency under 100ms?", img:"img/yeargroup-batch.webp", h:3368, y:380, url:"vesuvio.api/db/pool/performance", tag:"PostgreSQL"},
-  {q:"How does live driver GPS tracking calculate delivery ETAs?", img:"img/student-overview.webp", h:2943, y:180, url:"vesuvio.api/tracking/fleet/driver-telemetry", tag:"Dispatch"}
+  {q:"How does Vesuvio Hearth unify desktop, mobile & dispatch?", img:"img/cascading_stack_showcase.png", h:1500, w:2400, y:0, url:"pizza-delivery-api-production.up.railway.app/", tag:"Showcase"},
+  {q:"How is the 500°C Neapolitan storefront structured?", img:"img/pc_product_hero.png", h:900, w:1440, y:0, url:"pizza-delivery-api-production.up.railway.app/#hero", tag:"Desktop"},
+  {q:"How do Pure Veg FSSAI badges & 4 pizza sizes work?", img:"img/vesuvio-menu-gallery.png", h:900, w:1440, y:0, url:"pizza-delivery-api-production.up.railway.app/#menu", tag:"Menu"},
+  {q:"How do FIRSTBITE, SLICE100 & FREEDEL coupons validate?", img:"img/vesuvio-deals-coupons.png", h:900, w:1440, y:0, url:"pizza-delivery-api-production.up.railway.app/#deals", tag:"Coupons"},
+  {q:"How is the Kitchen Display System guarded by RBAC?", img:"img/vesuvio-kitchen-kds.png", h:900, w:1440, y:0, url:"pizza-delivery-api-production.up.railway.app/kitchen", tag:"KDS"}
 ];
 var asks = $("#asks"), hvp = $("#heroVp"), hcur = 0, auto = null, himgs = [];
 himgs[0] = $("img", hvp);
@@ -970,7 +976,7 @@ function heroImg(i){
   hvp.appendChild(im); himgs[i] = im; return im;
 }
 function placeHero(){
-  himgs.forEach(function(im, i){ if(!im){return;} var d = QS[i], s = hvp.clientWidth / (d.w || 1440); im.style.transform = "translateY(" + (-d.y * s) + "px)"; });
+  himgs.forEach(function(im){ if(im) im.style.transform = ""; });
 }
 function showQ(i){
   hcur = i; var d = QS[i], im = heroImg(i);
@@ -996,22 +1002,22 @@ if(!RM && "IntersectionObserver" in window){
   $$(".m .n").forEach(function(n){ mio.observe(n); });
 }
 
-/* ---------- navigation comparator ---------- */
+/* ---------- multi-surface comparator ---------- */
 var NAV = [
-  {url:"Analytics · Usage analytics", tag:"Type 1", verdict:"Filter dropdown: the module hides in a menu.",
-   boxes:[[1031,32,214,40],[8,197,232,36]], pins:[[1245,30],[245,197]],
-   notes:["Switching module means opening a menu at the top right, every time.","The sidebar says Usage analytics for all seven modules, so it can't tell you where you are."],
-   s:[["Shows where you are","no"],["Scales past seven modules","yes"],["One click to switch","no"]]},
-  {url:"Analytics · Usage analytics", tag:"Type 3", verdict:"Tabs: clear, until the row runs out.",
-   boxes:[[272,105,800,48]], pins:[[1078,105]],
-   notes:["Seven modules already fill the bar at 1440px. An eighth has nowhere to go, and on narrower screens the row would have to scroll or wrap.","Tabs also push the page down by 70px, before a single number shows."],
-   s:[["Shows where you are","yes"],["Scales past seven modules","no"],["One click to switch","yes"]]},
-  {url:"Analytics · Usage analytics · Announcements", tag:"Type 2", verdict:"Module as navigation: every module is a place.",
-   boxes:[[0,235,240,250],[272,22,200,60]], pins:[[240,235],[472,22]],
-   notes:["Modules nest under Usage analytics in the sidebar, the same pattern as Performance and Messaging, so there is one way to move around Insights.","The page title names the module, and each module can have its own address a leader can bookmark or share.","New modules become one more line in the list."],
-   s:[["Shows where you are","yes"],["Scales past seven modules","yes"],["One click to switch","yes"]]}
+  {url:"pizza-delivery-api-production.up.railway.app/#menu (mobile)", tag:"Mobile PWA", verdict:"Mobile-first ordering with docked 5-tab bar.",
+   boxes:[], pins:[],
+   notes:["Native bottom navigation bar exposes Menu, Deals, Crafter, Tracker, and Wallet within one thumb reach.","Relative API paths (/orders, /auth) keep phone and desktop ordering unified with zero CORS hacks."],
+   s:[["Zero horizontal scroll","yes"],["Staff endpoints isolated","yes"],["INR & FSSAI badges","yes"]]},
+  {url:"pizza-delivery-api-production.up.railway.app/kitchen", tag:"Staff KDS", verdict:"Strictly segregated Kitchen Display System.",
+   boxes:[], pins:[],
+   notes:["Dedicated /kitchen route requires JWT Bearer authentication with is_staff=True privilege.","Displays live INR revenue KPIs, 10s auto-polling, KOT printing, and audio order bells without cluttering customer pages."],
+   s:[["Zero customer UI bleed","yes"],["Staff RBAC enforced","yes"],["Live 10s auto-poll","yes"]]},
+  {url:"pizza-delivery-api-production.up.railway.app/docs", tag:"OAS 3.1", verdict:"Self-documenting FastAPI Swagger UI v2.0.0.",
+   boxes:[], pins:[],
+   notes:["Auto-generated OpenAPI 3.1 schema documents every Auth, Wallet, Address Book, Menu, Coupon, and Dispatch route.","Interactive Bearer token Authorize button enables instant live endpoint verification right in the browser."],
+   s:[["Live schema sync","yes"],["JWT Bearer testable","yes"],["13/13 tests passing","yes"]]}
 ];
-var navImgs = $$("img", $("#navVp")), pinsEl = $("#pins"), notesEl = $("#notes");
+var navImgs = $$(".nav-slide", $("#navVp")), pinsEl = $("#pins"), notesEl = $("#notes");
 function pct(v, of){ return (v / of * 100) + "%"; }
 function showNav(i){
   var d = NAV[i];
@@ -1035,12 +1041,12 @@ $$(".navtab").forEach(function(t, i){
 });
 showNav(2);
 
-/* ---------- drill-down: scroll moves through levels, and down each page ---------- */
+/* ---------- drill-down: scroll moves through live order lifecycle ---------- */
 var D = [
-  {url:"Analytics · Performance · Year group analytics", tag:"Level 1"},
-  {url:"Analytics · Year group analytics · Batch of 2023", tag:"Level 2"},
-  {url:"Student insights · Arjun Rao · Overview", tag:"Level 3"},
-  {url:"Student insights · Arjun Rao · Attendance", tag:"Level 3"}
+  {url:"pizza-delivery-api-production.up.railway.app/", tag:"Stage 1"},
+  {url:"pizza-delivery-api-production.up.railway.app/#menu", tag:"Stage 2"},
+  {url:"pizza-delivery-api-production.up.railway.app/#tracker", tag:"Stage 3"},
+  {url:"pizza-delivery-api-production.up.railway.app/kitchen", tag:"Stage 4"}
 ];
 var dsteps = $$("#dsteps .step"), dvp = $("#dVp"), dimgs = $$("img", dvp), crumbs = $$("#crumbs span"), dcur = -1, ticking = false;
 function setStep(i){
@@ -1055,10 +1061,7 @@ function onScroll(){
   var vh = window.innerHeight, mid = vh * 0.5, active = 0;
   dsteps.forEach(function(s, k){ if(s.getBoundingClientRect().top < mid){ active = k; } });
   setStep(active);
-  var r = dsteps[active].getBoundingClientRect(), p = Math.min(1, Math.max(0, (mid - r.top) / Math.max(1, r.height)));
-  var im = dimgs[active], s = dvp.clientWidth / 1440, ih = (+im.getAttribute("height")) * s, room = Math.max(0, ih - dvp.clientHeight);
-  dimgs.forEach(function(x){ if(x !== im){ x.style.transform = ""; } });
-  im.style.transform = "translateY(" + (-room * (RM ? 0 : p)).toFixed(1) + "px)";
+  dimgs.forEach(function(x){ x.style.transform = ""; });
 }
 window.addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
 window.addEventListener("resize", onScroll);
@@ -1076,7 +1079,7 @@ if(window.ResizeObserver){ new ResizeObserver(centrePin).observe(pinwrap); }
 window.addEventListener("resize", centrePin); centrePin();
 
 /* chapters: segments fill as you read; click to jump */
-var CH = [["Start","start"],["Scope","scope"],["Questions","questions"],["Navigation","navigation"],["Drill-down","drill"],["Outcome","outcome"]];
+var CH = [["Start","start"],["Scope","scope"],["Workflows","questions"],["Surfaces","navigation"],["Lifecycle","drill"],["Outcome","outcome"]];
 var chapsEl = $("#chaps");
 chapsEl.innerHTML = CH.map(function(c){ return '<a class="chap" href="#' + c[1] + '"><span>' + c[0] + '</span><i><b></b></i></a>'; }).join("");
 var chapEls = $$(".chap", chapsEl), secs = CH.map(function(c){ return document.getElementById(c[1]); });
@@ -1150,7 +1153,7 @@ fab.addEventListener('click', () => setRv(!root.classList.contains('rv')));
 
 /* ----- intro ----- */
 const intro = document.createElement('div'); intro.className = 'rv-intro';
-intro.innerHTML = '<b>Review mode.</b> Under each section: <b>Keep</b>, <b>Change</b> or <b>Cut</b>, plus a note. <b>Pin a note</b> lets you click any line, screen or number and comment on exactly that. <b>See all feedback</b> gives you one block to paste into Claude Code.';
+intro.innerHTML = '<b>Review mode.</b> Under each section: <b>Keep</b>, <b>Change</b> or <b>Cut</b>, plus a note. <b>Pin a note</b> lets you click any line, screen or number and comment on exactly that.';
 $('.hero .wrap').appendChild(intro);
 
 /* ----- section strips ----- */
@@ -1249,7 +1252,7 @@ addEventListener('resize', placeDots); setTimeout(placeDots, 600);
 /* ----- drawer ----- */
 const drawer = $('#rvDrawer');
 function text(){
-  const L = ['Enterprise Infra case study · review feedback', ''];
+  const L = ['Vesuvio Hearth case study · review feedback', ''];
   const secs = SECS.filter(([id]) => st.sec[id] && (st.sec[id].v || st.sec[id].note));
   L.push('SECTIONS'); if (!secs.length) L.push('(none yet)');
   secs.forEach(([id, l]) => { const v = st.sec[id]; L.push(`- [${(v.v || 'no verdict').toUpperCase()}] ${l}${v.note ? ': ' + v.note.trim() : ''}`); });
@@ -1285,7 +1288,7 @@ setRv(false);
 .sf-word i{font-style:normal; background:#C8935A; color:#fff; border-radius:6px; padding:5px 8px; font-size:15px; letter-spacing:0; transform:rotate(-4deg); box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.2)}
 .sf-line{margin:16px 0 20px; font:800 clamp(24px,2.6vw,34px)/1.08 "Bricolage Grotesque", sans-serif; letter-spacing:-.025em; max-width:18ch}
 .sf-col{display:flex; flex-direction:column; gap:10px; align-self:end; padding-bottom:4px}
-.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
+.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600; white-space:nowrap} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
 .sf-col small{font:500 10px "DM Mono", monospace; color:#6F6A62; letter-spacing:.06em; text-transform:uppercase; margin-left:4px}
 .sf-k{font:500 11px "DM Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:#6F6A62; margin-bottom:4px}
 .sf-gift{position:relative; display:grid; justify-items:center; gap:12px}
@@ -1366,11 +1369,11 @@ html.gx-open #semi, html.gx-open #semi-say{z-index:210!important}
     </div>
     <nav class="sf-col" aria-label="Work">
       <span class="sf-k">Work</span>
-      <a href="../ai-sre/">AI SRE Pipeline</a><a href="../payment-engine/">Payment Engine <small>summary</small></a><a href="../pizza-api/">Pizza Delivery API</a><a href="../insurance-prediction/">Insurance Prediction <small>summary</small></a>
+      <a href="../ai-sre/">AI SRE Pipeline</a><a href="../payment-engine/">Payment Engine</a><a href="../pizza-api/">Pizza Delivery API <small>current</small></a><a href="../insurance-prediction/">Insurance Prediction</a>
     </nav>
     <nav class="sf-col" aria-label="Elsewhere">
       <span class="sf-k">Elsewhere</span>
-      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode (DSA) ↗</a>
+      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode ↗</a>
     </nav>
     <div class="sf-gift">
       <span class="sf-hint" aria-hidden="true">take a parting gift <svg viewBox="0 0 40 30"><path d="M2 5 C16 2 28 8 33 22 M27 19 l6 4 2-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>

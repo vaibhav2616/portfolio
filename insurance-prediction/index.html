@@ -1,7 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"></head><body>
 <style>.flag,#fbOpen,.hn-fb{display:none!important}</style>
 <meta charset="utf-8">
 <title>Insurance Premium Prediction · Case Study by Vaibhav Rastogi</title>
+<meta name="description" content="AegisGuard Insurance Premium Prediction: FastAPI, Pydantic V2, Scikit-Learn ColumnTransformer + RandomForestClassifier, actuarial explainability, and live Vercel UI by Vaibhav Rastogi.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap"><style>
 /* ================= global nav + Semi: identical on every page ================= */
 .hn{--hn-paper:#FBF7EE; --hn-card:#FFFFFF; --hn-ink:#16130F; --hn-ink2:#4F4A42; --hn-ink3:#6F6A62; --hn-line:#E3DACA; --hn-yellow:#FFD23F; --hn-kraft:#C8935A; --hn-hover:#F0E7D6;
@@ -120,11 +121,12 @@ footer{padding:0 0 40px; font-size:13px; color:var(--ink3)}
 </style><style>:root{--acc:#0C66E4}</style>
 <header class="hn" id="hn">
   <div class="hn-in">
-    <a class="hn-back" href="../#work" aria-label="Back to the work" title="Back to the work">‹</a>
+    <a class="hn-back" href="../#files" aria-label="Back to the work" title="Back to the work">‹</a>
     <a class="hn-word" href="../#top">vr.<i>FRAGILE</i></a>
     <nav class="hn-links" aria-label="Site">
       <a href="../#top" data-nav="top">Home</a>
-      <a href="../#work" data-nav="work" class="on">Work</a>
+      <a href="../#files" data-nav="work" class="on">Work</a>
+      <a href="../#innovations" data-nav="innovations">Inventions</a>
       <a href="../#till" data-nav="career">Career</a>
       <a href="../#inside" data-nav="about">About me</a>
     </nav>
@@ -144,7 +146,8 @@ footer{padding:0 0 40px; font-size:13px; color:var(--ink3)}
   </div>
   <nav class="hn-sheet" id="menuSheet" hidden aria-label="Site menu">
     <a href="../#top">Home <span>THE BOX</span></a>
-    <a href="../#work">Work <span>WHAT WAS INSIDE</span></a>
+    <a href="../#files">Work <span>WHAT WAS INSIDE</span></a>
+    <a href="../#innovations">Inventions <span>PATENTS &amp; LAB</span></a>
     <a href="../#till">Career <span>RECEIPT</span></a>
     <a href="../#inside">About me <span>ALSO INSIDE</span></a>
     <a href="../#siteFooter">Say hi <span>RETURN LABEL</span></a>
@@ -152,7 +155,7 @@ footer{padding:0 0 40px; font-size:13px; color:var(--ink3)}
     <a class="sm" href="../ai-sre/">AI SRE Pipeline <span>CASE 01</span></a>
     <a class="sm" href="../payment-engine/">Payment Engine <span>CASE 02</span></a>
     <a class="sm" href="../pizza-api/">Pizza Delivery API <span>CASE 03</span></a>
-    <a class="sm" href="./" aria-current="page">Insurance Prediction <span>CASE 04 · SUMMARY</span></a>
+    <a class="sm" href="./" aria-current="page">Insurance Prediction <span>CASE 04 · CURRENT</span></a>
   </nav>
 </header>
 <main id="top">
@@ -164,60 +167,201 @@ footer{padding:0 0 40px; font-size:13px; color:var(--ink3)}
      - Figures & Metric Callouts: .w figure, .nums
      ========================================================================== -->
 <section class="top" data-placeholder="case-04-hero"><div class="w">
-  <p class="eb" data-placeholder="case-04-meta"><b>Case 04</b> · Insurance Premium Prediction · Machine Learning &amp; Deployment</p>
+  <p class="eb" data-placeholder="case-04-meta"><b>Case 04</b> · AegisGuard · Insurance Premium Underwriting AI</p>
   <h1 data-placeholder="case-04-title">Predicting Insurance Premiums with ML, FastAPI &amp; Streamlit.</h1>
-  <p class="soon"><i>Production Spec</i><span><b>End-to-end Machine Learning Pipeline &amp; Deployment</b> achieving R² = 0.87, sub-150ms prediction latency, and interactive Streamlit UI. View repository on <a href="https://github.com/vaibhav2616/Insurance-Premium-Prediction" target="_blank" rel="noopener">GitHub ↗</a>.</span></p>
-  <dl class="tldr" data-note="Machine Learning regression pipeline, sub-150ms inference, and Streamlit user interface." data-placeholder="case-04-tldr">
-    <div data-placeholder="case-04-problem"><dt>Problem</dt><dd>Traditional actuarial pricing tables rely on static heuristics and coarse categorization, leading to inaccurate quotes, lack of transparent risk factor attribution, and high calculation latency for client quotes.</dd></div>
-    <div data-placeholder="case-04-role"><dt>Role</dt><dd>Machine Learning &amp; Backend Engineer · Engineered multi-factor feature preprocessing, trained and tuned gradient boosted regression models, developed async FastAPI prediction endpoints, and containerized the Streamlit UI with Docker.</dd></div>
-    <div data-placeholder="case-04-shipped"><dt>What I made</dt><dd>An end-to-end ML pipeline predicting insurance premiums based on multi-variable biometrics and lifestyle indicators, deployed via asynchronous FastAPI REST endpoints and tested by 10+ users on a real-time Streamlit dashboard.</dd></div>
-    <div data-placeholder="case-04-results"><dt>Results</dt><dd><span class="r"><b>R² = 0.87 accuracy score</b>, improving prediction accuracy by 22% over baseline multiple regression.</span><span class="r"><b>Sub-150ms prediction latency</b> tested across 10+ users with real-time parameter visualization.</span><span class="r"><b>1000+ requests handled</b> with 30% lower latency through async FastAPI optimizations.</span><span class="src">Source: <a href="https://github.com/vaibhav2616/Insurance-Premium-Prediction" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600">vaibhav2616/Insurance-Premium-Prediction</a></span></dd></div>
+  <p class="soon"><i>Live on Vercel</i><span><b>AegisGuard Premium AI</b> — real-time underwriting engine predicting <code>Low</code>, <code>Medium</code>, and <code>High</code> premium tiers with actuarial explainability. Try the <a href="https://insurance-premium-prediction-sand.vercel.app/" target="_blank" rel="noopener">Live Web UI ↗</a>, inspect <a href="https://insurance-premium-prediction-sand.vercel.app/docs" target="_blank" rel="noopener">Swagger Docs ↗</a>, or view <a href="https://github.com/vaibhav2616/Insurance-Premium-Prediction" target="_blank" rel="noopener">GitHub ↗</a>.</span></p>
+  <dl class="tldr" data-note="AegisGuard: real-time ML underwriting with Pydantic V2 validation, O(1) city tier resolution, and live Vercel deployment." data-placeholder="case-04-tldr">
+    <div data-placeholder="case-04-problem"><dt>Problem</dt><dd>Traditional actuarial pricing tables rely on static heuristics and coarse categorization, producing opaque quotes with no risk-factor attribution, weak medical input bounds, and sluggish quote latency.</dd></div>
+    <div data-placeholder="case-04-role"><dt>Role</dt><dd>Machine Learning &amp; Backend Engineer · Engineered Pydantic V2 input schemas, O(1) city tier &amp; alias resolution, Scikit-Learn <code>ColumnTransformer + RandomForest</code> pipeline, actuarial explainability engine, dual UIs (embedded Web SPA + Streamlit), and hardened Docker packaging.</dd></div>
+    <div data-placeholder="case-04-shipped"><dt>What I made</dt><dd><strong>AegisGuard v1.7.2</strong>: FastAPI inference gateway with <code>X-Request-ID</code> tracing, <code>POST /predict</code> &amp; vectorized <code>POST /predict/batch</code> (up to 500 applicants), <code>GET /health</code> &amp; <code>/metrics</code>, embedded animated Web SPA (<code>/</code> &amp; <code>/ui</code>), and Altair-powered Streamlit analytics dashboard with zero-downtime local fallback.</dd></div>
+    <div data-placeholder="case-04-results"><dt>Results</dt><dd><span class="r"><b>16 / 16 passing tests</b> covering city tier aliases, input bounds, model inference, batching, metrics, and defensive sanitization.</span><span class="r"><b>Sub-150ms prediction latency</b> with lifespan model pre-warming and live client-side BMI/risk preview.</span><span class="r"><b>Up to 500 records / request</b> via vectorized NumPy batch underwriting on <code>/predict/batch</code>.</span><span class="src">Live: <a href="https://insurance-premium-prediction-sand.vercel.app/" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600">insurance-premium-prediction-sand.vercel.app</a> · Source: <a href="https://github.com/vaibhav2616/Insurance-Premium-Prediction" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600">vaibhav2616/Insurance-Premium-Prediction</a></span></dd></div>
   </dl>
 </div></section>
 <div class="w">
-  <!-- Primary Showcase Figure - Insurance ML Pipeline & SheetMerge Automation Suite -->
-  <figure data-note="Multi-factor feature ingestion, gradient boosting regression R² = 0.87, and SheetMerge v2.2 automated execution engine.">
-    <div class="shot" style="border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#0B0F17; padding:16px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08); font-family:var(--mono); font-size:11px; color:#6B7280;">
-        <span><b style="color:#10B981">● AUTOMATION &amp; ML SUITE</b> · Launch Dialog &amp; Predictive Ingestion</span>
-        <span style="color:#6EE7B7; font-size:10px;">SheetMerge v2.2 Engine</span>
-      </div>
-      <img src="img/01_sheetmerge_launch_dialog_1080p.png" alt="SheetMerge v2.2 Launch Dialog &amp; Automation Suite by Vaibhav Rastogi" width="1920" height="1080" style="border-radius:8px; width:100%; height:auto;">
+  <!-- Interactive Live UI Carousel for AegisGuard -->
+  <figure data-note="Switch between live Vercel screenshots: Low-risk baseline, Mid-Career Business Owner, Senior Smoker (High), and full Actuarial Drivers panel." style="margin-top:34px">
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px" id="aegisTabs" role="tablist" aria-label="AegisGuard live UI views">
+      <button type="button" class="ag-tab" role="tab" aria-selected="true" data-src="img/aegis-hero-low.png" data-url="insurance-premium-prediction-sand.vercel.app/ui" data-badge="LOW RISK · 74.0%" data-cap="Default preferred profile (30 yrs, Mumbai, Non-Smoker): predicted Low tier at 74.0% confidence with Health Score 85/100 and real-time derived metrics.">Low-Risk Baseline</button>
+      <button type="button" class="ag-tab" role="tab" aria-selected="false" data-src="img/aegis-mid-career.png" data-url="insurance-premium-prediction-sand.vercel.app/ui?preset=business_owner" data-badge="LOW · 61.0% (SPLIT)" data-cap="Mid-Career Business Owner preset (46 yrs, BMI 27.08, Mumbai, 38 LPA): Medium lifestyle risk shifts probabilities to Low 61.0% / Medium 19.0% / High 20.0%.">Mid-Career Split</button>
+      <button type="button" class="ag-tab" role="tab" aria-selected="false" data-src="img/aegis-high-risk.png" data-url="insurance-premium-prediction-sand.vercel.app/ui?preset=senior_smoker" data-badge="HIGH RISK · 91.0%" data-cap="Senior Smoker preset (67 yrs, BMI 31.18, Jaipur, Retired): instant shift to High tier (91.0% confidence) with What-If savings projection (35%–50%).">Senior Smoker (High)</button>
+      <button type="button" class="ag-tab" role="tab" aria-selected="false" data-src="img/aegis-recommendations.png" data-url="insurance-premium-prediction-sand.vercel.app/ui#drivers" data-badge="EXPLAINABILITY" data-cap="Actuarial Explainability Engine: full uncropped view pairing computed metrics, class probabilities, Protective Factors, and Health &amp; Cost Optimization Tips.">Drivers &amp; Tips</button>
     </div>
-    <figcaption style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-top:12px;">
-      <span><strong>Enterprise Automation &amp; Predictive Machine Learning</strong>: From multi-variable biometric regression ($R^2 = 0.87$) to SheetMerge v2.2's Google Sheets automation engine with 400ms Emergency Stop Switch, non-stacked dynamic UI, and 1-click test email dispatch.</span>
-      <a href="https://github.com/vaibhav2616/Insurance-Premium-Prediction" target="_blank" rel="noopener" style="font-family:var(--mono); font-size:12px; color:var(--acc); text-decoration:none; white-space:nowrap;">View Repository ↗</a>
+    <div class="shot" style="border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#0B0F17; padding:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding:0 4px 8px; border-bottom:1px solid rgba(255,255,255,0.08); font-family:var(--mono); font-size:11px; color:#94A3B8; gap:10px;">
+        <span id="agUrl"><b style="color:#10B981">●</b> insurance-premium-prediction-sand.vercel.app/ui</span>
+        <span id="agBadge" style="color:#6EE7B7; font-size:10.5px; white-space:nowrap;">LOW RISK · 74.0%</span>
+      </div>
+      <img id="agMainImg" src="img/aegis-hero-low.png" alt="AegisGuard Premium AI live underwriting UI screenshot from Vercel" width="1440" height="900" style="border-radius:8px; width:100%; height:auto; transition:opacity .25s ease;">
+    </div>
+    <figcaption style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-top:12px; flex-wrap:wrap;">
+      <span id="agCap">Default preferred profile (30 yrs, Mumbai, Non-Smoker): predicted Low tier at 74.0% confidence with Health Score 85/100 and real-time derived metrics.</span>
+      <a href="https://insurance-premium-prediction-sand.vercel.app/" target="_blank" rel="noopener" style="font-family:var(--mono); font-size:12px; color:var(--acc); text-decoration:none; white-space:nowrap; font-weight:600;">Open Live Demo ↗</a>
     </figcaption>
   </figure>
-  <div class="nums" aria-label="Insurance Premium Prediction in numbers">
-    <div><b>0.87</b><span>R² predictive accuracy score</span><small>22% accuracy boost over baseline multiple linear regression models.</small></div>
-    <div><b>&lt; 150ms</b><span>Real-time prediction latency</span><small>Asynchronous FastAPI inference pipeline with cached model weights.</small></div>
-    <div><b>400ms</b><span>Emergency Stop Switch</span><small>Instant kill-switch aborting asynchronous dispatch threads safely.</small></div>
+  <style>
+    .ag-tab{font:600 13px var(--sans); padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink2); cursor:pointer; transition:all .2s ease}
+    .ag-tab:hover{border-color:var(--acc); color:var(--ink)}
+    .ag-tab[aria-selected="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+  </style>
+  <div class="nums" aria-label="AegisGuard in numbers">
+    <div><b>16 / 16</b><span>Passing unit &amp; integration tests</span><small>Verified in tests/test_api.py covering validation, tiers, batching, metrics &amp; sanitization.</small></div>
+    <div><b>&lt; 150ms</b><span>Real-time underwriting latency</span><small>Lifespan-prewarmed Scikit-Learn pipeline with X-Request-ID &amp; X-Process-Time-Ms tracing.</small></div>
+    <div><b>500 / req</b><span>Vectorized batch inference</span><small>NumPy batch scoring through POST /predict/batch with strict Pydantic V2 contracts.</small></div>
   </div>
 </div>
 <section class="sec"><div class="w two">
-  <div><p class="eb">Machine Learning</p><h2>Feature Crosses &amp; Gradient Boosting Regressor</h2></div>
-  <div data-note="Accurate premium prediction demands capturing the non-linear compound risk between lifestyle habits and biometrics."><p class="quote">"Standard linear regressions fail to model compound risk factors like BMI and smoking habits."</p>
-  <p>In insurance pricing, simple linear assumptions break down because lifestyle factors like smoking drastically amplify the impact of high BMI. By engineering non-linear interaction terms (<code>BMI x Smoker</code>) and leveraging <strong>Gradient Boosting Regression</strong> with 5-fold cross-validation, the model reached an impressive <strong>$R^2 = 0.87$</strong>, preventing premium under-pricing while keeping variance minimal.</p>
-  <p>Continuous features are preprocessed with robust scaling, while categorical geographical tiers and binary lifestyle flags are handled through scikit-learn <code>ColumnTransformer</code> pipelines.</p></div>
+  <div><p class="eb">Machine Learning</p><h2>Computed Feature Engineering &amp; Explainable Underwriting</h2></div>
+  <div data-note="Pydantic V2 derives BMI, lifestyle risk, age bracket, and normalized city tier before inference."><p class="quote">“Standard underwriting tables hide why a quote is loaded — applicants need transparent risk attribution and counterfactual guidance.”</p>
+  <p>Raw demographic inputs pass through strict <strong>Pydantic V2</strong> medical-safety validators (rejecting heights entered in cm or out-of-range ages) and derive computed features automatically: <code>BMI</code>, <code>bmi_category</code>, <code>age_group</code>, <code>lifestyle_risk</code>, and normalized <code>city_tier</code> via an <strong>O(1)</strong> alias resolver (mapping <em>Bengaluru → Bangalore</em>, <em>Bombay → Mumbai</em>).</p>
+  <p>Inference runs through a serialized Scikit-Learn <code>ColumnTransformer + RandomForestClassifier</code> pipeline returning full class probabilities (<code>Low</code>, <code>Medium</code>, <code>High</code>), health score, protective factors, and actionable cost-reduction tips, instrumented with high-resolution <code>X-Process-Time-Ms</code> latency headers.</p></div>
 </div></section>
 <section class="sec"><div class="w two">
-  <div><p class="eb">Deployment</p><h2>FastAPI Async Engine &amp; Streamlit Dashboard</h2></div>
-  <div class="side" data-note="Sub-150ms response times delivered via asynchronous I/O and interactive UI."><p>To deliver an instant consumer experience, inference is decoupled into an asynchronous <strong>FastAPI</strong> microservice. An interactive <strong>Streamlit</strong> frontend enables immediate slider adjustments and instant re-computation in under <strong>150ms</strong>. The entire ecosystem is packaged into reproducible multi-stage <strong>Docker</strong> containers for zero-configuration spin-up.</p></div>
+  <div><p class="eb">Architecture &amp; Deployment</p><h2>Dual Frontends: Vercel Web SPA &amp; Streamlit Analytics</h2></div>
+  <div class="side" data-note="FastAPI serves both REST clients and the embedded animated SPA, while Streamlit handles Altair probability charts and CSV batching."><p><strong>1. Embedded Web SPA (<code>/</code> &amp; <code>/ui</code>)</strong> — Deployed live on Vercel with zero-build glassmorphic UI, instant persona presets, reactive sliders, and live probability bars.</p><p style="margin-top:10px"><strong>2. Streamlit Analytics Dashboard (<code>:8501</code>)</strong> — Altair distributions, counterfactual “What-If” simulators, and CSV batch underwriting with automatic local-engine fallback if the API is unreachable.</p></div>
 </div></section>
 <section class="sec"><div class="w">
-  <div style="margin-bottom:24px"><p class="eb">Workflow Automation</p><h2>SheetMerge v2.2: Google Sheets Mail Merge Engine</h2></div>
-  <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:20px; align-items:start">
-    <div style="border:1.5px solid var(--line); border-radius:12px; overflow:hidden; background:#0B0F17">
-      <img src="img/03_sheetmerge_dashboard_1080p.png" alt="SheetMerge v2.2 Dispatch Dashboard and Delivery Analytics" width="1920" height="1080" style="width:100%; height:auto; display:block">
+  <div style="margin-bottom:24px"><p class="eb">Responsive &amp; API Surfaces</p><h2>Mobile Underwriting UI &amp; Live OpenAPI Contract</h2></div>
+  <div style="display:grid; grid-template-columns:minmax(220px, 0.52fr) minmax(0, 1.48fr); gap:20px; align-items:start" class="ag-gal">
+    <figure>
+      <div class="shot" style="background:#0B0F17; padding:8px"><img src="img/aegis-mobile.png" alt="AegisGuard mobile responsive underwriting interface at 390x844" width="390" height="844" loading="lazy" style="border-radius:8px; width:100%; height:auto"></div>
+      <figcaption>Mobile UI (390×844): presets, sliders, and smoking toggle captured live from Vercel.</figcaption>
+    </figure>
+    <figure>
+      <div class="shot" style="background:#FFFFFF; padding:6px"><img src="img/aegis-swagger-docs.png" alt="AegisGuard FastAPI Swagger UI OpenAPI 3.1 documentation" width="1440" height="900" loading="lazy" style="border-radius:8px; width:100%; height:auto"></div>
+      <figcaption>Live Swagger UI (<code>/docs</code>): 7 endpoints (<code>/</code>, <code>/ui</code>, <code>/health</code>, <code>/model/info</code>, <code>/predict</code>, <code>/predict/batch</code>, <code>/metrics</code>) &amp; typed Pydantic V2 schemas.</figcaption>
+    </figure>
+  </div>
+  <style>@media (max-width:860px){ .ag-gal{grid-template-columns:1fr!important} }</style>
+</div></section>
+<section class="sec" id="more-projects"><div class="w">
+  <div style="display:flex; justify-content:space-between; align-items:end; gap:16px; flex-wrap:wrap; margin-bottom:28px">
+    <div>
+      <p class="eb">More Projects &amp; Engineering Lab</p>
+      <h2 style="margin-top:8px">Beyond underwriting — other projects I've built.</h2>
     </div>
-    <div style="border:1.5px solid var(--line); border-radius:12px; overflow:hidden; background:#0B0F17">
-      <img src="img/02_sheetmerge_sidebar_1080p.png" alt="SheetMerge v2.2 Real-time Sidebar Telemetry" width="1920" height="1080" style="width:100%; height:auto; display:block">
+    <a href="https://github.com/vaibhav2616?tab=repositories" target="_blank" rel="noopener" style="font:600 13px var(--mono); color:var(--acc); text-decoration:none; white-space:nowrap">All GitHub repos ↗</a>
+  </div>
+  <div class="mp-grid">
+    <article class="mp-card">
+      <div class="mp-thumb"><img src="../assets/mail-merge/01_sheetmerge_launch_dialog_1080p.png" alt="SheetMerge Google Sheets mail merge workspace screenshot" width="1920" height="1080" loading="lazy"></div>
+      <div class="mp-body">
+        <span class="mp-tag">Automation · Google Sheets</span>
+        <h3>SheetMerge</h3>
+        <p>Mail merge and outreach suite with real Google Sheets sync, single-column sender account switching, dynamic tag interpolation, and humanized dispatching.</p>
+        <div class="mp-links">
+          <a href="https://sheetmerge.up.railway.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+          <a href="https://github.com/vaibhav2616/Sheet-Merge-App" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="mp-card">
+      <div class="mp-thumb"><img src="../assets/job-finder/01_dashboard_main_1920x1080.png" alt="Job-Pulse job discovery and ATS diagnostic dashboard screenshot" width="1920" height="1080" loading="lazy"></div>
+      <div class="mp-body">
+        <span class="mp-tag">FastAPI · SQLite · ATS</span>
+        <h3>Job-Pulse</h3>
+        <p>Real-time job discovery platform and ATS diagnostic suite bridging multi-source aggregation with resume scoring and diagnostic reports.</p>
+        <div class="mp-links">
+          <a href="https://github.com/vaibhav2616/Job-Pulse" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="mp-card">
+      <div class="mp-thumb"><img src="../assets/travel-system/01_hero_and_filters_monsoon.png" alt="SAFARNAMA Indian travel recommendation system screenshot" width="1440" height="900" loading="lazy"></div>
+      <div class="mp-body">
+        <span class="mp-tag">FastAPI · Gemini AI · Editorial</span>
+        <h3>SAFARNAMA (सफ़रनामा)</h3>
+        <p>Curated Indian travel recommendation engine pairing a FastAPI backend with Google Gemini AI itineraries, seasonal climate views, and pricing tiers.</p>
+        <div class="mp-links">
+          <a href="https://travel-recommendation-system-nine.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+          <a href="https://github.com/vaibhav2616/Travel-Recommendation-System" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="mp-two">
+    <article class="mp-hi">
+      <span class="mp-tag">Patent Filed · 4-Member Team · AR/VR</span>
+      <h3>Saarthi — Cultural Heritage &amp; Local Discoveries</h3>
+      <p>Immersive platform showcasing India's cultural heritage through 3D models, AR/VR experiences, local discovery guides, and an interactive chatbot.</p>
+      <div class="mp-links">
+        <a href="https://saarthi10.netlify.app/" target="_blank" rel="noopener">Live Site ↗</a>
+        <a href="https://github.com/vaibhav2616/Saarthi-Your-Guide-to-Cultural-Heritage-and-Local-Discoveries" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </article>
+    <article class="mp-hi">
+      <span class="mp-tag">HealthTech · FastAPI · Doctor-in-the-Loop</span>
+      <h3>CURA — Comprehensive Unified Remedial Assistant</h3>
+      <p>Cross-domain medical safety platform bridging Allopathy, Ayurveda, and Homeopathy with a FastAPI drug-interaction engine and licensed doctor review.</p>
+      <div class="mp-links">
+        <a href="https://github.com/vaibhav2616/Comprehensive-Unified-Remedial-Assistant-CURA" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </article>
+  </div>
+  <div class="mp-list-wrap">
+    <p class="eb" style="margin-bottom:14px">Also on GitHub</p>
+    <div class="mp-list">
+      <a href="https://github.com/vaibhav2616/ApplyPilot" target="_blank" rel="noopener"><b>ApplyPilot</b><span>Job discovery, resume-archetype matching &amp; draft-first Gmail outreach.</span></a>
+      <a href="https://github.com/vaibhav2616/Enterprise-CRAG" target="_blank" rel="noopener"><b>Enterprise-CRAG</b><span>Corrective RAG with LangGraph, ChromaDB, hallucination checks &amp; caching.</span></a>
+      <a href="https://github.com/vaibhav2616/FinSearch-RAG" target="_blank" rel="noopener"><b>FinSearch-RAG</b><span>SEC Form 10-K financial QA &amp; multi-ticker comparison RAG system.</span></a>
+      <a href="https://github.com/vaibhav2616/Medi-Rag" target="_blank" rel="noopener"><b>Medi-Rag</b><span>Guarded clinical QA assistant preventing conversational drift &amp; speculation.</span></a>
+      <a href="https://github.com/vaibhav2616/enterprise-fastapi-chassis" target="_blank" rel="noopener"><b>enterprise-fastapi-chassis</b><span>Clean Architecture, DDD, Transactional Outbox &amp; RFC 7807 microservice template.</span></a>
+      <a href="https://github.com/vaibhav2616/agentic-ai-studio" target="_blank" rel="noopener"><b>agentic-ai-studio</b><span>FastAPI showcase for multi-agent orchestration &amp; governance.</span></a>
+      <a href="https://github.com/vaibhav2616/ai-agents-studio" target="_blank" rel="noopener"><b>ai-agents-studio</b><span>FastAPI showcase for single-agent autonomy patterns.</span></a>
+      <a href="https://github.com/vaibhav2616/CD-Clone-Copilot" target="_blank" rel="noopener"><b>CD-Clone-Copilot</b><span>Local Windows AI desktop copilot with WinRT OCR &amp; Gemini Live audio.</span></a>
+      <a href="https://github.com/vaibhav2616/Skin-Disease-Identifaction" target="_blank" rel="noopener"><b>Skin Disease Prediction</b><span>CNN deep learning classifier for skin condition image analysis.</span></a>
+      <a href="https://github.com/vaibhav2616/Alfred-The-AI-Butler" target="_blank" rel="noopener"><b>Alfred the AI Butler</b><span>Personal voice-command desktop automation assistant.</span></a>
+      <a href="https://github.com/vaibhav2616/ReplyMate" target="_blank" rel="noopener"><b>ReplyMate</b><span>Computer vision + Gemini API hotkey-triggered contextual reply bot.</span></a>
+      <a href="https://github.com/vaibhav2616/Strategic-Product-Placement-Analysis" target="_blank" rel="noopener"><b>Product Placement Analysis</b><span>Tableau analytics on positioning, sales performance &amp; consumer behavior.</span></a>
     </div>
   </div>
+  <style>
+    .mp-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+    .mp-card{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--paper); display:flex; flex-direction:column}
+    .mp-thumb{aspect-ratio:16/10; background:var(--wash); border-bottom:1px solid var(--line); overflow:hidden}
+    .mp-thumb img{width:100%; height:100%; object-fit:cover; object-position:top center}
+    .mp-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1}
+    .mp-tag{font:500 10.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--acc)}
+    .mp-card h3,.mp-hi h3{margin:0; font:700 19px/1.25 var(--sans); letter-spacing:-.015em; color:var(--ink)}
+    .mp-card p,.mp-hi p{margin:0; font-size:14.5px; line-height:1.5; color:var(--ink2); flex:1}
+    .mp-links{display:flex; gap:14px; flex-wrap:wrap; margin-top:6px}
+    .mp-links a{font:600 12.5px var(--mono); color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px}
+    .mp-links a:hover{color:var(--acc); border-color:var(--acc)}
+    .mp-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:18px}
+    .mp-hi{border:1px solid var(--line); border-radius:14px; background:var(--wash); padding:20px 22px; display:flex; flex-direction:column; gap:8px}
+    .mp-list-wrap{margin-top:28px; padding-top:24px; border-top:1px dashed var(--line)}
+    .mp-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+    .mp-list a{display:flex; flex-direction:column; gap:4px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); text-decoration:none; transition:border-color .15s}
+    .mp-list a:hover{border-color:var(--acc)}
+    .mp-list b{font:700 14.5px/1.25 var(--sans); color:var(--ink)}
+    .mp-list span{font-size:13px; line-height:1.4; color:var(--ink2)}
+    @media (max-width:900px){ .mp-grid{grid-template-columns:1fr 1fr} .mp-list{grid-template-columns:1fr 1fr} }
+    @media (max-width:640px){ .mp-grid,.mp-two,.mp-list{grid-template-columns:1fr} }
+  </style>
 </div></section>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('#aegisTabs .ag-tab')];
+  const img = document.getElementById('agMainImg'), url = document.getElementById('agUrl'), badge = document.getElementById('agBadge'), cap = document.getElementById('agCap');
+  if (!tabs.length || !img) return;
+  let idx = 0, timer = null;
+  function show(i){
+    idx = i;
+    const b = tabs[i];
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+    img.style.opacity = '0.35';
+    setTimeout(() => { img.src = b.dataset.src; img.style.opacity = '1'; }, 120);
+    url.innerHTML = '<b style="color:#10B981">●</b> ' + b.dataset.url;
+    badge.textContent = b.dataset.badge;
+    cap.textContent = b.dataset.cap;
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => { clearInterval(timer); timer = null; show(i); }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    timer = setInterval(() => show((idx + 1) % tabs.length), 5000);
+  }
+})();
+</script>
 </main>
-<div class="w"><nav class="next" aria-label="More case studies"><a href="../ai-sre/"><span class="k">Next case study</span><span class="t">Jira - CrewAI Autonomous SRE Triage →</span></a><a href="../#work"><span class="k">All work</span><span class="t">Back to the box</span></a></nav></div>
+<div class="w"><nav class="next" aria-label="More case studies"><a href="../ai-sre/"><span class="k">Next case study</span><span class="t">Jira - CrewAI Autonomous SRE Triage →</span></a><a href="../#files"><span class="k">All work</span><span class="t">Back to the box</span></a></nav></div>
 <script>
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -425,7 +569,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-semi-tour]
 if (sessionStorage.getItem('emo_grand_tour')) {
   setTimeout(() => {
     if (!touring) {
-      say("Arrived at Case 04: Insurance Premium Prediction! 📊 R² = 0.87 ML Model!", null, 3200);
+      say("Arrived at Case 04: Insurance Premium Prediction! 📊 RandomForestClassifier + FastAPI live on Vercel!", null, 3200);
       startTour();
     }
   }, 1200);
@@ -490,7 +634,7 @@ Object.assign(SEMI, {say, cfg, startTour, stopTour, isTouring: () => touring, se
 .sf-word i{font-style:normal; background:#C8935A; color:#fff; border-radius:6px; padding:5px 8px; font-size:15px; letter-spacing:0; transform:rotate(-4deg); box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.2)}
 .sf-line{margin:16px 0 20px; font:800 clamp(24px,2.6vw,34px)/1.08 "Bricolage Grotesque", sans-serif; letter-spacing:-.025em; max-width:18ch}
 .sf-col{display:flex; flex-direction:column; gap:10px; align-self:end; padding-bottom:4px}
-.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
+.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600; white-space:nowrap} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
 .sf-col small{font:500 10px "DM Mono", monospace; color:#6F6A62; letter-spacing:.06em; text-transform:uppercase; margin-left:4px}
 .sf-k{font:500 11px "DM Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:#6F6A62; margin-bottom:4px}
 .sf-gift{position:relative; display:grid; justify-items:center; gap:12px}
@@ -571,11 +715,11 @@ html.gx-open #semi, html.gx-open #semi-say{z-index:210!important}
     </div>
     <nav class="sf-col" aria-label="Work">
       <span class="sf-k">Work</span>
-      <a href="../ai-sre/">AI SRE Pipeline</a><a href="../payment-engine/">Payment Engine <small>summary</small></a><a href="../pizza-api/">Pizza Delivery API</a><a href="../insurance-prediction/">Insurance Prediction <small>summary</small></a>
+      <a href="../ai-sre/">AI SRE Pipeline</a><a href="../payment-engine/">Payment Engine</a><a href="../pizza-api/">Pizza Delivery API</a><a href="../insurance-prediction/">Insurance Prediction <small>current</small></a>
     </nav>
     <nav class="sf-col" aria-label="Elsewhere">
       <span class="sf-k">Elsewhere</span>
-      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode (DSA) ↗</a>
+      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode ↗</a>
     </nav>
     <div class="sf-gift">
       <span class="sf-hint" aria-hidden="true">take a parting gift <svg viewBox="0 0 40 30"><path d="M2 5 C16 2 28 8 33 22 M27 19 l6 4 2-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>

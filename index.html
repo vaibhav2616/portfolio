@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23C8935A%22/%3E%3Ctext x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Arial Black,Arial%22 font-weight=%22900%22 font-size=%2230%22 fill=%22%2316130F%22%3Evr.%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
 <meta charset="utf-8">
@@ -1003,7 +1006,7 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
 <!-- Target for future updates: #files / #cabinet / #dossier / window.PORTFOLIO_PROJECTS -->
 <section class="s files" id="files" data-dock="Case files" data-placeholder="work-case-files">
   <div class="wrap">
-    <div class="sh"><div class="lbl">Work</div><h2>Four case files</h2><p>Two solved. Two still open. Pick one and read the rap sheet.</p></div>
+    <div class="sh"><div class="lbl">Work</div><h2>Four case files</h2><p>Four flagship systems. All shipped and verified. Pick one and read the rap sheet.</p></div>
     <div class="cabinet" id="cabinet" data-placeholder="work-case-cabinet"></div>
     <div class="dossier" id="dossier" aria-live="polite" data-placeholder="work-case-dossier"></div>
   </div>
@@ -1094,14 +1097,14 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
         </div>
       </div>
 
-      <!-- 03: SheetMerge v2.2 -->
+      <!-- 03: SheetMerge -->
       <div class="innov-card">
-        <img class="innov-card-img" src="assets/mail-merge/01_sheetmerge_launch_dialog_1080p.png" alt="SheetMerge v2.2 Mail Merge Suite" loading="lazy">
+        <img class="innov-card-img" src="assets/mail-merge/01_sheetmerge_launch_dialog_1080p.png" alt="SheetMerge Mail Merge Suite" loading="lazy">
         <div class="innov-tagrow" style="margin-bottom:0">
           <span class="innov-badge gold">Google Apps Script</span>
           <span class="innov-badge green">400ms Emergency Stop</span>
         </div>
-        <h4>SheetMerge v2.2: Google Sheets Mail Merge Automation</h4>
+        <h4>SheetMerge: Google Sheets Mail Merge Automation</h4>
         <p>Production email automation engine for Google Sheets with a 400ms hardware-style Emergency Abort Switch, glassmorphic configuration dialogs, dynamic tag interpolation, and verified zero-conflict coexistence with legacy mail merge extensions.</p>
         <div class="innov-meta-row">
           <span class="innov-pill">Google Apps Script</span>
@@ -1143,7 +1146,7 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
       <div class="proofs" data-placeholder="career-proof-metrics">
         <div data-placeholder="career-proof-1"><b>0 Negative</b><span>stock inconsistencies resolved at Organic Sabziwala</span></div>
         <div data-placeholder="career-proof-2"><b>Δ = ₹0.00</b><span>zero-sum double-entry ledger balance guaranteed</span></div>
-        <div data-placeholder="career-proof-3"><b>R² = 0.87</b><span>predictive accuracy on Insurance ML regression pipeline</span></div>
+        <div data-placeholder="career-proof-3"><b>16 / 16</b><span>passing API &amp; ML tests on AegisGuard underwriting engine</span></div>
       </div>
     </div>
     <div class="receipt print" id="receipt" data-placeholder="career-receipt-ticket">
@@ -1243,7 +1246,7 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="riso"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.1" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="g"/><feOffset in="SourceGraphic" dx="1.6" dy="1" result="o"/><feBlend in="g" in2="o" mode="multiply"/></filter></svg>
 <button class="dz-btn" type="button" id="dzOpen" aria-expanded="false" aria-controls="dz">Decisions <b id="dzCount">0</b></button>
 <aside class="dz" id="dz" hidden role="dialog" aria-modal="true" aria-label="Decisions">
-  <header><b>Small decisions</b><p>Each switch changes the page live. <i style="font-style:normal; background:var(--yellow); padding:0 4px; border-radius:4px; font:500 10px var(--mono)">REC</i> marks my recommendation. Copy your picks and paste them into Claude Code with the build prompt.</p></header>
+  <header><b>Small decisions</b><p>Each switch changes the page live. <i style="font-style:normal; background:var(--yellow); padding:0 4px; border-radius:4px; font:500 10px var(--mono)">REC</i> marks my recommendation. Copy your picks to save or reuse them.</p></header>
   <div class="list" id="dzList"></div>
   <footer><button type="button" class="pri" id="dzCopy">Copy my picks</button><button type="button" id="dzRec">Use all recommendations</button><button type="button" id="dzClose">Close</button></footer>
 </aside>
@@ -1297,25 +1300,25 @@ window.PORTFOLIO_PROJECTS = [
     badge: 'AI SRE',
     caseNo: 'CASE NO. SRE-26',
     name: 'Jira - CrewAI Autonomous SRE Triage',
-    company: 'Python · CrewAI · Kafka · Jira MCP · 2026',
+    company: 'FastAPI · CrewAI · Redis · Jira ADF · 2026',
     companyShort: 'AI-SRE Triage',
-    subtitle: 'Autonomous incident triage engine streaming Kafka telemetry, orchestrating CrewAI root-cause diagnosis, and synthesizing Jira tickets via MCP.',
+    subtitle: 'Autonomous SRE incident triage: Universal adapters, SHA-256 Redis deduplication, 4-agent CrewAI RCA team & Jira Cloud REST v3 ADF tickets.',
     solved: true,
     rotation: '-2deg',
     sceneCoords: { cx: 362, cy: 300, r: -9, z: 3 },
-    statNum: '< 30s',
-    statLabel: 'Triage SLA',
-    colors: { acc: '#3B82F6', acc2: '#60A5FA' },
-    img: 'ai-sre/img/sre-blueprint.svg',
-    caption: 'Exhibit A: CrewAI Multi-Agent Incident Triage & Kafka Telemetry Stream',
+    statNum: '57 / 57',
+    statLabel: 'Tests · 96% Cov',
+    colors: { acc: '#1E8A4C', acc2: '#2FA866' },
+    img: 'assets/sre-architecture-hero.png',
+    caption: 'Exhibit A: Jira-CrewAI 4-Agent Incident Triage Architecture & Redis Storm Shield',
     href: 'ai-sre/',
     summary: false,
-    fyi: 'Production incidents cost thousands per minute. Sub-second Kafka log ingestion paired with multi-agent reasoning resolves MTTR before human on-call wakes up.',
+    fyi: 'Alert storms bury engineers in duplicates. SHA-256 Redis deduplication plus 4 specialized CrewAI agents turns chaos into structured Jira ADF tickets.',
     rows: [
-      ['Suspect', 'Noisy production log floods causing alert fatigue, slow incident triaging, and delayed P1 bug reporting.'],
-      ['Witnesses', 'Python, CrewAI multi-agent hierarchy, Apache Kafka, and Model Context Protocol (MCP) Jira Server.'],
-      ['Method', 'Engineered distributed Kafka event pipeline consuming telemetry firehose, multi-agent CrewAI triage squad for stack trace diagnosis, and automated Jira MCP ticket synthesis.'],
-      ['Verdict', '99.4% triage accuracy; MTTR reduced from 45 min to <30 seconds; 100% structured Jira tickets with reproducible logs.']
+      ['Suspect', 'Unstructured microservice error bursts causing alert fatigue, duplicate Jira tickets, and slow manual root cause analysis.'],
+      ['Witnesses', 'Python 3.12, FastAPI, CrewAI (4 agents), Redis SHA-256 dedup, Python SDK & Atlassian Jira Cloud REST v3 (ADF).'],
+      ['Method', 'Built universal adapters (Generic, Alertmanager, Sentry), SHA-256 alert fingerprinting (900s TTL), sequential 4-agent RCA crew, and zero-cost LLM routing (Gemini 2.5 Flash / Ollama / Groq / heuristic fallback).'],
+      ['Verdict', '57/57 passing offline Pytest tests (96% coverage), 0 strict mypy violations, and $0/mo cloud cost.']
     ]
   },
 
@@ -1329,25 +1332,25 @@ window.PORTFOLIO_PROJECTS = [
     badge: 'Payment Engine',
     caseNo: 'CASE NO. PAY-26',
     name: 'Distributed Payment Processing System',
-    company: 'Financial Systems Chassis · 2024–25',
+    company: 'FastAPI · PostgreSQL 16 · Redis 7 · Redpanda',
     companyShort: 'PaymentEngine',
-    subtitle: 'Institutional-grade payment chassis: Dual-tier idempotency, Kafka outbox, multi-bank cascade & zero-sum ledger.',
+    subtitle: 'Enterprise financial clearing chassis: Dual-tier idempotency, 3-phase sagas, Kafka outbox, multi-bank cascade & zero-sum ledger.',
     solved: true,
     rotation: '2deg',
     sceneCoords: { cx: 452, cy: 368, r: 3, z: 5 },
     statNum: 'Δ = ₹0.00',
-    statLabel: 'Ledger Invariant',
+    statLabel: '131/131 Tests',
     colors: { acc: '#E06A26', acc2: '#F58238' },
     img: 'assets/payment-engine-hero.jpg',
     caption: 'Exhibit B: PaymentEngine Institutional Chassis & Transaction Lifecycle',
     href: 'payment-engine/',
-    summary: true,
-    fyi: 'In financial logic, consistency is not negotiable. Lock early, broadcast reliably.',
+    summary: false,
+    fyi: 'In financial logic, consistency is not negotiable. Lock early, release DB before network I/O, broadcast via outbox.',
     rows: [
-      ['Suspect', 'Dual-write inconsistencies, double-charging on network retries, and cascading bank gateway failures.'],
-      ['Method', 'Engineered dual-tier Redis distributed locks + PostgreSQL unique constraints, transactional outbox buffer with Kafka streaming, and multi-acquirer circuit breakers (HDFC, ICICI, SBI, Axis).'],
-      ['Verdict', 'Target P99 latency <45ms; zero double-charges; immutable double-entry ledger mathematically balanced (Δ = ₹0.00).'],
-      ['Status', 'Production chassis verified with live Invariant Auditor and real-time firehose.']
+      ['Suspect', 'Dual-write inconsistencies, double-charging on retry stampedes, and cascading bank gateway failures.'],
+      ['Method', 'Engineered dual-tier Redis mutex + PostgreSQL UNIQUE constraints, non-blocking 3-phase sagas, transactional outbox relay to Redpanda/Kafka, and multi-acquirer circuit breakers (HDFC, ICICI, SBI, Axis).'],
+      ['Verdict', '131/131 passing Pytest tests, 0.00% failure rate in Locust chaos stampede (exact 1-to-9 execution ratio), and zero-sum ledger (Δ = ₹0.00).'],
+      ['Status', 'Verified with live Invariant Auditor, HMAC-SHA256 webhooks & real-time firehose.']
     ]
   },
 
@@ -1361,57 +1364,57 @@ window.PORTFOLIO_PROJECTS = [
     badge: 'Pizza API',
     caseNo: 'CASE NO. PIZZA-25',
     name: 'Pizza Delivery REST API',
-    company: 'FastAPI · PostgreSQL · SQLAlchemy · Docker · 2024–25',
+    company: 'FastAPI · SQLAlchemy 2.0 · RBAC · Railway',
     companyShort: 'Vesuvio Hearth',
-    subtitle: 'High-throughput artisanal pizza delivery RESTful backend: JWT role auth, order state transitions & sub-100ms queries.',
+    subtitle: 'Full-stack Neapolitan pizza delivery & Kitchen Display System (KDS): JWT RBAC, SliceWallet, INR coupons & live Railway deployment.',
     solved: true,
     rotation: '-1deg',
     sceneCoords: { cx: 568, cy: 268, r: 7, z: 4 },
-    statNum: '< 100ms',
-    statLabel: 'Query Latency',
+    statNum: '13 / 13',
+    statLabel: 'Tests · Live',
     colors: { acc: '#E5484F', acc2: '#F7767B' },
     img: 'assets/cascading_stack_showcase.png',
-    caption: 'Exhibit C: Vesuvio Hearth Order State Machine, Query Planner & Docker Containerization',
+    caption: 'Exhibit C: Vesuvio Hearth Live Storefront, Mobile PWA & Kitchen KDS',
     href: 'pizza-api/',
     summary: false,
-    fyi: 'Real-time delivery platforms suffer from concurrency bottlenecks during dinner rushes. Clean relational state machines prevent phantom orders.',
+    fyi: 'Live on Railway with separate customer storefront (/), staff Kitchen Display System (/kitchen), and Swagger OpenAPI (/docs).',
     rows: [
-      ['Suspect', 'Concurrency bottlenecks, unauthenticated order mutations, and database table locking during peak order volume.'],
-      ['Witnesses', 'FastAPI, PostgreSQL, SQLAlchemy ORM, Pydantic v2 schemas, and Docker multi-stage containers.'],
-      ['Method', 'Architected role-based JWT authentication, deterministic order state machine (PENDING → BAKING → DISPATCHED → DELIVERED), and indexed relational schemas.'],
-      ['Verdict', 'Sub-100ms P95 query latency; 13/13 passing Pytest test suites (98% code coverage); zero deadlocks under simulated concurrent traffic.']
+      ['Suspect', 'Order rush bottlenecks, unauthenticated staff mutations, and fragmented customer vs kitchen workflows.'],
+      ['Witnesses', 'FastAPI, SQLAlchemy 2.0, Pydantic, PBKDF2:SHA256 + JWT RBAC, and SQLite WAL / PostgreSQL.'],
+      ['Method', 'Built INR pricing & coupon engine (FIRSTBITE, SLICE100, CHEESELOVER, FREEDEL), SliceWallet (₹500 bonus + 5% cashback + auto-refunds), and segregated /kitchen KDS.'],
+      ['Verdict', '13/13 passing automated tests covering auth, wallet, RBAC, pricing & /kitchen routes; deployed live on Railway with storefront, /kitchen KDS, and Swagger UI.']
     ]
   },
 
   /* --------------------------------------------------------------------------
      [PROJECT 04]: Case 04 (Deep-dive: insurance-prediction/)
-     Insurance Premium Prediction
+     Insurance Premium Prediction (AegisGuard)
      -------------------------------------------------------------------------- */
   {
     id: 'insurance',
     num: '04',
-    badge: 'Insurance ML',
-    caseNo: 'CASE NO. ML-87',
+    badge: 'AegisGuard ML',
+    caseNo: 'CASE NO. ML-26',
     name: 'Insurance Premium Prediction',
-    company: 'Machine Learning & Automation · 2024–25',
-    companyShort: 'Insurance ML',
-    subtitle: 'End-to-end ML regression pipeline predicting health insurance premiums (R²=0.87) with sub-150ms inference.',
+    company: 'FastAPI · Scikit-Learn · Streamlit · Vercel',
+    companyShort: 'AegisGuard',
+    subtitle: 'AegisGuard underwriting engine predicting Low/Medium/High premium tiers with explainable risk factors, batch API & live Vercel UI.',
     solved: true,
     rotation: '3deg',
     sceneCoords: { cx: 668, cy: 362, r: -5, z: 6 },
-    statNum: 'R² = 0.87',
-    statLabel: 'Model Accuracy',
+    statNum: '16 / 16',
+    statLabel: 'Tests · Live',
     colors: { acc: '#059669', acc2: '#10B981' },
-    img: 'assets/placeholder-insurance.svg',
-    caption: 'Exhibit D: Insurance Premium ML Pipeline, Feature Encodings & Streamlit UI',
+    img: 'assets/aegis-insurance-hero.png',
+    caption: 'Exhibit D: AegisGuard Live Underwriting UI on Vercel (Low/Medium/High Tiers)',
     href: 'insurance-prediction/',
-    summary: true,
-    fyi: 'Predictive pricing requires capturing compound risk without sacrificing real-time calculation latency.',
+    summary: false,
+    fyi: 'Deployed live on Vercel with dual interfaces (/ui Web SPA & Streamlit dashboard), O(1) city tier alias lookup, and vectorized /predict/batch.',
     rows: [
-      ['Suspect', 'Legacy actuarial matrices struggle with non-linear compound risk factors, leading to inaccurate quotes and opaque pricing heuristics.'],
-      ['Method', 'Trained Gradient Boosting regression models with K-Fold cross-validation on multi-factor biometric distributions, deployed behind FastAPI and interactive Streamlit.'],
-      ['Verdict', 'Achieved R² = 0.87 (+22% accuracy boost over baseline), sub-150ms real-time prediction latency, and 1000+ requests served.'],
-      ['Status', 'Fully containerized with Docker multi-stage builds.']
+      ['Suspect', 'Static actuarial tables lack transparent risk attribution, strict medical input bounds, and real-time counterfactual simulation.'],
+      ['Method', 'Built Pydantic V2 validated FastAPI gateway, ColumnTransformer + RandomForest pipeline, O(1) city tier resolver, and actuarial explainability engine with live Vercel Web SPA & Streamlit dashboard.'],
+      ['Verdict', '16/16 unit & integration tests passing, vectorized batch underwriting up to 500 records, and sub-150ms inference latency.'],
+      ['Status', 'Live on Vercel (/, /ui, /docs, /health) with Docker Compose multi-service topology.']
     ]
   }
 ];
@@ -1427,7 +1430,7 @@ window.PORTFOLIO_SERVICES = [
     tag: 'SRE AUTO-TRIAGE',
     title: 'Build',
     role: 'Autonomous SRE & Self-Healing Pipelines.',
-    proof: 'AI-Driven SRE & Triage: Built an autonomous pipeline streaming error logs via Kafka with CrewAI multi-agent triage and MCP Jira ticket generation.',
+    proof: 'Jira-CrewAI SRE Triage: Built a FastAPI pipeline with universal alert adapters, Redis SHA-256 deduplication (900s TTL), 4-agent CrewAI RCA, and Jira Cloud REST v3 (ADF) ticket creation (57/57 tests, 96% cov).',
     href: 'ai-sre/',
     ctaText: 'Explore SRE Pipeline'
   },
@@ -1457,7 +1460,7 @@ window.PORTFOLIO_SERVICES = [
     tag: 'ML INFERENCE',
     title: 'Machine Learning',
     role: 'Predictive ML Pipelines & Sub-150ms Streamlit UI.',
-    proof: 'Insurance Premium Prediction: Gradient boosting regression pipeline reaching R² = 0.87 (+22% accuracy boost over baseline) deployed via async FastAPI and interactive Streamlit.',
+    proof: 'AegisGuard: ColumnTransformer + RandomForestClassifier underwriting engine (Low/Medium/High tiers), Pydantic V2 validation, O(1) city tier resolution, 16/16 passing tests & live Vercel UI.',
     href: 'insurance-prediction/',
     ctaText: 'View Insurance ML Model'
   }
@@ -1471,7 +1474,7 @@ window.PORTFOLIO_CAREER = {
   proofStats: [
     { num: '0 Negative', label: 'Stock inconsistencies resolved at Organic Sabziwala' },
     { num: 'Δ = ₹0.00', label: 'Zero-sum double-entry ledger invariant verified live' },
-    { num: 'R² = 0.87', label: 'Predictive accuracy on Insurance ML regression pipeline' }
+    { num: '16 / 16', label: 'Automated tests passing on AegisGuard ML underwriting API' }
   ],
   receiptHeader: {
     company: 'VAIBHAV & CO.',
@@ -1989,7 +1992,7 @@ const H1 = {
 };
 function applyDZ(){
   for (const k in DZ) document.documentElement.dataset[k] = DZ[k];
-  const fShP = $('#files .sh p'); if (fShP) fShP.textContent = DZ.unfinished === 'hide' ? 'Two case files, both solved. Two more are being written.' : 'Two solved. Two still open. Pick one and read the rap sheet.';
+  const fShP = $('#files .sh p'); if (fShP) fShP.textContent = DZ.unfinished === 'hide' ? 'Four flagship systems, all shipped and verified.' : 'Four flagship systems. All shipped and verified. Pick one and read the rap sheet.';
   $('#heroH1').innerHTML = H1[DZ.hero][0]; $('#heroSub').textContent = H1[DZ.hero][1];
   $('#dzCount').textContent = Object.keys(DZ).filter(k => DZ[k] !== REC[k]).length + '/' + DECIDE.length;
   store.set('dz8', DZ);
@@ -2650,7 +2653,7 @@ const PAGE_TOUR_LANDMARKS = [
     id: 'case-chassis',
     sel: '.case[data-case="chassis"]',
     fallbackSel: '#files',
-    say: "Case 03: Vesuvio Hearth Pizza Delivery REST API! <100ms P99 queries! 🍕",
+    say: "Case 03: Vesuvio Hearth Pizza Delivery REST API! 13/13 tests & live on Railway! 🍕",
     act: () => {
       if (typeof openCase === 'function') openCase('chassis', true);
       spawnBloomingFlower(sx + 32, sy + 32);
@@ -2660,7 +2663,7 @@ const PAGE_TOUR_LANDMARKS = [
     id: 'case-insurance',
     sel: '.case[data-case="insurance"]',
     fallbackSel: '#files',
-    say: "Case 04: Insurance Premium Prediction! R² = 0.87 ML Model & Streamlit! 📊",
+    say: "Case 04: Insurance Premium Prediction! AegisGuard ML & FastAPI live on Vercel! 📊",
     act: () => {
       if (typeof openCase === 'function') openCase('insurance', true);
       spawnSecretKey(sx + 32, sy + 32);
@@ -2669,7 +2672,7 @@ const PAGE_TOUR_LANDMARKS = [
   {
     id: 'till',
     sel: '#till',
-    say: "The Career Receipt! Organic Sabziwala internship, Δ = ₹0.00, R² = 0.87! 🧾✨",
+    say: "The Career Receipt! Organic Sabziwala internship, Δ = ₹0.00, 16/16 ML tests! 🧾✨",
     act: () => spawnSecretKey(sx + 32, sy + 32)
   },
   {
@@ -2963,7 +2966,7 @@ requestAnimationFrame(loop);
 .sf-word i{font-style:normal; background:#C8935A; color:#fff; border-radius:6px; padding:5px 8px; font-size:15px; letter-spacing:0; transform:rotate(-4deg); box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.2)}
 .sf-line{margin:16px 0 20px; font:800 clamp(24px,2.6vw,34px)/1.08 "Bricolage Grotesque", sans-serif; letter-spacing:-.025em; max-width:18ch}
 .sf-col{display:flex; flex-direction:column; gap:10px; align-self:end; padding-bottom:4px}
-.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
+.sf-col a{color:var(--sf-ink); text-decoration:none; font-size:16px; font-weight:600; white-space:nowrap} .sf-col a:hover{text-decoration:underline; text-underline-offset:3px}
 .sf-col small{font:500 10px "DM Mono", monospace; color:#6F6A62; letter-spacing:.06em; text-transform:uppercase; margin-left:4px}
 .sf-k{font:500 11px "DM Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:#6F6A62; margin-bottom:4px}
 .sf-gift{position:relative; display:grid; justify-items:center; gap:12px}
@@ -3054,7 +3057,7 @@ html.gx-open #semi, html.gx-open #semi-say{z-index:210!important}
     </nav>
     <nav class="sf-col" aria-label="Elsewhere">
       <span class="sf-k">Elsewhere</span>
-      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode (DSA) ↗</a>
+      <a href="mailto:vaibhav.2327it1108@kiet.edu">Email</a><a href="https://www.linkedin.com/in/vaibhav-rastogi-26asvr/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/vaibhav2616" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/vaibhav123i/" target="_blank" rel="noopener">LeetCode ↗</a>
     </nav>
     <div class="sf-gift">
       <span class="sf-hint" aria-hidden="true">take a parting gift <svg viewBox="0 0 40 30"><path d="M2 5 C16 2 28 8 33 22 M27 19 l6 4 2-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
